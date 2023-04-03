@@ -4,9 +4,9 @@
 
 # Path change to file directory of the data files----
 # Piotr
-setwd("GitHub/PM2/Lagerung der Rohdaten")
+#setwd("GitHub/PM2/Lagerung der Rohdaten")
 # Kristina
-setwd()
+setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten")
 
 # Import packages----
 library(tidyverse)
