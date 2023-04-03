@@ -1,11 +1,13 @@
 # Packages to install ----
 # install.packages("tidyverse")
 # install.packages("foreign")
+install.packages("labelled")
 
 # Import packages----
 library(foreign)
 library(tidyverse)
 library(haven)
+library(labelled)
 
 #Import all the needed data sets
 # Data Import----
@@ -33,7 +35,6 @@ individual_data_20 <- read.spss("Documents/ZHAW/Semester 4/Data Processing with 
 
 #----
 
-
 scovidu_filter1 <- SHP_COVID_user_data %>% 
   left_join(individual_data_19, by = "IDPERS") %>% 
   left_join(household_data_19, by = c("IDHOUSC20" = "IDHOUS19")) %>%
@@ -43,40 +44,4 @@ scovidu_filter1 <- SHP_COVID_user_data %>%
   mutate(JNH_p_H = if_else((is.na(I19HTYN)), NA, I19HTYN / NBPERS19)) %>%
   select(C20SEX, AGE19, CANTON19, C20C01, JNH_p_H, C20D29)
 
-length(scovidu_filter1$I19HTYN)
-length(scovidu_filter1$NBPERS19)
-
-class(scovidu_filter1$I19HTYN)
-class(scovidu_filter1$NBPERS19)
-
-sum(is.na(scovidu_filter1$NBPERS19))
-
-names(scovidu_filter1)
-
-levels(SHP_COVID_user_data$C20PC44)
-
-unique(scovidu_filter1$C20SEX)
-
-
-
-# Wieso wir den allten daten satz verwenden----
-scovidu_filter2 <- SHP_COVID_user_data %>% 
-  select(IDPERS, IDHOUSC20, AGEC20, C20SEX, C20C01, C20D29) %>% 
-  left_join(individual_data_20, by = "IDPERS") %>% 
-  left_join(household_data_20, by = c("IDHOUSC20" = "IDHOUS20")) 
-
-nrow(scovidu_filter1)
-nrow(scovidu_filter2)
-
-bjoin <- scovidu_filter1 %>% full_join(scovidu_filter2, by = c("IDHOUSC20" = "IDHOUSC20"))
-
-sum(bjoin$CANTON19 != bjoin$CANTON20, na.rm = TRUE)
-# weil na mehr bei kanton 
-sum(is.na(scovidu_filter1$CANTON19))
-sum(is.na(scovidu_filter2$CANTON20))
-
-#----
-#individual_data_filterd <- individual_data %>% select(IDHOUS19, SEX19, AGE19) #, IDINT, FILTER19, P19MODES, IDPERS,  STATUS19)
-
-#joined_df <- full_join(individual_data, household_data, by = "IDHOUS19")
 
