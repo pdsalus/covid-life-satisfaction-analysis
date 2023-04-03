@@ -1,20 +1,19 @@
 # Packages to install ----
 # install.packages("tidyverse")
-# install.packages("ggplot2")
 # install.packages("foreign")
-# install.packages("forcats")
 
 # Import packages----
 library(foreign)
 library(tidyverse)
-library(ggplot2)
-library(forcats)
+library(haven)
 
 #Import all the needed data sets
 # Data Import----
 # Import ,SHP_COVID_user, Data
-SHP_COVID_user_data <- read.spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP_Covid_SPSS/SHP_Covid_USER.sav", to.data.frame=TRUE, use.missings = FALSE)
+SHP_COVID_user_data <- read.spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP_Covid_SPSS/SHP_Covid_USER.sav", to.data.frame=TRUE)
 # warnings()
+
+SHP_COVID_user_data_numeric <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP_Covid_SPSS/SHP_Covid_USER.sav")
 
 # Import ,Individual questionnaire 2019, Data
 individual_data_19 <- read.spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP-Data-W1-W22-SPSS/W21_2019/SHP19_P_USER.sav", to.data.frame=TRUE)
@@ -38,10 +37,11 @@ individual_data_20 <- read.spss("Documents/ZHAW/Semester 4/Data Processing with 
 scovidu_filter1 <- SHP_COVID_user_data %>% 
   left_join(individual_data_19, by = "IDPERS") %>% 
   left_join(household_data_19, by = c("IDHOUSC20" = "IDHOUS19")) %>%
+  # Lebenszufriedenheit von 2019 auf 2020
   mutate(I19HTYN = as.numeric(I19HTYN), NBPERS19 = as.numeric(NBPERS19)) %>%
   # Jährliches Netto-Haushaltseinkommen pro Haushaltsmitglied
   mutate(JNH_p_H = if_else((is.na(I19HTYN)), NA, I19HTYN / NBPERS19)) %>%
-  select(IDPERS, IDHOUSC20, C20SEX, AGEC20, CANTON19, C20C01, C20D29, JNH_p_H)
+  select(C20SEX, AGE19, CANTON19, C20C01, JNH_p_H, C20D29)
 
 length(scovidu_filter1$I19HTYN)
 length(scovidu_filter1$NBPERS19)
@@ -53,7 +53,9 @@ sum(is.na(scovidu_filter1$NBPERS19))
 
 names(scovidu_filter1)
 
+levels(SHP_COVID_user_data$C20PC44)
 
+unique(scovidu_filter1$C20SEX)
 
 
 
