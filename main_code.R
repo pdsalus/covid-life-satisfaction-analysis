@@ -9,7 +9,7 @@ library(foreign)
 library(tidyverse)
 library(ggplot2)
 library(forcats)
- 
+
 #Import all the needed data sets
 # Data Import----
 # Import ,SHP_COVID_user, Data
@@ -38,15 +38,18 @@ individual_data_20 <- read.spss("Documents/ZHAW/Semester 4/Data Processing with 
 scovidu_filter1 <- SHP_COVID_user_data %>% 
   left_join(individual_data_19, by = "IDPERS") %>% 
   left_join(household_data_19, by = c("IDHOUSC20" = "IDHOUS19")) %>%
+  mutate(I19HTYN = as.numeric(I19HTYN), NBPERS19 = as.numeric(NBPERS19)) %>%
   # Jährliches Netto-Haushaltseinkommen pro Haushaltsmitglied
-  mutate(JNH_p_H = I19HTYN / NBPERS19) if_else((is.na(I19HTYN) || is.na(NBPERS19)), NA, I19HTYN / NBPERS19) %>%
+  mutate(JNH_p_H = if_else((is.na(I19HTYN)), NA, I19HTYN / NBPERS19)) %>%
   select(IDPERS, IDHOUSC20, C20SEX, AGEC20, CANTON19, C20C01, C20D29, JNH_p_H)
 
 length(scovidu_filter1$I19HTYN)
 length(scovidu_filter1$NBPERS19)
 
-class(household_data_19$I19HTYN)
-class(household_data_19$NBPERS19)
+class(scovidu_filter1$I19HTYN)
+class(scovidu_filter1$NBPERS19)
+
+sum(is.na(scovidu_filter1$NBPERS19))
 
 names(scovidu_filter1)
 
