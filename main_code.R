@@ -2,6 +2,10 @@
 # install.packages("tidyverse")
 # install.packages("haven")
 
+# Path change to file directory of the data files----
+# getwd()
+# setwd()
+
 # Import packages----
 library(tidyverse)
 library(haven)
