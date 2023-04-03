@@ -26,12 +26,12 @@ scovidu_filter1 <- SHP_Covid_USER %>%
   left_join(SHP16_P_USER, by = "IDPERS") %>%
   left_join(SHP15_P_USER, by = "IDPERS") %>%
   left_join(SHP_SO, by = "IDPERS") %>%
-  # Lebenszufriedenheit von 2019 auf 2020
+  # Änderung der allgemeinen Lebenszufriedenheit von 2019 auf 2020 (schlechter, gleich, besser)
   # Annual net household income per household member
   mutate(JNH_p_H = if_else(is.na(I19HTYN), NA, I19HTYN / NBPERS19)) %>%
   mutate(JNH_p_H = labelled(JNH_p_H, label = "Annual net household income per household member")) %>%
   select(C20SEX, AGE19, CANTON19, C20C01, JNH_p_H, C20D29)
 
 
-attributes(SHP_Covid_USER$C20SEX)
+attributes(scovidu_filter1$C20C01)
 
