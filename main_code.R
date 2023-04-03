@@ -4,7 +4,7 @@
 
 # Path change to file directory of the data files----
 # Piotr
-setwd("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP_Covid_SPSS")
+setwd("GitHub/PM2/Lagerung der Rohdaten")
 # Kristina
 setwd()
 
