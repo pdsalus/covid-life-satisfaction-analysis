@@ -3,7 +3,9 @@
 # install.packages("haven")
 
 # Path change to file directory of the data files----
-# getwd()
+# Piotr
+setwd("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP_Covid_SPSS")
+# Kristina
 # setwd()
 
 # Import packages----
@@ -11,9 +13,9 @@ library(tidyverse)
 library(haven)
 
 # Data Import----
-SHP_Covid_USER <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP_Covid_SPSS/SHP_Covid_USER.sav")
-SHP19_P_USER <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP-Data-W1-W22-SPSS/W21_2019/SHP19_P_USER.sav")
-SHP19_H_USER <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP-Data-W1-W22-SPSS/W21_2019/SHP19_H_USER.sav")
+SHP_Covid_USER <- read_spss("SHP_Covid_USER.sav")
+SHP19_P_USER <- read_spss("SHP19_P_USER.sav")
+SHP19_H_USER <- read_spss("SHP19_H_USER.sav")
 SHP18_P_USER <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP-Data-W1-W22-SPSS/W20_2018/SHP18_P_USER.sav")
 SHP17_P_USER <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP-Data-W1-W22-SPSS/W19_2017/SHP17_P_USER.sav")
 SHP16_P_USER <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swissubase_932_11_0/Data_SPSS/SHP-Data-W1-W22-SPSS/W18_2016/SHP16_P_USER.sav")
