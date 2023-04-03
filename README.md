@@ -8,6 +8,13 @@ Dieses Projekt wird im Rahmen des Moduls "Data Processing with R" an der ZHAW Sc
 Hierfür sollen die Daten aller erwachsenen Befragten aufbereitet werden, die sowohl an der regulären SHP-Befragung im Jahr 2019 als auch an der COVID-19-Befragung im Jahr 2020 teilgenommen haben. Die sorgfältige Datenaufbereitung und präzise Analyse sind entscheidend, um wichtige Erkenntnisse über die Auswirkungen von Covid-19 auf die Lebenszufriedenheit der Befragten zu gewinnen. Durch die Durchführung dieses Projekts werden wertvolle Einblicke in die Auswirkungen der Covid-19-Pandemie auf die Lebensqualität gewonnen.
 
 ------
+## Planung, Datenakquisition und Einlesen der Daten
+
+### 1. Plannung
+
+
+
+------
 ## Beschreibung der Variablen im Datensatz
 
 | Bezeichnung | Beschreibung |
