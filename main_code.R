@@ -18,6 +18,7 @@ SHP_SO <- read_spss("Documents/ZHAW/Semester 4/Data Processing with R/Lab 2/swis
 
 # Data Frame Transformation----
 scovidu_filter1 <- SHP_Covid_USER %>% 
+  # Join all data frames
   left_join(SHP19_P_USER, by = "IDPERS") %>% 
   left_join(SHP19_H_USER, by = "IDHOUS19") %>%
   left_join(SHP18_P_USER, by = "IDPERS") %>%
@@ -26,8 +27,9 @@ scovidu_filter1 <- SHP_Covid_USER %>%
   left_join(SHP15_P_USER, by = "IDPERS") %>%
   left_join(SHP_SO, by = "IDPERS") %>%
   # Lebenszufriedenheit von 2019 auf 2020
-  # Jährliches Netto-Haushaltseinkommen pro Haushaltsmitglied
+  # Annual net household income per household member
   mutate(JNH_p_H = if_else(is.na(I19HTYN), NA, I19HTYN / NBPERS19)) %>%
+  mutate(JNH_p_H = labelled(JNH_p_H, label = "Annual net household income per household member")) %>%
   select(C20SEX, AGE19, CANTON19, C20C01, JNH_p_H, C20D29)
 
 
