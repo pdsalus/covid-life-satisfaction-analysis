@@ -1,0 +1,7 @@
+---
+title: "Praktikum 2"
+author: "Piotr Salustowicz, Kristina Tomic"
+date: "2023-04-11"
+output: pdf_document
+---
+
