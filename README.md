@@ -46,8 +46,10 @@ Die Aufbereitung der Daten bestand aus 4 haupt Schritten.
 
 - 1. Der erste Schritt war die Daten einzuläsen und sich vertraulichmachen, wie man die Daten in R zusammen füren kann.
 
-- 2. Schritt Zwei bestand aus dem erstellen der angegebenenen 10 Variablen Data Frame hierbei gab es einige zusätzlichen erkäntinise/entscheidungen die wir in den volgenden absetzten besperen:
+- 2. Schritt Zwei bestand aus dem erstellen der angegebenenen 10 Variablen Data Frame hierbei gab es einige zusätzlichen erkäntinise/entscheidungen die wir in den volgenden absetzten bespärechn:
 
-- 3. Der nächte Schrit bestand auss dem erweitern des Data Frame, umunsere hypoterischen Variabelen, deren validität wir in den nächsten abschnitten ansprechen weren.
+
+- 3. Der nächte Schrit bestand auss dem erweitern des Data Frame, umunsere hypoterischen Variabelen, deren validität wir in den nächsten abschnitten ansprechen weren. (Die Hypotese wieso diese ausgewählt worden sind, sehen in den vorherigen Abschitt.) Bei der Erstellung der neuen Variaben gab es folgende erkäntinsse:
+
 
 - 4. Finaler weise haben wir das neu erstelle Data Frame als CSV abgegspeichert, so dass man dieses für die Analiesen nur noch einläsen muss und nich jedesmahl den ganzen code einläsen muss. (Hierbei gibt es 2 Codes, der erste ist der Code "Aufbereitung.r" und danach für die analyse ist der Code "Analyse.r".)
