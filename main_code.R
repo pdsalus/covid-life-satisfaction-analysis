@@ -1,6 +1,11 @@
 # Packages to install ----
 # install.packages("tidyverse")
 # install.packages("haven")
+# install.packages("DiagrammeR")
+# install.packages("ggforce")
+# install.packages("ggplot2")
+# install.packages("DiagrammeRsvg")
+
 
 # Path change to file directory of the data files----
 # Piotr
@@ -109,3 +114,7 @@ final_data_frame_numeric <- final_data_frame_numeric[ , -zero_sd_cols]
 correlations_with_SATISFACTION_CHANGE <- cor(final_data_frame_numeric, use = "pairwise.complete.obs") # ["SATISFACTION_CHANGE", !(names(final_data_frame) %in% c("SATISFACTION_CHANGE"))]
 
 max(abs(correlations_with_SATISFACTION_CHANGE)) # highest abs correlation of SATISFACTION_CHANGE with AGE
+
+
+
+

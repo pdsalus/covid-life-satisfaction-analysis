@@ -11,7 +11,7 @@ Hierfür sollen die Daten aller erwachsenen Befragten aufbereitet werden, die so
 ## Planung, Datenakquisition und Einlesen der Daten
 
 ### 1. Plannung
-
+1. Wir haben beschlossen uns zuerst mit den daten
 
 
 ------
@@ -39,3 +39,15 @@ Hierfür sollen die Daten aller erwachsenen Befragten aufbereitet werden, die so
 | 13 | NA |
 
 ------
+
+# Datenaufbereitung 
+
+Die Aufbereitung der Daten bestand aus 4 haupt Schritten.
+
+- 1. Der erste Schritt war die Daten einzuläsen und sich vertraulichmachen, wie man die Daten in R zusammen füren kann.
+
+- 2. Schritt Zwei bestand aus dem erstellen der angegebenenen 10 Variablen Data Frame hierbei gab es einige zusätzlichen erkäntinise/entscheidungen die wir in den volgenden absetzten besperen:
+
+- 3. Der nächte Schrit bestand auss dem erweitern des Data Frame, umunsere hypoterischen Variabelen, deren validität wir in den nächsten abschnitten ansprechen weren.
+
+- 4. Finaler weise haben wir das neu erstelle Data Frame als CSV abgegspeichert, so dass man dieses für die Analiesen nur noch einläsen muss und nich jedesmahl den ganzen code einläsen muss. (Hierbei gibt es 2 Codes, der erste ist der Code "Aufbereitung.r" und danach für die analyse ist der Code "Analyse.r".)
