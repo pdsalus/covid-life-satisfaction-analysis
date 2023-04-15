@@ -1,0 +1,64 @@
+# Zusammenfassung von “Swiss Household Panel User Guide (1999 - 2019).”
+
+Das Swiss Household Panel (SHP) ist eine Haushalts-Panel-Studie, die im Laufe der Zeit 
+einer zufälligen Stichprobe von in der Schweiz ansässigen Haushalten folgt, mit dem Ziel, 
+soziale Veränderungen zu beobachten und Möglichkeiten für quantitative Sozialforschung zu fördern. 
+Das SHP besteht aus vier Stichproben, die vom Schweizer Bundesamt für Statistik gezogen wurden, 
+und ist eine umfassende Umfrage, die eine breite Palette von Feldern und Themen abdeckt. 
+Das SHP ermöglicht die Untersuchung der Auswirkungen von Veränderungen auf makrosozialer 
+Ebene auf die Lebensbedingungen von Haushalten und Einzelpersonen und liefert wertvolle Informationen
+für Studien in verschiedenen Disziplinen. Neben der regulären jährlichen Datensammlung hat das SHP 
+zusätzliche Umfragen bei den teilnehmenden Haushalten durchgeführt.
+
+Das Swiss Household Panel (SHP) ist ein Projekt, das von der Schweizerischen Nationalfonds, 
+dem Schweizerischen Bundesamt für Statistik und der Universität Neuchâtel ins Leben gerufen wurde. 
+Seit 2008 ist es Teil des Swiss Centre of Expertise in the Social Sciences (FORS) und wird hauptsächlich 
+vom Schweizerischen Nationalfonds finanziert. Das SHP ist auch Teil des Cross-National Equivalent File (CNEF),
+das Daten aus verschiedenen Ländern enthält und Forschern den Zugang zu harmonisierten Versionen 
+dieser Daten ermöglicht. Das SHP beteiligt sich auch an der LIVES-FORS-Kohortenstudie und der SHP 
+LIVES-Vaud-Umfrage. Zudem wurde eine Pilotstudie durchgeführt, um alternative Methoden der Datensammlung
+zu testen.
+
+Die SHP (Swiss Household Panel) ist eine jährliche Umfrage, die von September bis Februar von M.I.S. 
+Trend in Lausanne und Bern durchgeführt wird. Es handelt sich um eine unbestimmte (einfache) Panelbefragung,
+bei der jedes Jahr dieselben Personen und Haushalte befragt werden. Es gibt drei Stichproben: SHP_I (1999), 
+SHP_II (2004) und SHP_III (2013). Die Umfrage sammelt Informationen auf Haushalts- und individueller 
+Ebene mit drei Fragebögen: einem Haushaltsgitterfragebogen, einem Haushaltsfragebogen und einem 
+individuellen Fragebogen. Die Stichproben werden nach geografischer Region (NUTS II) stratifiziert und 
+die Auswahl erfolgt proportional zur Anzahl der Haushalte oder Personen pro Region.
+
+Die Studie SHP unterscheidet sich in der Grundgesamtheit der Stichproben aufgrund unterschiedlicher
+Stichprobenauswahl. Alle drei Stichproben beinhalten Personen, die in Privathaushalten in der Schweiz 
+leben, aber nicht solche in Altersheimen, Institutionen, Gemeinschafts- oder Gefängnishäusern. 
+SHP I und II umfassen Personen, die im Telefonbuch (Festnetz oder Mobilfunk) registriert sind, 
+während SHP III alle Personen in Privathaushalten in der Schweiz umfasst, unabhängig von der Verfügbarkeit
+eines Telefonanschlusses. Es gibt Fehler bei der Stichprobenauswahl, wie z.B. Unterdeckung, Duplikate und 
+Überdeckung. Die Interviews wurden anfangs ausschließlich telefonisch durchgeführt, aber seit 2010 können 
+Haushalte auch eine face-to-face-Interviews oder eine webbasierte Version des individuellen Fragebogens 
+nutzen.
+
+Der Guide beschreibt die Follow-up-Prozedur und den Inhalt der Fragebögen des Swiss Household Panels (SHP),
+einer umfassenden Befragung von Haushalten und Individuen in der Schweiz. Das SHP folgt Haushalten, 
+die in der ersten Welle der Befragung erreicht wurden, und befragt sowohl "objektive" (Ressourcen, 
+soziale Position, Teilhabe, etc.) als auch "subjektive" Daten (Zufriedenheit, Werte, Einstellungen, etc.).
+Der Haushaltsfragebogen befasst sich mit der Zusammensetzung des Haushalts, der Unterkunft, 
+dem Lebensstandard, der finanziellen Situation und der Familie, während der individuelle Fragebogen Themen
+wie sozio-demografische Merkmale, Gesundheit, Bildung, Beschäftigung, Einkommen, soziale Integration und 
+Politik abdeckt.
+
+Die SHP führte zwischen den Wellen 21 und 22 eine zusätzliche Datenerhebung durch, um zu untersuchen, 
+wie die Haushalte im Swiss Household Panel von der Corona-Krise betroffen waren. Der Fragebogen umfasste 
+Themen wie Gesundheit, Arbeitssituation, finanzielle Situation, Homeschooling, Zeitverwendung, 
+Wohlbefinden, soziale Kohäsion, Regierungspolitik und soziale Unterstützung. Die Ergebnisse können 
+in Zusammenhang mit früheren und zukünftigen Wellen des SHP untersucht werden, um die kurz- und 
+langfristigen Auswirkungen der Pandemie zu analysieren. Erste Ergebnisse wurden als Working Paper 
+veröffentlicht.
+
+Die Studie untersucht die Rücklaufquoten und Ausfälle der Teilnehmer in drei Wellen der Schweizer
+Haushaltspanelstudie (SHP) und der Covid-19-Studie. Die ersten Wellen der SHP hatten eine Rücklaufquote 
+von 64% für SHP_I, 65% für SHP_II und 60% für SHP_III. Die Teilnehmerzahl hat im Laufe der Zeit abgenommen,
+insbesondere in der zweiten und vierten Welle der SHP_I sowie in der zweiten und dritten Welle 
+der SHP_III. In der Covid-19-Studie haben 66,6% der Befragten den Fragebogen ausgefüllt. 
+Es ist wichtig, die Auswirkungen von Ausfällen auf die Repräsentativität der Stichprobe zu überwachen,
+um die Qualität der Daten zu gewährleisten.
+
