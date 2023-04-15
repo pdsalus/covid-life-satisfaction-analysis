@@ -11,8 +11,27 @@ Hierfür sollen die Daten aller erwachsenen Befragten aufbereitet werden, die so
 ## Planung, Datenakquisition und Einlesen der Daten
 
 ### 1. Plannung
-1. Wir haben beschlossen uns zuerst mit den daten
+1. Wir haben beschlossen uns zunächst intensive mit den vorliegenden Daten auseinanderzusetzen. Hierfür haben wir uns auf den Swiss Household Panel Guide konzentriert, um unser Verständnis für die Erhebung und Strukturierung der Daten zu vertiefen. Wir haben uns dabei auf die relevanten Kapitel 1, 2 (ohne 2.6) und 4.1 des SHP-Guides fokussiert und diese kurz und prägnant zusammengefasst.
 
+2. Im Anschluss daran wurde ein Team-Meeting einberufen, um unsere Überlegungen zum praktischen Vorgehen zu besprechen. Dabei wurden notwendige Arbeitsschritte festgelegt und die Rollenverteilung sowie Verantwortlichkeiten klar definiert. Für eine detaillierte Beschreibung des Vorgehens, verweisen wir auf die folgenden Abschnitte: "Rollenverteilung", "Datenaufbereitung" und ""
+
+3. Im selben Team-Meeting haben wir uns auch gemeinsam die Dateiverwaltung angesehen. Hierfür haben wir ein GitHub-Repository angelegt, auf das sowohl die Teammitglieder als auch der Dozent zugreifen können. Zudem haben wir das grobe Dateiverzeichnis angelegt. Im nächsten Schritt haben wir die Rohdaten zur Analyse und der dazugehörige Programmiercode hochgeladen. Ebenso wurde der Grundstein für die Dokumenation gesetzt.
+
+### 2. Datenakquisition
+
+Um Zugriff auf die Rohdaten zu erhalten, wurden alle Teammitglieder beauftragt, sich bei "https://www.swissubase.ch/" anzumelden. Für die Beschaffung der benötigten Rohdaten zur Beantwortung der Fragestellung sowie für die erste Datenkontrolle, ob die Daten in R eingelesen werden können, haben wir die Anweisungen des Scrum Masters befolgt und mit SPSS Daten gearbeitet.
+
+### 3. Eigene Einflussfaktoren bestimmen
+
+Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Variablen als Bedingung für das Projekt festgelegt. Diese können einen Einfluss auf die allgemeine Lebenszufriedenheit haben und sind im Abschnitt "Beschreibung der Variablen im Datensatz" detailliert beschrieben. Zusätzlich haben wir drei weitere Variablen identifiziert, von denen wir glauben, dass sie ebenfalls einen Einfluss auf die Veränderung der allgemeinen Lebenszufriedenheit seit Beginn der Verbreitung von Covid-19 haben. Eine ausführliche Beschreibung sowie die Begründung zur Wahl der Variablen zur Erweiterung finden Sie im Abschnitt "Erweiterung des Datensatzes um drei weitere Variablen".
+
+------
+## Rollenverteilung
+
+| Teammitglied | Rollenverteilung | Verantwortungsbereich |
+| -------- | -------- | -------- |
+| Piotr Salustowicz | Scrum Master |Koordination + Programmierung |
+| Kristina Tomic | Teammitglied | Dokumentation + Testing | 
 
 ------
 ## Beschreibung der Variablen im Datensatz
@@ -42,14 +61,14 @@ Hierfür sollen die Daten aller erwachsenen Befragten aufbereitet werden, die so
 
 # Datenaufbereitung 
 
-Die Aufbereitung der Daten bestand aus 4 haupt Schritten.
+Die Aufbereitung der Daten bestand aus 4 Hauptschritten. 
 
-- 1. Der erste Schritt war die Daten einzuläsen und sich vertraulichmachen, wie man die Daten in R zusammen füren kann.
+- 1. Der erste Schritt bestand darin, die Daten einzulesen und sich vertraut zu machen, wie man die Daten in R zusammenführen kann.
 
-- 2. Schritt Zwei bestand aus dem erstellen der angegebenenen 10 Variablen Data Frame hierbei gab es einige zusätzlichen erkäntinise/entscheidungen die wir in den volgenden absetzten bespärechn:
-
-
-- 3. Der nächte Schrit bestand auss dem erweitern des Data Frame, umunsere hypoterischen Variabelen, deren validität wir in den nächsten abschnitten ansprechen weren. (Die Hypotese wieso diese ausgewählt worden sind, sehen in den vorherigen Abschitt.) Bei der Erstellung der neuen Variaben gab es folgende erkäntinsse:
+- 2. Schritt Zwei bestand aus dem Erstellen des angegebenen 10-Variablen-Data-Frames. Hierbei gab es einige zusätzliche Erkenntnisse/Entscheidungen, die wir in den folgenden Absätzen besprechen werden.
 
 
-- 4. Finaler weise haben wir das neu erstelle Data Frame als CSV abgegspeichert, so dass man dieses für die Analiesen nur noch einläsen muss und nich jedesmahl den ganzen code einläsen muss. (Hierbei gibt es 2 Codes, der erste ist der Code "Aufbereitung.r" und danach für die analyse ist der Code "Analyse.r".)
+- 3. Der nächste Schritt bestand darin, den Data Frame um unsere hypothetischen Variablen zu erweitern, deren Validität wir in den nächsten Abschnitten ansprechen werden (Die Hypothese, weshalb wir diese ausgewählt haben, sehen Sie im vorherigen Abschnitt). Bei der Erstellung der neuen Variablen haben wir folgende Erkenntnisse gewonnen:
+
+
+- 4. Zum Abschluss haben wir den neu erstellten Data Frame als CSV-Datei gespeichert, um ihn für zukünftige Analysen leichter einlesen zu können, ohne jedes Mal den gesamten Code neu zu laden. Wir haben dabei zwei Codes erstellt: "Aufbereitung.r" für die Datenaufbereitung und "Analyse.r" für die eigentliche Analyse.
