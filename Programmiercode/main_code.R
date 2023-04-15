@@ -95,26 +95,4 @@ correlations_with_SATISFACTION_CHANGE
 max(abs(correlations_with_SATISFACTION_CHANGE)) # highest abs correlation of SATISFACTION_CHANGE with AGE
 
 
-# Check correlations over full data set (warnig: can take long, could need a powerful computer and to start coment out the select line in the pipe)----
-# Doesen't work currently
-final_data_frame_numeric <- final_data_frame %>%
-  select_if(~!all(is.na(.))) %>%
-  mutate_all(as.numeric)
-
-# Get the standard deviation of each column
-sd_cols <- apply(final_data_frame_numeric, 2, sd,  na.rm = TRUE)
-sd_cols <- round
-#sd_cols <- replace(sd_cols, is.na(sd_cols), 0)
-# Find the indices of columns with standard deviation of 0
-zero_sd_cols <- which(sd_cols == 0)
-# Remove the columns with standard deviation of 0
-final_data_frame_numeric <- final_data_frame_numeric[ , -zero_sd_cols]
-
-# Correlations with the SATISFACTION_CHANGE (Warning: the SATISFACTION_CHANGE goes from better->worse, so negative correlation means that when the chousen Variable increases then the SATISFACTION_CHANGE gets better.)
-correlations_with_SATISFACTION_CHANGE <- cor(final_data_frame_numeric, use = "pairwise.complete.obs") # ["SATISFACTION_CHANGE", !(names(final_data_frame) %in% c("SATISFACTION_CHANGE"))]
-
-max(abs(correlations_with_SATISFACTION_CHANGE)) # highest abs correlation of SATISFACTION_CHANGE with AGE
-
-
-
 
