@@ -67,7 +67,9 @@ final_data_frame <- SHP_Covid_USER %>%
          CANTON = CANTON19, 
          RELATIONSHIP_STATUS = C20D29, 
          CORONA_INFECTION = C20C01,
-         HOUSEHOLD_SIZE = C20HHSIZE) %>%
+         HOUSEHOLD_SIZE = C20HHSIZE,
+         EMPLOYEED_AT_HOME = C20W02C) %>% ## OB NOCHT die verenderung anschauen.?
+  
   # Mutate some of the columns by relabeling the outputs and changing to factorial values
   mutate(SEX = factor(if_else(SEX == 1, "man", "woman"))) %>%
   mutate(CANTON = (function(x) (names(attributes(SHP19_H_USER$CANTON19)$labels)[-1:-5])[x])(CANTON)) %>%
@@ -85,7 +87,8 @@ final_data_frame <- SHP_Covid_USER %>%
   # Filter by age -> so that only persons with age >= 18 appear. With out the filter 5843 rows, with filter 5630 rows. 213 rows filterd out, because thous were people with age<18 in the questionare of the year 2019.
   filter(AGE >= 18)
 
-
+attributes(SHP_Covid_USER$C20W02c)$labels
+table(SHP_Covid_USER$C20W02c)
 # Save the final data frame----
 # write.csv(final_data_frame, file = "End_data_frame.csv")
 
