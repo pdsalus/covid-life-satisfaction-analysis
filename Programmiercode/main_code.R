@@ -95,7 +95,7 @@ final_data_frame <- SHP_Covid_USER %>%
 # Save the final data frame----
 # write.csv(final_data_frame, file = "End_data_frame.csv")
 
-# Check correlations----
+# Check correlations (Hase to be fixed)----
 final_data_frame_numeric <- final_data_frame %>%
   mutate_all(as.numeric)
 
