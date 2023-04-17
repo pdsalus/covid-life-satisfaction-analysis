@@ -83,6 +83,7 @@ final_data_frame <- SHP_Covid_USER %>%
   mutate(HOUSEHOLD_SIZE = (function(x) (names(attributes(SHP_Covid_USER$C20HHSIZE)$labels)[-1:-2])[x])(HOUSEHOLD_SIZE)) %>%
   mutate(C20W03d = replace(C20W03d, is.na(C20W03d), 0),
          C20W02c = replace(C20W02c, is.na(C20W02c), 0)) %>%
+  # There are no cases that a person is employed and sefe-emplyed, where one of the to would be from home and the other not.(Checked via code)
   mutate(WORKS_FROM_HOME = factor(if_else(C20W03d == 0 & C20W02c == 0, NA, 
                                           if_else(xor(C20W03d == 1, C20W02c == 1) & xor(C20W03d == 0, C20W02c == 0), "yes", "no")))) %>%
   mutate(HIGHEST_EDUCATION_REACHED = as_factor(HIGHEST_EDUCATION_REACHED)) %>%
