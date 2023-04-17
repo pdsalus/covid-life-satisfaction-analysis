@@ -101,5 +101,5 @@ correlations_with_SATISFACTION_CHANGE <- cor(final_data_frame_numeric, use = "pa
 correlations_with_SATISFACTION_CHANGE
 max(abs(correlations_with_SATISFACTION_CHANGE)) # highest abs correlation of SATISFACTION_CHANGE with AGE
 
-
+# Mulitvariate regresions analyse (zu machen)
 
