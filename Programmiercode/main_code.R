@@ -68,8 +68,8 @@ final_data_frame <- SHP_Covid_USER %>%
          RELATIONSHIP_STATUS = C20D29, 
          CORONA_INFECTION = C20C01,
          HOUSEHOLD_SIZE = C20HHSIZE,
-         EMPLOYEED_AT_HOME = C20W02C) %>% ## OB NOCHT die verenderung anschauen.?
-  
+         WORKS_FROM_HOME = C20W02c, # C20W03d (COVID TABEL) noch zu den Employeed at home einbauen
+         HIGHEST_EDUCATION_REACHED = EDUGR19) %>% 
   # Mutate some of the columns by relabeling the outputs and changing to factorial values
   mutate(SEX = factor(if_else(SEX == 1, "man", "woman"))) %>%
   mutate(CANTON = (function(x) (names(attributes(SHP19_H_USER$CANTON19)$labels)[-1:-5])[x])(CANTON)) %>%
@@ -82,13 +82,13 @@ final_data_frame <- SHP_Covid_USER %>%
   mutate(CORONA_INFECTION = factor(CORONA_INFECTION)) %>%
   # Add 3 additional Columes/Vactors
   mutate(HOUSEHOLD_SIZE = (function(x) (names(attributes(SHP_Covid_USER$C20HHSIZE)$labels)[-1:-2])[x])(HOUSEHOLD_SIZE)) %>%
+  mutate(WORKS_FROM_HOME = (function(x) (names(attributes(SHP_Covid_USER$C20W02c)$labels)[-1:-5])[x])(WORKS_FROM_HOME)) %>%
+  mutate(HIGHEST_EDUCATION_REACHED = as_factor(HIGHEST_EDUCATION_REACHED)) %>%
   # Select the final columns
-  select(SATISFACTION_CHANGE, SEX, AGE, CANTON, RELATIONSHIP_STATUS, WORKINGCONDITION_CHANGE, CORONA_INFECTION, Y_INCOME_MEMBER, FINANCIAL_PROBLEMS_Y, UNEMPLOYED, HOUSEHOLD_SIZE) %>%
+  select(SATISFACTION_CHANGE, SEX, AGE, CANTON, RELATIONSHIP_STATUS, WORKINGCONDITION_CHANGE, CORONA_INFECTION, Y_INCOME_MEMBER, FINANCIAL_PROBLEMS_Y, UNEMPLOYED, HOUSEHOLD_SIZE, WORKS_FROM_HOME, HIGHEST_EDUCATION_REACHED) %>%
   # Filter by age -> so that only persons with age >= 18 appear. With out the filter 5843 rows, with filter 5630 rows. 213 rows filterd out, because thous were people with age<18 in the questionare of the year 2019.
   filter(AGE >= 18)
 
-attributes(SHP_Covid_USER$C20W02c)$labels
-table(SHP_Covid_USER$C20W02c)
 # Save the final data frame----
 # write.csv(final_data_frame, file = "End_data_frame.csv")
 
