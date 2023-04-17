@@ -54,7 +54,7 @@ Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Var
 | Bezeichnung | Beschreibung |
 | -------- | -------- | 
 | 11 | NA (C20HHSIZE) |
-| 12 | NA |
+| 12 | NA (C20W02c)|
 | 13 | NA |
 
 ------
