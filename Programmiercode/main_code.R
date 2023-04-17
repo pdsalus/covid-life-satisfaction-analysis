@@ -80,7 +80,7 @@ final_data_frame <- SHP_Covid_USER %>%
   mutate(CORONA_INFECTION = (function(x) (names(attributes(SHP_Covid_USER$C20C01)$labels)[-1:-5])[x])(CORONA_INFECTION)) %>%
   mutate(CORONA_INFECTION = factor(CORONA_INFECTION)) %>%
   # Add 3 additional Columes/Vactors
-  mutate(HOUSEHOLD_SIZE = (function(x) (names(attributes(SHP_Covid_USER$C20HHSIZE)$labels)[-1:-2])[x])(HOUSEHOLD_SIZE)) %>%
+  mutate(HOUSEHOLD_SIZE = factor((function(x) (names(attributes(SHP_Covid_USER$C20HHSIZE)$labels)[-1:-2])[x])(HOUSEHOLD_SIZE))) %>%
   mutate(C20W03d = replace(C20W03d, is.na(C20W03d), 0),
          C20W02c = replace(C20W02c, is.na(C20W02c), 0)) %>%
   # There are no cases that a person is employed and sefe-emplyed, where one of the to would be from home and the other not.(Checked via code)
@@ -93,16 +93,17 @@ final_data_frame <- SHP_Covid_USER %>%
   filter(AGE >= 18)
 
 # Save the final data frame----
-# write.csv(final_data_frame, file = "End_data_frame.csv")
+#write_sav(final_data_frame, path = "End_data_frame.sav")
 
-# Check correlations (Hase to be fixed)----
+# Check correlations----
 final_data_frame_numeric <- final_data_frame %>%
   mutate_all(as.numeric)
 
 # Correlations with the SATISFACTION_CHANGE (Warning: the SATISFACTION_CHANGE goes from better->worse, so negative correlation means that when the chousen Variable increases then the SATISFACTION_CHANGE gets better.)
 correlations_with_SATISFACTION_CHANGE <- cor(final_data_frame_numeric, use = "pairwise.complete.obs") # ["SATISFACTION_CHANGE", !(names(final_data_frame) %in% c("SATISFACTION_CHANGE"))]
-correlations_with_SATISFACTION_CHANGE
-max(abs(correlations_with_SATISFACTION_CHANGE)) # highest abs correlation of SATISFACTION_CHANGE with AGE
+correlations_with_SATISFACTION_CHANGE[1,-1]
+max(abs(correlations_with_SATISFACTION_CHANGE[1,-1])) # highest abs correlation of SATISFACTION_CHANGE with AGE
 
-# Mulitvariate regresions analyse (zu machen)
-
+# multivariate regression model (to show the invluence of all the variables on the variable SATISFACTION_CHANGE)----
+fit <- lm(SATISFACTION_CHANGE ~ ., data = final_data_frame_numeric)
+summary(fit)
