@@ -68,7 +68,6 @@ final_data_frame <- SHP_Covid_USER %>%
          RELATIONSHIP_STATUS = C20D29, 
          CORONA_INFECTION = C20C01,
          HOUSEHOLD_SIZE = C20HHSIZE,
-         WORKS_FROM_HOME = C20W02c, # C20W03d (COVID TABEL) noch zu den Employeed at home einbauen
          HIGHEST_EDUCATION_REACHED = EDUGR19) %>% 
   # Mutate some of the columns by relabeling the outputs and changing to factorial values
   mutate(SEX = factor(if_else(SEX == 1, "man", "woman"))) %>%
@@ -82,7 +81,10 @@ final_data_frame <- SHP_Covid_USER %>%
   mutate(CORONA_INFECTION = factor(CORONA_INFECTION)) %>%
   # Add 3 additional Columes/Vactors
   mutate(HOUSEHOLD_SIZE = (function(x) (names(attributes(SHP_Covid_USER$C20HHSIZE)$labels)[-1:-2])[x])(HOUSEHOLD_SIZE)) %>%
-  mutate(WORKS_FROM_HOME = (function(x) (names(attributes(SHP_Covid_USER$C20W02c)$labels)[-1:-5])[x])(WORKS_FROM_HOME)) %>%
+  mutate(C20W03d = replace(C20W03d, is.na(C20W03d), 0),
+         C20W02c = replace(C20W02c, is.na(C20W02c), 0)) %>%
+  mutate(WORKS_FROM_HOME = factor(if_else(C20W03d == 0 & C20W02c == 0, NA, 
+                                          if_else(xor(C20W03d == 1, C20W02c == 1) & xor(C20W03d == 0, C20W02c == 0), "yes", "no")))) %>%
   mutate(HIGHEST_EDUCATION_REACHED = as_factor(HIGHEST_EDUCATION_REACHED)) %>%
   # Select the final columns
   select(SATISFACTION_CHANGE, SEX, AGE, CANTON, RELATIONSHIP_STATUS, WORKINGCONDITION_CHANGE, CORONA_INFECTION, Y_INCOME_MEMBER, FINANCIAL_PROBLEMS_Y, UNEMPLOYED, HOUSEHOLD_SIZE, WORKS_FROM_HOME, HIGHEST_EDUCATION_REACHED) %>%
