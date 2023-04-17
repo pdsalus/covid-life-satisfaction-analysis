@@ -92,6 +92,9 @@ final_data_frame <- SHP_Covid_USER %>%
   # Filter by age -> so that only persons with age >= 18 appear. With out the filter 5843 rows, with filter 5630 rows. 213 rows filterd out, because thous were people with age<18 in the questionare of the year 2019.
   filter(AGE >= 18)
 
+
+str(final_data_frame)
+attributes(SHP_Covid_USER$C20D29)$labels
 # Save the final data frame----
 #write_sav(final_data_frame, path = "End_data_frame.sav")
 
@@ -107,3 +110,5 @@ max(abs(correlations_with_SATISFACTION_CHANGE[1,-1])) # highest abs correlation 
 # multivariate regression model (to show the invluence of all the variables on the variable SATISFACTION_CHANGE)----
 fit <- lm(SATISFACTION_CHANGE ~ ., data = final_data_frame_numeric)
 summary(fit)
+
+##### Bruachen noch einen grafen, der die Variablen corelatioen dartelt (was aussage kreftig ist und was nicht)
