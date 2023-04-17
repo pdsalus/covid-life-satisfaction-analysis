@@ -53,7 +53,7 @@ Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Var
 ### Erweiterung des Datensatzes mit drei weiteren Variablen
 | Bezeichnung | Beschreibung |
 | -------- | -------- | 
-| 11 | NA |
+| 11 | NA (C20HHSIZE) |
 | 12 | NA |
 | 13 | NA |
 
