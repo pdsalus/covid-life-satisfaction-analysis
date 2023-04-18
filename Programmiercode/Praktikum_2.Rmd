@@ -37,11 +37,11 @@ Während der Planungsphase dieses Projekts wurden die anfallenden Aufgaben und A
 
 6. *Datenqualität und Plausibilität*: Dieser Schritt beinhaltet die Berechnung und Dokumentation der Anzahl unvollständiger Datensätze pro Variable unter Berücksichtigung von Missing Value Codes sowie auch die vollständigen Datensätze. Des Weiteren sollen die Hauptgründe für Unvollständigkeiten dokumentiert und Empfehlungen ausgesprochen werden, welche Variablen aufgrund vieler Missings möglicherweise nicht berücksichtigt werden sollten. **[Sprint 2]**
 
-7. *Auswertung*: Hier wird die tatsächliche Analyse der Daten durchgeführt, um Verbindungen zwischen den Einflussfaktoren und der Zielgröße aufzudecken. Die Ergebnisse daraus werden interpretiert und geschildert. **[Sprint 2]**
+7. *Auswertung*: Hier wird die tatsächliche Analyse der Daten durchgeführt, um Verbindungen zwischen den Einflussfaktoren und der Zielgrösse aufzudecken. Die Ergebnisse daraus werden interpretiert und geschildert. **[Sprint 2]**
 
-8. *Abschluss*: In der Projektdokumentation werden abschließend der Ausblick sowie die Zusammenfassung finalisiert. **[Sprint 3]**
+8. *Abschluss*: In der Projektdokumentation werden abschliessend der Ausblick sowie die Zusammenfassung finalisiert. **[Sprint 3]**
 
-Um den Projektfortschritt zu gewährleisten und die Zusammenarbeit optimal zu koordinieren, findet in regelmäßigen Abständen (alle 2-3 Tage) ein Teammeeting statt. Dabei wird der aktuelle Arbeitsstand ausführlich besprochen und mögliche Hindernisse oder Schwierigkeiten werden frühzeitig identifiziert, um sie effektiv zu bewältigen.
+Um den Projektfortschritt zu gewährleisten und die Zusammenarbeit optimal zu koordinieren, findet in regelmässigen Abständen (alle 2-3 Tage) ein Teammeeting statt. Dabei wird der aktuelle Arbeitsstand ausführlich besprochen und mögliche Hindernisse oder Schwierigkeiten werden frühzeitig identifiziert, um sie effektiv zu bewältigen.
 
 ### 3.2. Organisation 
 
