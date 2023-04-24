@@ -27,6 +27,8 @@ SHP16_P_USER <- read_spss("SHP16_P_USER.sav")
 SHP15_P_USER <- read_spss("SHP15_P_USER.sav")
 SHP_SO <- read_spss("SHP_SO.sav")
 
+# Add first select 
+
 # Data Frame Transformation----
 final_data_frame <- SHP_Covid_USER %>%
   # Join all data frames
@@ -94,7 +96,9 @@ final_data_frame <- SHP_Covid_USER %>%
 
 
 str(final_data_frame)
-attributes(SHP_Covid_USER$C20D29)$labels
+attributes(SHP_Covid_USER$C20D29)
+
+
 # Save the final data frame----
 #write_sav(final_data_frame, path = "End_data_frame.sav")
 
