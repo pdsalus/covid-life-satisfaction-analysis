@@ -1,14 +1,43 @@
-# Check correlations----
+# Path change to file directory of the data files----
+# Piotr
+setwd("/Users/piotr/Documents/GitHub/PM2/Lagerung der Rohdaten")
+# Kristina
+setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten")
+
+# Import packages----
+library(tidyverse)
+library(haven)
+library(ggplot2)
+
+# Data import----
+final_data_frame <- read_spss("End_data_frame.sav")
+
+# Transform the data frame to numeric values for anaysis purpeses----
 final_data_frame_numeric <- final_data_frame %>%
   mutate_all(as.numeric)
 
-# Correlations with the SATISFACTION_CHANGE (Warning: the SATISFACTION_CHANGE goes from better->worse, so negative correlation means that when the chousen Variable increases then the SATISFACTION_CHANGE gets better.)
-correlations_with_SATISFACTION_CHANGE <- cor(final_data_frame_numeric, use = "pairwise.complete.obs") # ["SATISFACTION_CHANGE", !(names(final_data_frame) %in% c("SATISFACTION_CHANGE"))]
-correlations_with_SATISFACTION_CHANGE[1,-1]
-max(abs(correlations_with_SATISFACTION_CHANGE[1,-1])) # highest abs correlation of SATISFACTION_CHANGE with AGE
+# 1.Datenqualität----
+# 1.1 Unfolstängigkeits prüfung
+neg_counts <- colSums(final_data_frame_numeric < 0, na.rm = TRUE)
+neg_counts
 
-# multivariate regression model (to show the invluence of all the variables on the variable SATISFACTION_CHANGE)----
-fit <- lm(SATISFACTION_CHANGE ~ ., data = final_data_frame_numeric)
-summary(fit)
+# 1.2 NA mengen prüfung
+library(dplyr)
+library(ggplot2)
 
-##### Bruachen noch einen grafen, der die Variablen corelatioen dartelt (was aussage kreftig ist und was nicht)
+final_data_frame_numeric %>% 
+  mutate_all(~ ifelse(is.na(.), "NA", "Existing")) %>% 
+  gather(key = "variable", value = "value") %>% 
+  group_by(variable, value) %>% 
+  summarize(n = n()) %>%
+  mutate(percentage = n / sum(n) * 100) %>% 
+  ggplot(aes(x = variable, y = n, fill = value)) + 
+  geom_col(position = "stack") + 
+  scale_fill_manual(values = c("Existing" = "#56B4E9", "NA" = "#F0E442")) +
+  geom_text(aes(label = paste0(round(percentage), "%"), y = n/2), color = "black", size = 3) +
+  labs(x = "", y = "Count", fill = "") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "bottom")
+
+# 2. 
