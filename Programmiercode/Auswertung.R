@@ -49,15 +49,16 @@ final_data_frame_numeric %>%
   gather(key = "variable", value = "value") %>% 
   group_by(variable, value) %>% 
   summarize(n = n()) %>%
-  mutate(percentage = n / sum(n) * 100) %>% 
-  ggplot(aes(x = variable, y = n, fill = value)) + 
+  mutate(prop = n / sum(n) * 100) %>% 
+  ggplot(aes(x = variable, y = prop, fill = value)) + 
   geom_col(position = "stack") + 
   scale_fill_manual(values = c("Existing" = "#56B4E9", "NA" = "#F0E442")) +
-  geom_text(aes(label = paste0(round(percentage), "%"), y = n/2), color = "black", size = 3) +
-  labs(x = "", y = "Count", fill = "") +
+  geom_text(aes(label = paste0(round(prop), "%"), y = prop/2), color = "black", size = 3) +
+  labs(x = "", y = "Proportion", fill = "") +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "bottom")
+
 
 # 2. Plausibilität der Daten
 str(final_data_frame)
