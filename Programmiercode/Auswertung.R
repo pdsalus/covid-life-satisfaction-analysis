@@ -16,10 +16,6 @@ library(ggplot2)
 # Datenimport ----
 final_data_frame <- read_spss("End_data_frame.sav")
 
-# Umwandlung des df in numerische Werte für Analysezwecke ----
-final_data_frame_numeric <- final_data_frame %>%
-  mutate_all(as.numeric)
-
 # 1.Datenqualität ----
 ## 1.1 Unvollständigkeitsprüfung -----
 
@@ -49,7 +45,7 @@ neg_counts
 #############
 
 grapfh1_1 <- function(){
-final_data_frame_numeric %>% 
+final_data_frame %>% 
   mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
   gather(key = "variable", value = "value") %>% 
   filter(value != "NA") %>%
@@ -71,7 +67,7 @@ final_data_frame_numeric %>%
 library(dplyr)
 library(ggplot2)
 
-final_data_frame_numeric %>% 
+final_data_frame %>% 
   mutate_all(~ ifelse(is.na(.), "NA", "Existing")) %>% 
   gather(key = "variable", value = "value") %>% 
   group_by(variable, value) %>% 
