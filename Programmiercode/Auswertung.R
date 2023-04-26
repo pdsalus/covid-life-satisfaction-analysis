@@ -28,6 +28,7 @@ neg_counts
 
 #############
 
+grapfh1_1 <- function(){
 final_data_frame_numeric %>% 
   mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
   gather(key = "variable", value = "value") %>% 
@@ -43,6 +44,8 @@ final_data_frame_numeric %>%
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "bottom")
+}
+
 
 # 1.2 NA mengen prüfung
 library(dplyr)
