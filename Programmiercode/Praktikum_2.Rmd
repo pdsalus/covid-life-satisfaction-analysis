@@ -13,7 +13,7 @@ output: pdf_document
 
 Diese Dokumentation enthält eine ausführliche Beschreibung des Projekts, welches sich mit den Faktoren auseinandersetzt, die mit einer Veränderung der allgemeinen Lebenszufriedenheit seit Beginn der Verbreitung von Covid-19 zusammenhängen. Die Covid-19-Pandemie hat seit ihrem Ausbruch im Jahr 2019 das Menschenleben weltweit beeinflusst, nicht nur durch direkte gesundheitliche Konsequenzen, sondern auch durch Auswirkungen auf soziale, wirtschaftliche und psychologische Aspekte. Aus diesem Grund wird das Projekt zur Analyse der Einflussfaktoren auf die Lebenszufriedenheit während dieser aussergewöhnlichen Pandemie im Modul "Data Processing with R" an der ZHAW School of Engineering durchgeführt, um ein besseres Verständnis dieser Einflussfaktoren zu erlangen. 
 
-Das Ziel dieses Projekts besteht darin, mithilfe von aufbereiteten Daten aus den Jahren 2019 und 2020 die allgemeine Lebenszufriedenheit der Befragten vor und während der Pandemie zu untersuchen und mögliche Einflussfaktoren zu identifizieren. Dazu werden demografische und sozioökonomische Variablen berücksichtigt, um ein umfassendes Verständnis der Determinanten der Lebenszufriedenheit während dieser Zeit zu erlangen. Die Datenaufbereitung beinhaltet die Auswertung aller Befragten, die sowohl an der regulären SHP-Befragung im Jahr 2019 als auch an der COVID-19-Befragung im Jahr 2020 teilgenommen haben. 
+Das Ziel dieses Projekts besteht darin, mithilfe von aufbereiteten Daten aus den Jahren 2019 und 2020 die allgemeine Lebenszufriedenheit der Befragten vor und während der Pandemie zu untersuchen und mögliche Einflussfaktoren zu identifizieren. Dazu werden demografische und sozioökonomische Variablen berücksichtigt, um ein umfassendes Verständnis der Determinanten der Lebenszufriedenheit während dieser Zeit zu erlangen. . Die Datenaufbereitung beinhaltet die Auswertung aller erwachsenen Befragten, die sowohl an der regulären SHP-Befragung im Jahr 2019 als auch an der COVID-19-Befragung im Jahr 2020 teilgenommen haben.
 Eine sorgfältige Datenaufbereitung und präzise Analyse sind entscheidend, um wichtige Erkenntnisse über die Auswirkungen von Covid-19 auf die Lebenszufriedenheit der Befragten zu gewinnen. Durch die Durchführung dieses Projekts werden wertvolle Einblicke in die Auswirkungen der Covid-19-Pandemie auf die Lebensqualität gewonnen.
 
 Die vorliegende Projektdokumentation bietet eine umfassende Darstellung der einzelnen Projektphasen, angefangen bei der Konzeption und Planung, über die Datenakquisition, -aufbereitung, -analyse und -qualität bis hin zu den abschliessenden Ergebnissen und Ausblick. Mit dieser Dokumentation soll ein transparenter Einblick in den gesamten Projektablauf gewährt werden, sodass alle Beteiligten und Interessierten die Möglichkeit haben, die Vorgehensweise und Erkenntnisse nachzuvollziehen. Ziel ist es, wichtige Erkenntnisse über die Einflussfaktoren auf die Lebenszufriedenheit während der Covid-19-Pandemie zu gewinnen und so einen Beitrag zur Bewältigung der Krise zu leisten.
@@ -31,9 +31,9 @@ Während der Planungsphase dieses Projekts wurden die anfallenden Aufgaben und A
 
 3.	*Datenmanagement*: Um eine reibungslose Zusammenarbeit zu gewährleisten, erhalten alle involvierten Personen (Teammitglieder und Dozent) Zugriff auf die Dateiverwaltung. Hierfür wird ein GitHub-Repository mit einer übersichtlichen Struktur angelegt. Ebenso erfolgt in diesem Schritt die Datenakquisition. **[Sprint 1]**
 
-4. *Datenaufarbeitung*: Dieser Schritt erfordert eine sorgfältige Vorbereitung. Um die vorhandenen Daten für die Analyse nutzen zu können, ist eine gründliche Aufbereitung notwendig. Hierbei müssen die Daten bereinigt und konsolidiert werden, verschiedene Datenquellen müssen zusammengeführt werden und die Datenstrukturen müssen angepasst werden. **[Sprint 1]**
+4. *Eigene Einflussfaktoren bestimmen*: Drei weitere Einflussfaktoren sollen ermittelt werden, die ebenfalls einen Einfluss auf die allgemeine Lebenszufriedenheit während der Covid-19-Pandemie haben. Die Analyse berücksichtigt die Erweiterung der Einflussfaktoren, um eine ganzheitliche Betrachtung der Zusammenhänge sicherzustellen. **[Sprint 1]**
 
-5. *Eigene Einflussfaktoren bestimmen*: Drei weitere Einflussfaktoren sollen ermittelt werden, die ebenfalls einen Einfluss auf die allgemeine Lebenszufriedenheit während der Covid-19-Pandemie haben. Die Analyse berücksichtigt die Erweiterung der Einflussfaktoren, um eine ganzheitliche Betrachtung der Zusammenhänge sicherzustellen. **[Sprint 1]**
+5. *Datenaufarbeitung*: Dieser Schritt erfordert eine sorgfältige Vorbereitung. Um die vorhandenen Daten für die Analyse nutzen zu können, ist eine gründliche Aufbereitung notwendig. Hierbei müssen die Daten bereinigt und konsolidiert werden, verschiedene Datenquellen müssen zusammengeführt werden und die Datenstrukturen müssen angepasst werden. **[Sprint 1]**
 
 6. *Datenqualität und Plausibilität*: Dieser Schritt beinhaltet die Berechnung und Dokumentation der Anzahl unvollständiger Datensätze pro Variable unter Berücksichtigung von Missing Value Codes sowie auch die vollständigen Datensätze. Des Weiteren sollen die Hauptgründe für Unvollständigkeiten dokumentiert und Empfehlungen ausgesprochen werden, welche Variablen aufgrund vieler Missings möglicherweise nicht berücksichtigt werden sollten. **[Sprint 2]**
 
@@ -63,6 +63,13 @@ Um Zugriff auf die Rohdaten zu erhalten, haben wir beschlossen, dass alle Teammi
 
 ## 5. Datenaufbereitung 
 
+### Entschluss am Ende zu Filtern aufgrund der Altersfilterung und einen Algemeine èberblickung, findung der drei 3 Variabeln und wenige Daten werden vom Filter rausgefilter (ermittlung über code und vertrautmachung des datensatzes) 
+
+## hier beschreibung der variablen
+
+## Age-Filter : Angabe alle Personen, die in diesem Covid sollen volljährig sein - hierbei nach Absprache mit Stakeholder entschlossen, einen simplen Filter zu bauen um die Angabe zu verfolgen auf basis des AGE nummeric ohne weiter unterzusuchen, ohne ermittlung des genauen geburtsdatum zur Volläjährigkeit
+
+
 Die Aufbereitung der Daten bestand aus 4 Hauptschritten. 
 
 - 1. Der erste Schritt bestand darin, die Daten einzulesen und sich vertraut zu machen, wie man die Daten in R zusammenführen kann.
@@ -80,33 +87,42 @@ Die Aufbereitung der Daten bestand aus 4 Hauptschritten.
 
 ## 8. Ausblick 
 
-## Beschreibung der Variablen im Datensatz
+## 9. Anhang
 
-Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Variablen als Bedingung für das Projekt festgelegt. Diese können einen Einfluss auf die allgemeine Lebenszufriedenheit haben und sind in diesem Abschnitt detailliert beschrieben. Zusätzlich haben wir drei weitere Variablen identifiziert, die ebenfalls einen Einfluss auf die Veränderung der allgemeinen Lebenszufriedenheit seit Beginn der Verbreitung von Covid-19 haben. Eine ausführliche Beschreibung sowie die Begründung zur Wahl der Variablen zur Erweiterung finden Sie im Abschnitt "Erweiterung des Datensatzes um drei weitere Variablen".
+### 9.1. Beschreibung der Variablen im Datensatz
 
-### Inhaltiche Variablen des Datensatzes
+Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Variablen als Bedingung für das Projekt festgelegt. Diese können einen Einfluss auf die allgemeine Lebenszufriedenheit haben und sind im Abschnitt "9.2. Inhaltiche Variablen des Datensatzes" detailliert beschrieben. Zusätzlich haben wir drei weitere Variablen identifiziert, die ebenfalls einen Einfluss auf die Veränderung der allgemeinen Lebenszufriedenheit seit Beginn der Verbreitung von Covid-19 haben. Eine ausführliche Beschreibung sowie die Begründung zur Wahl der Variablen zur Erweiterung finden Sie im Abschnitt "9.3. Erweiterung des Datensatzes mit drei Zusatzvariablen".
 
-| Index |Bezeichnung | Beschreibung |
-|-- | --------- | ----------- | 
-| 1 | SATISFACTION_CHANGE | Änderung der allgemeinen Lebenszufriedenheit von 2019 auf 2020 (schlechter, gleich, besser) |
-| 2 | SEX | Geschlecht des/der Befragten |
-| 3 | AGE | Alter des/der Befragten |
-| 4 | CANTON | Kanton des Wohnortes des/der Befragten |
-| 5 | RELATIONSHIP_STATUS | Beziehungsstatus des/der Befragten (in eienr Beziehung, nicht in einer Beziehung) |
-| 6 | WORKINGCONDITION_CHANGE | Kurzfristige Änderung der Arbeitssituation des/der Befragten nach Pandemiebeginn (ja = wurde Arbeitslos, Kurzarbeit, arbeitet weniger z.B. wegen Kinderbetreuung, eigenes Geschäft ist direkt von Pandemie betroffen, sonst nein)|
-| 7 | CORONA_INFECTION | Corona Infektion selbst oder in der Umgebung (nein, ja) |
-| 8 | Y_INCOME_MEMBER |Jährliches Netto-Haushaltseinkommen pro Haushaltsmitglied |
-| 9 | FINANCIAL_PROBLEMS_Y | Finanzielle Probleme in der Jugend |
-| 10 | UNEMPLOYED | War Person mindestens einmal Arbeitslos zwischen 2015 und 2019? |
+### 9.2. Inhaltiche Variablen des Datensatzes
 
-
-### Erweiterung des Datensatzes mit drei weiteren Variablen
-
-| Index | Bezeichnung | Beschreibung |
-|-- | --------- | ----------- | 
-| 11 | HOUSEHOLD_SIZE | Die Grösse des Haushaltes in dem der/die Befragte lebt |
-| 12 | WORKS_FROM_HOME (C20W02c + C20W03d)| Arbeitet die Person von Zuhause aus ? |
-| 13 | HIGHEST_EDUCATION_REACHED | Höchster Bildungsabschluss des/der Befragten |
+| Index |Bezeichnung | Beschreibung | Datenquelle |
+|-- | -----------| ----------- | ---------- |
+| 1 | SATISFACTION_CHANGE | Änderung der allgemeinen Lebenszufriedenheit von 2019 auf 2020 (schlechter, gleich, besser) | SHP_Covid_USER/C20PC44 & SHP19_P_USER/P19C44 |
+| 2 | SEX | Geschlecht des/der Befragten | SHP_Covid_USER/C20SEX |
+| 3 | AGE | Alter des/der Befragten | SHP19_P_USER/AGE19 |
+| 4 | CANTON | Kanton des Wohnortes des/der Befragten |  SHP19_H_USER/CANTON19 |
+| 5 | RELATIONSHIP_STATUS | Beziehungsstatus des/der Befragten (in eienr Beziehung, nicht in einer Beziehung) | SHP_Covid_USER/C20D29 |
+| 6 | WORKINGCONDITION_CHANGE | Kurzfristige Änderung der Arbeitssituation des/der Befragten nach Pandemiebeginn (ja = wurde Arbeitslos, Kurzarbeit, arbeitet weniger z.B. wegen Kinderbetreuung, eigenes Geschäft ist direkt von Pandemie betroffen, sonst nein)| SHP_Covid_USER/C20W01, -/C20W02a, -/C20W02b, -/C20W03a, -/C20W03b & -/C20W03c |
+| 7 | CORONA_INFECTION | Corona Infektion selbst oder in der Umgebung (nein, ja) | SHP_Covid_USER/C20C01 |
+| 8 | Y_INCOME_MEMBER |Jährliches Netto-Haushaltseinkommen pro Haushaltsmitglied | SHP19_H_USER/I19HTYN & -/NBPERS19 |
+| 9 | FINANCIAL_PROBLEMS_Y | Finanzielle Probleme in der Jugend | SHP_SO/P..O58 |
+| 10 | UNEMPLOYED | War Person mindestens einmal Arbeitslos zwischen 2015 und 2019? | SHP19_P_USER/I19UNEY, SHP18_P_USER/I18UNEY, SHP17_P_USER/I17UNEY, SHP16_P_USER/I16UNEY & SHP15_P_USER/I15UNEY |
 
 
+### 9.3. Erweiterung des Datensatzes mit drei Zusatzvariablen
+
+Der Datensatz wurde um drei zusätzliche Faktoren erweitert, welche im Folgenden näher erläutert werden.Der Datensatz wurde um drei zusätzliche Faktoren erweitert, welche im Folgenden näher erläutert werden. Die Wahl dieser Einflussfaktoren basiert auf ihrer Relevanz und Bedeutung für die Untersuchung.
+
+| Index | Bezeichnung | Beschreibung | Datenquelle |
+|-- | -----------| ----------- | ---------- |
+| 11 | HOUSEHOLD_SIZE | Die Grösse des Haushaltes in dem der/die Befragte lebt | SHP_Covid_USER/C20HHSIZE |
+| 12 | WORKS_FROM_HOME | Arbeitet die Person von Zuhause aus ? | SHP_Covid_USER/C20W02c & -/C20W03d |
+| 13 | HIGHEST_EDUCATION_REACHED | Höchster Bildungsabschluss des/der Befragten | SHP19_P_USER/EDUGR19 |
+
+**HOUSEHOLD_SIZE**: Der Einfluss der Haushaltsgrösse auf die Lebenszufriedenheit nach Corona kann komplex sein und von vielen individuellen und gesellschaftlichen Faktoren abhängen. Eine grössere Haushaltsgrösse kann sowohl positive als auch negative Auswirkungen haben. Auf der einen Seite kann es zu einer höheren sozialen Unterstützung führen, da es mehr Personen gibt, mit denen man in Kontakt treten kann. Auf der anderen Seite kann eine grössere Haushaltsgrösse auch zu höherer Belastung führen, insbesondere wenn die Bedingungen für die Quarantäne nicht optimal sind und die Bewohnerinnen und Bewohner möglicherweise in beengten Verhältnissen leben müssen. Zusätzlich kann die Haushaltsgrösse auch einen Einfluss auf den Grad der Sorge um die Gesundheit haben, insbesondere wenn ältere oder anfälligere Personen im Haushalt leben. Letztendlich können jedoch auch andere Faktoren eine Rolle spielen, die die Beziehung zwischen der Haushaltsgrösse und der Lebenszufriedenheit nach Corona beeinflussen. Wichtig zu erwähnen ist, dass dies Möglichkeiten sindDie Haushaltsgrösse könnte einen Einfluss darauf haben, wie viel Platz und Privatsphäre eine Person während der Quarantäne haben oder zum Beispiel kann eine grössere Haushaltsgrösse zu einer höheren sozialen Unterstützung führen, da es mehr Personen gibt, mit denen man in Kontakt treten kann. Es ist wichtig zu beachten, dass die Auswirkungen dieser Variablen auf die Lebenszufriedenheit komplex sein können und von vielen individuellen und gesellschaftlichen Faktoren abhängen und wir oben nur Annahmen stellen.
+
+**WORKS_FROM_HOME**: 
+
+
+**HIGHEST_EDUCATION_REACHED**: 
 
