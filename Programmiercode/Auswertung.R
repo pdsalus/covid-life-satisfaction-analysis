@@ -10,7 +10,7 @@ library(haven)
 library(ggplot2)
 
 # Data import----
-final_data_frame <- read_spss("End_data_frame.sav")
+final_data_frame <- read_spss("End_data_frame.sav") 
 
 # Transform the data frame to numeric values for anaysis purpeses----
 final_data_frame_numeric <- final_data_frame %>%
