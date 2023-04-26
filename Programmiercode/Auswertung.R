@@ -19,6 +19,8 @@ final_data_frame_numeric <- final_data_frame %>%
 # 1.Datenqualität----
 # 1.1 Unfolstängigkeits prüfung
 # attributes(final_data_frame$SEX)$labels # der folgegnde code wurde angewenet auf allen spalten des Data frames, so das man erkenen konnte, dass alle fehlerhavent angaben, ein factor wert in der Form einer netagiven zahl. dies erlaubt uns danach, die factor dataframe in eine numerische form zu biringen und über eine abfraeg anzeiegn, ob es felerhavet von der erfassung/transformaitonen des daten provider fehler hatte.
+attributes(final_data_frame$AGE)$labels
+
 
 neg_counts <- colSums(final_data_frame_numeric < 0, na.rm = TRUE)
 neg_counts
