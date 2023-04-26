@@ -78,6 +78,7 @@ final_data_frame <- SHP_Covid_USER %>%
          HOUSEHOLD_SIZE = C20HHSIZE,
          HIGHEST_EDUCATION_REACHED = EDUGR19) %>% 
   # Mutate some of the columns by relabeling the outputs and changing to factorial values
+  mutate(AGE = as.numeric(AGE)) %>%
   mutate(SEX = factor(if_else(SEX == 1, "man", "woman"))) %>%
   mutate(CANTON = (function(x) (names(attributes(SHP19_H_USER$CANTON19)$labels)[-1:-5])[x])(CANTON)) %>%
   mutate(CANTON = factor(CANTON)) %>%
