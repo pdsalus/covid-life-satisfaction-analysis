@@ -4,13 +4,6 @@ author: "Piotr Salustowicz, Kristina Tomic"
 date: "2023-04-11"
 output: pdf_document
 ---
-```{r setup, include=FALSE}
-library(knitr)
-
-knit("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Programmiercode/main_code.R")
-
-knit("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Programmiercode/Auswertung.R")
-```
 
 ## 1. Zusammenfassung
 
@@ -90,28 +83,19 @@ Die Aufbereitung der Daten bestand aus 4 Hauptschritten.
 
 ## 6. Datenquilität / Plausibilisierung
 
+In diesem Abschnitt geht es darum, die Qualität des vorliegenden Datensatzes zu analysieren und zu bewerten. Dazu werden zunächst die unvollständigen Datensätze untersucht und dokumentiert. Dabei werden alle Missing Value Codes wie 'other error', 'filter error' usw. als unvollständig betrachtet. Ziel ist es, die Anzahl unvollständiger Datensätze für jede Variable zu berechnen und zu dokumentieren. Auf Basis dieser Analyse werden Empfehlungen ausgesprochen, welche Variablen aufgrund vieler Missing Values möglicherweise nicht berücksichtigt werden sollten und inwiefern die Datenqualität für die geplante Auswertung ausreichend ist.
+
+### 6.1. Überprüfung der Datenintegrität: Konvertierung von Factor- zu Numerical-Dataframe und Fehleranalyse 
+
 ```{r, include=FALSE}
 
 #attributes(final_data_frame$"SPALTENNAME")$labels 
 
 ```
 
-In diesem Abschnitt geht es darum, die Qualität des vorliegenden Datensatzes zu analysieren und zu bewerten. Dazu werden zunächst die unvollständigen Datensätze untersucht und dokumentiert. Dabei werden alle Missing Value Codes wie 'other error', 'filter error' usw. als unvollständig betrachtet. Ziel ist es, die Anzahl unvollständiger Datensätze für jede Variable zu berechnen und zu dokumentieren. Auf Basis dieser Analyse werden Empfehlungen ausgesprochen, welche Variablen aufgrund vieler Missing Values möglicherweise nicht berücksichtigt werden sollten und inwiefern die Datenqualität für die geplante Auswertung ausreichend ist.
+Der oben gezeigte Code wurde auf alle Spalten des Datenrahmens angewendet, um festzustellen, dass alle fehlerhaften Einträge als Faktor-Wert in Form einer negativen Zahl vorliegen. Dadurch können wir den Faktor-Datenrahmen in eine numerische Form umwandeln und überprüfen, ob es Fehler bei der Datenerfassung oder -transformation durch den Provider gab.
 
-### 6.1. Überprüfung der Datenintegrität: Konvertierung von Factor- zu Numerical-Dataframe und Fehleranalyse 
-
-```{r, include=TRUE}
-
-#attributes(final_data_frame$"SPALTENNAMEN")$labels 
-
-```
-Der oben ersichtliche Code wurde auf alle Spalten des Data Frames angewendet, um zu erkennen, dass alle fehlerhaften Angaben als Factor-Wert in der Form einer negativen Zahl vorliegen. Dadurch können wir den Factor-Dataframe in eine numerische Form bringen und über eine Abfrage anzeigen,ob es Fehler bei der Erfassung oder Transformation der Daten durch den Provider gab.
-
-```{r, include=FALSE}
-
-attributes(final_data_frame$"AGE")$labels 
-
-```
+Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt. 
 
 
 ## 7. Auswertung / Diskussion

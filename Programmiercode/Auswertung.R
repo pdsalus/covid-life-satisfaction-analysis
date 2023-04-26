@@ -19,24 +19,21 @@ final_data_frame <- read_spss("End_data_frame.sav")
 ## 1.1 Unvollständigkeitsprüfung -----
 
 # Kontrolle für uns (informativ)
-
-'''
-attributes(final_data_frame$SATISFACTION_CHANGE)$labels
-attributes(final_data_frame$SEX)$labels
-attributes(final_data_frame$AGE)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
-attributes(final_data_frame$CANTON)$labels
-attributes(final_data_frame$RELATIONSHIP_STATUS)$labels
-attributes(final_data_frame$WORKINGCONDITION_CHANGE)$labels
-attributes(final_data_frame$CORONA_INFECTION)$labels
-attributes(final_data_frame$Y_INCOME_MEMBER)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
-attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
-attributes(final_data_frame$UNEMPLOYED)$labels
-attributes(final_data_frame$HOUSEHOLD_SIZE)$labels
-attributes(final_data_frame$WORKS_FROM_HOME)$labels
-attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
-attributes(final_data_frame$HIGHEST_EDUCATION_REACHED)$labels # Die Fehlermeldung bezog sich auf die Labels 1 und 2, die jedoch nicht in unserem Datenrahmen vorhanden sind (siehe: table(final_data_frame$HIGHEST_EDUCATION_REACHED))
-table(final_data_frame$HIGHEST_EDUCATION_REACHED)
-'''
+#attributes(final_data_frame$SATISFACTION_CHANGE)$labels
+#attributes(final_data_frame$SEX)$labels
+#attributes(final_data_frame$AGE)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
+#attributes(final_data_frame$CANTON)$labels
+#attributes(final_data_frame$RELATIONSHIP_STATUS)$labels
+#attributes(final_data_frame$WORKINGCONDITION_CHANGE)$labels
+#attributes(final_data_frame$CORONA_INFECTION)$labels
+#attributes(final_data_frame$Y_INCOME_MEMBER)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
+#attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
+#attributes(final_data_frame$UNEMPLOYED)$labels
+#attributes(final_data_frame$HOUSEHOLD_SIZE)$labels
+#attributes(final_data_frame$WORKS_FROM_HOME)$labels
+#attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
+#attributes(final_data_frame$HIGHEST_EDUCATION_REACHED)$labels # Die Fehlermeldung bezog sich auf die Labels 1 und 2, die jedoch nicht in unserem Datenrahmen vorhanden sind (siehe: table(final_data_frame$HIGHEST_EDUCATION_REACHED))
+#table(final_data_frame$HIGHEST_EDUCATION_REACHED)
 
 # Anzahl der negativen Werte pro Spalte des Datenrahmens
 neg_counts <- colSums(final_data_frame < 0, na.rm = TRUE)
@@ -61,7 +58,7 @@ final_data_frame %>%
         legend.position = "bottom")
 }
 
-grafik_1()
+fehlermeldungsgrafik()
 
 ### Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
 library(dplyr)
