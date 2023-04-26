@@ -11,6 +11,7 @@ setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten
 library(tidyverse)
 library(haven)
 library(ggplot2)
+library(foreign)
 
 # Datenimport in numerischer Form ----
 final_data_frame <- read_spss("End_data_frame.sav")
