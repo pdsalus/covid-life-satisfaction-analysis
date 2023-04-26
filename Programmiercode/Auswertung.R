@@ -82,4 +82,35 @@ final_data_frame %>%
 }
 
 # 2. Plausibilität der Daten
-str(final_data_frame)
+final_data_frame <- read.spss("End_data_frame.sav", to.data.frame = TRUE)
+bfs_prepared <- read.csv("bfs_prepared.csv")
+# 2.1 Man zu frau vertielung (Solten aber warscheinlich nocht die plot art endern)
+# Compute gender distribution for both datasets
+final_data_frame_SEX_count <- table(final_data_frame$SEX)
+bfs_prepared_SEX_count <- table(bfs_prepared$SEX)
+
+# Combine gender counts into a data frame
+gender_counts <- data.frame(
+  Dataset = c(rep("Final Data Frame", length(final_data_frame_SEX_count)), 
+              rep("BFS Prepared", length(bfs_prepared_SEX_count))),
+  Gender = c(names(final_data_frame_SEX_count), names(bfs_prepared_SEX_count)),
+  Count = c(final_data_frame_SEX_count, bfs_prepared_SEX_count)
+)
+
+# Compute relative values for each dataset
+gender_counts <- gender_counts %>%
+  group_by(Dataset) %>%
+  mutate(Relative_Count = Count / sum(Count))
+
+# Plot gender distribution using pie chart
+ggplot(gender_counts, aes(x = "", y = Relative_Count, fill = Gender)) +
+  geom_bar(width = 1, stat = "identity") +
+  coord_polar("y", start = 0) +
+  facet_wrap(~ Dataset) +
+  theme_void() +
+  labs(fill = "Gender", y = "") +
+  scale_y_continuous(labels = scales::percent) +
+  ggtitle("Gender Distribution")
+
+# 2.2 Altersgruppe
+
