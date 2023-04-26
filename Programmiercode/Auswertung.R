@@ -1,5 +1,4 @@
 # Pfadwechsel zum Dateiverzeichnis der Datendateien ----
-
 # ACHTUNG: Beachten Sie, dass die Variable dataPath so angepasst werden sollte,
 # dass sie dem Speicherort auf dem Computer des Benutzers entspricht!
 
@@ -13,38 +12,38 @@ library(tidyverse)
 library(haven)
 library(ggplot2)
 
-# Datenimport ----
+# Datenimport in numerischer Form ----
 final_data_frame <- read_spss("End_data_frame.sav")
 
 # 1.Datenqualität ----
 ## 1.1 Unvollständigkeitsprüfung -----
 
-# Kontrolle für uns
+# Kontrolle für uns (informativ)
+
+'''
 attributes(final_data_frame$SATISFACTION_CHANGE)$labels
 attributes(final_data_frame$SEX)$labels
-attributes(final_data_frame$AGE)$labels
+attributes(final_data_frame$AGE)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
 attributes(final_data_frame$CANTON)$labels
 attributes(final_data_frame$RELATIONSHIP_STATUS)$labels
 attributes(final_data_frame$WORKINGCONDITION_CHANGE)$labels
 attributes(final_data_frame$CORONA_INFECTION)$labels
-attributes(final_data_frame$Y_INCOME_MEMBER)$labels
+attributes(final_data_frame$Y_INCOME_MEMBER)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
 attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
 attributes(final_data_frame$UNEMPLOYED)$labels
 attributes(final_data_frame$HOUSEHOLD_SIZE)$labels
 attributes(final_data_frame$WORKS_FROM_HOME)$labels
 attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
-attributes(final_data_frame$HIGHEST_EDUCATION_REACHED)$labels #errors sind 1 und 2 aber haben keine 1 und 2 in den daten geprüft mit dem nechstem code (Table)
+attributes(final_data_frame$HIGHEST_EDUCATION_REACHED)$labels # Die Fehlermeldung bezog sich auf die Labels 1 und 2, die jedoch nicht in unserem Datenrahmen vorhanden sind (siehe: table(final_data_frame$HIGHEST_EDUCATION_REACHED))
 table(final_data_frame$HIGHEST_EDUCATION_REACHED)
-
+'''
 
 # Anzahl der negativen Werte pro Spalte des Datenrahmens
-neg_counts <- colSums(final_data_frame_numeric < 0, na.rm = TRUE)
+neg_counts <- colSums(final_data_frame < 0, na.rm = TRUE)
 neg_counts
 
-
-#############
-
-grapfh1_1 <- function(){
+### Grafik zu "Erkennen von Faktoren mit negativen Zahlen im Datensatz"  ----
+fehlermeldungsgrafik <- function(){
 final_data_frame %>% 
   mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
   gather(key = "variable", value = "value") %>% 
@@ -62,11 +61,13 @@ final_data_frame %>%
         legend.position = "bottom")
 }
 
+grafik_1()
 
-# 1.2 NA mengen prüfung
+### Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
 library(dplyr)
 library(ggplot2)
 
+fehlanzeige <- function(){
 final_data_frame %>% 
   mutate_all(~ ifelse(is.na(.), "NA", "Existing")) %>% 
   gather(key = "variable", value = "value") %>% 
@@ -81,7 +82,7 @@ final_data_frame %>%
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "bottom")
-
+}
 
 # 2. Plausibilität der Daten
 str(final_data_frame)
