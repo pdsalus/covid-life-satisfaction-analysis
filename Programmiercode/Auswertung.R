@@ -93,11 +93,15 @@ final_data_frame <- read.spss("End_data_frame.sav", to.data.frame = TRUE)
 bfs_prepared <- read.csv("bfs_prepared.csv")
 
 ## 2.1 Geschlechtsverteilung ---- 
-# Berechnung der Geschlechterverteilung für beide Datensätze
+# Compute gender distribution for both datasets
 final_data_frame_SEX_count <- table(final_data_frame$SEX)
-bfs_prepared_SEX_count <- table(bfs_prepared$SEX)
+bfs_prepared_SEX_count <- t(aggregate(BFSPOP ~ SEX, bfs_prepared, sum))
+colnames(bfs_prepared_SEX_count) <- bfs_prepared_SEX_count[1, ]
+# Remove the first row
+bfs_prepared_SEX_count <- bfs_prepared_SEX_count[-1, ]
 
-# Kombination der Geschlechterzahlen in einem df
+
+# Combine gender counts into a data frame
 gender_counts <- data.frame(
   Dataset = c(rep("Final Data Frame", length(final_data_frame_SEX_count)), 
               rep("BFS Prepared", length(bfs_prepared_SEX_count))),
@@ -105,10 +109,12 @@ gender_counts <- data.frame(
   Count = c(final_data_frame_SEX_count, bfs_prepared_SEX_count)
 )
 
-# Berechnung der relativen Werte für jeden Datensatz
+# Compute relative values for each dataset
 gender_counts <- gender_counts %>%
+  mutate(Count = as.numeric(Count)) %>%
   group_by(Dataset) %>%
   mutate(Relative_Count = Count / sum(Count))
+
 
 # Darstellung der Geschlechterverteilung in einem Kreisdiagramm
 geschlechterverteilung_plot <- function(){
@@ -136,12 +142,12 @@ geschlechterverteilung_plot()
 library(gridExtra)
 # Create histogram for each dataset
 final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
-  geom_histogram(binwidth = 5, color = "black", fill = "lightblue") +
+  geom_histogram(binwidth = 1, color = "black", fill = "lightblue") +
   labs(x = "Age", y = "Count", title = "Final Data Frame") +
   theme_minimal()
 
-bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE)) +
-  geom_histogram(binwidth = 5, color = "black", fill = "lightblue") +
+bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
+  geom_bar(stat = "identity", color = "black", fill = "lightblue") +
   labs(x = "Age", y = "Count", title = "BFS Prepared") +
   theme_minimal()
 
