@@ -53,7 +53,9 @@ final_data_frame %>%
   geom_col(position = "stack") + 
   scale_fill_manual(values = c("Positive" = "#56B4E9", "Negative" = "#F0E442")) +
   geom_text(aes(label = paste0(round(percentage), "%"), y = percentage/2), color = "black", size = 3) +
-  labs(x = "", y = "Proportion", fill = "") +
+  labs(x = "", y = "Proportion", fill = "", caption = "Abb. 2. Visualisierung der Proportionen von positiven und negativen Werten im Datensatz, 
+  wobei alle fehlerhaften Einträge als negative Zahlen vorliegen. Daten vom des Swiss Household Panels (SHP).
+       Die Daten wurden im Zeitraum von 2019 bis 2020 erhoben.") +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "bottom")
@@ -66,21 +68,24 @@ library(dplyr)
 library(ggplot2)
 
 fehlanzeige <- function(){
-final_data_frame %>% 
-  mutate_all(~ ifelse(is.na(.), "NA", "Existing")) %>% 
-  gather(key = "variable", value = "value") %>% 
-  group_by(variable, value) %>% 
-  summarize(n = n()) %>%
-  mutate(prop = n / sum(n) * 100) %>% 
-  ggplot(aes(x = variable, y = prop, fill = value)) + 
-  geom_col(position = "stack") + 
-  scale_fill_manual(values = c("Existing" = "#56B4E9", "NA" = "#F0E442")) +
-  geom_text(aes(label = paste0(round(prop), "%"), y = prop/2), color = "black", size = 3) +
-  labs(x = "", y = "Proportion", fill = "") +
-  theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+  final_data_frame %>% 
+    mutate_all(~ ifelse(is.na(.), "Fehlende Werte", "Vorhandene Werte")) %>% 
+    gather(key = "variable", value = "value") %>% 
+    group_by(variable, value) %>% 
+    summarize(n = n()) %>%
+    mutate(prop = n / sum(n) * 100) %>% 
+    ggplot(aes(x = variable, y = prop, fill = value)) + 
+    geom_col(position = "stack") + 
+    scale_fill_manual(values = c("Vorhandene Werte" = "#56B4E9", "Fehlende Werte" = "#F0E442")) +
+    geom_text(aes(label = paste0(round(prop, 2), "%")), position = position_stack(vjust = 0.5), color = "black", size = 4) +
+    labs(x = "", y = "Anteil", fill = "", caption = "Abb. 3. Visualisierung des Anteils vorhandener und fehlender Werte in einem Datensatz, 
+         basierend auf Daten des Swiss Household Panels (SHP). Die Daten wurden im Zeitraum von 2019 bis 2020 erhoben.") +
+    theme_bw() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1),
+          legend.position = "bottom")
 }
+
+fehlanzeige()
 
 # 2. Plausibilität der Daten
 final_data_frame <- read.spss("End_data_frame.sav", to.data.frame = TRUE)
