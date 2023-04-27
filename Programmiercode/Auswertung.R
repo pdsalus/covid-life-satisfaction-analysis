@@ -132,6 +132,22 @@ geschlechterverteilung_plot()
 
 
 ## 2.2 Altersgruppe ----
+# install.packages("gridExtra")
+library(gridExtra)
+# Create histogram for each dataset
+final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
+  geom_histogram(binwidth = 5, color = "black", fill = "lightblue") +
+  labs(x = "Age", y = "Count", title = "Final Data Frame") +
+  theme_minimal()
+
+bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE)) +
+  geom_histogram(binwidth = 5, color = "black", fill = "lightblue") +
+  labs(x = "Age", y = "Count", title = "BFS Prepared") +
+  theme_minimal()
+
+# Combine histograms into a grid
+grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
+
 
 # 3. Auswertung
 # 3.1 Univariablen zu allen Spalten ---- 
