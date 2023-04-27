@@ -257,4 +257,18 @@ beziehung_pie <- function(){
 beziehung_pie()
 
 
+#######
+
+# 3.2 Bivariablen
+## SEX
+ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
+  geom_bar(position = "dodge", alpha = 0.8) +
+  labs(x = "Satisfaction Change", y = "Count", fill = "Sex") +
+  theme(axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14),
+        legend.position = c(0.8, 0.2),
+        legend.title = element_text(size = 12)) +
+  scale_fill_manual(values = c("#4B4E6D", "#DAA49A"))
+
+
 
