@@ -133,8 +133,8 @@ geschlechterverteilung_plot()
 
 ## 2.2 Altersgruppe ----
 
-
-# Univariablen zu allen Spalten ---- 
+# 3. Auswertung
+# 3.1 Univariablen zu allen Spalten ---- 
 
 ## SATISFACTION_CHANGE ----
 
