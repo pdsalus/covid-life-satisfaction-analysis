@@ -87,15 +87,17 @@ fehlanzeige <- function(){
 
 fehlanzeige()
 
-# 2. Plausibilität der Daten
+# 2. Plausibilität der Daten ----
+
 final_data_frame <- read.spss("End_data_frame.sav", to.data.frame = TRUE)
 bfs_prepared <- read.csv("bfs_prepared.csv")
-# 2.1 Man zu frau vertielung (Solten aber warscheinlich nocht die plot art endern)
-# Compute gender distribution for both datasets
+
+## 2.1 Geschlechtsverteilung ---- 
+# Berechnung der Geschlechterverteilung für beide Datensätze
 final_data_frame_SEX_count <- table(final_data_frame$SEX)
 bfs_prepared_SEX_count <- table(bfs_prepared$SEX)
 
-# Combine gender counts into a data frame
+# Kombination der Geschlechterzahlen in einem df
 gender_counts <- data.frame(
   Dataset = c(rep("Final Data Frame", length(final_data_frame_SEX_count)), 
               rep("BFS Prepared", length(bfs_prepared_SEX_count))),
@@ -103,20 +105,100 @@ gender_counts <- data.frame(
   Count = c(final_data_frame_SEX_count, bfs_prepared_SEX_count)
 )
 
-# Compute relative values for each dataset
+# Berechnung der relativen Werte für jeden Datensatz
 gender_counts <- gender_counts %>%
   group_by(Dataset) %>%
   mutate(Relative_Count = Count / sum(Count))
 
-# Plot gender distribution using pie chart
-ggplot(gender_counts, aes(x = "", y = Relative_Count, fill = Gender)) +
-  geom_bar(width = 1, stat = "identity") +
-  coord_polar("y", start = 0) +
-  facet_wrap(~ Dataset) +
-  theme_void() +
-  labs(fill = "Gender", y = "") +
-  scale_y_continuous(labels = scales::percent) +
-  ggtitle("Gender Distribution")
+# Darstellung der Geschlechterverteilung in einem Kreisdiagramm
+geschlechterverteilung_plot <- function(){
+  ggplot(gender_counts, aes(x = "", y = Relative_Count, fill = Gender)) +
+    geom_bar(width = 1, stat = "identity") +
+    coord_polar("y", start = 0) +
+    facet_wrap(~ Dataset) +
+    theme_void() +
+    labs(fill = "Geschlecht", y = "", 
+         caption = "Abb. 4. Geschlechterverteilung basierend auf Daten des Swiss Household Panels (SHP)
+         aller erwachsenen Befragten aus den Jahren 2019 und 2020.") +
+    scale_y_continuous(labels = scales::percent) +
+    geom_text(aes(label = paste0(round(Relative_Count*100), "%")), position = position_stack(vjust = 0.5), color = "black", size = 4) +
+    scale_fill_manual(values=c("man"="#56B4E9", "woman"="#E69FAC"), 
+                      name="Geschlecht",
+                      labels=c("Mann", "Frau")) +
+    guides(fill = guide_legend(title = "Geschlecht"))
+}
 
-# 2.2 Altersgruppe
+geschlechterverteilung_plot()
+
+
+## 2.2 Altersgruppe ----
+
+
+# Univariablen zu allen Spalten ---- 
+
+## SATISFACTION_CHANGE ----
+
+zufriedenheit_hist <- function(){
+  ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = factor(SATISFACTION_CHANGE))) + 
+  geom_histogram(stat="count") +
+  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  labs(x = "Zufriedenheitsänderung", y = "Häufigkeit",
+       caption = "Abb. 5. Histogramm der Zufriedenheitsänderung basierend auf Daten 
+       des Swiss Household Panels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.") +
+  theme_bw() +
+  scale_x_discrete(labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  guides(fill=FALSE)
+}
+
+zufriedenheit_hist()
+
+
+## CANTON  ----
+##ACHTUNG Kantonnamen haben Fehler im df noch anpassen oder nur kürzel
+
+kanton_bar <- function(){
+  ggplot(final_data_frame, aes(x = CANTON)) +
+  geom_bar(aes(fill = CANTON), width = 0.5, color = "black", alpha = 0.7) +
+  scale_fill_manual(values = rainbow(length(unique(final_data_frame$CANTON))), 
+                    labels = c("Aargau","Appenzell Innerrhoden","Appenzell Ausserrhoden",
+                               "Bern", "Basel-Landschaft", "Basel-Stadt", "Freiburg",
+                               "Genf", "Glarus","Graubünden","Jura", "Luzern",
+                               "Neuenburg", "Nidwalden","Obwalden","St. Gallen",
+                               "Schaffhausen", "Solothurn", "Schwyz","Thurgau","Tessin",
+                               "Uri",  "Waadt", "Wallis", "Zug","Zürich")) +
+  labs(x = "Kanton", y = "Anzahl",
+       caption = "Abb. 6. Balkendiagramm der Kantone basierend auf Daten des Swiss Household Panels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1))
+}
+
+kanton_bar()
+
+## RELATIONSHIP_STATUS ----
+
+beziehung_pie <- function(){
+  counts <- final_data_frame %>% count(RELATIONSHIP_STATUS, name = "count")
+  percentages <- counts$count/sum(counts$count) * 100
+  labels <- paste0(round(percentages, 1), "%")
+  
+  ggplot(counts, aes(x="", y=count, fill=RELATIONSHIP_STATUS)) +
+    geom_bar(width = 1, color="white", stat="identity") +
+    coord_polar(theta = "y") +
+    scale_fill_manual(values = c("#E69FAC", "#56B4E9", "#C0C0C0"), 
+                      labels=c("Ja", "Nein", "Fehlende Werte"),
+                      name = "Beziehungsstatus") +
+    labs(caption = "Abb. 7. Kreisdiagramm des Beziehungsstatus basierend auf Daten des 
+         Swiss Household Panels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.",
+         fill = "Beziehungsstatus:\n") +
+    theme_void() +
+    theme(legend.position = "right") +
+    geom_text(aes(y = count/2 + c(0, cumsum(count[-length(count)])), 
+                  label = labels), 
+              size = 3.5)
+}
+
+beziehung_pie()
+
+
 
