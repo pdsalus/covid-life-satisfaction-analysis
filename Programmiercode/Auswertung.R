@@ -189,8 +189,8 @@ ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
 
 
 
-# 3. Auswertung
-# 3.1 Univariablen zu allen Spalten ---- 
+# 3.3 Variable analyse
+# 3.3.1 Univariablen zu allen Spalten ---- 
 
 ## SATISFACTION_CHANGE ----
 
@@ -259,8 +259,9 @@ beziehung_pie()
 
 #######
 
-# 3.2 Bivariablen
-## SEX
+
+## 3.3.3 Bivariabbel
+#### 3.3.3.1 SEX
 ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
   geom_bar(position = "dodge", alpha = 0.8) +
   labs(x = "Satisfaction Change", y = "Count", fill = "Sex") +
