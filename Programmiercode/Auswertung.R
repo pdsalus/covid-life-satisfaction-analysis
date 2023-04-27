@@ -155,6 +155,40 @@ bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
 grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
 
 
+# 2.3 Kanton
+# Extract first two characters from CANTON column of final_data_frame
+final_data_frame$CANTON_1 <- substr(final_data_frame$CANTON, 1, 2)
+
+# Count the number of occurrences of each canton in final_data_frame and bfs_prepared
+final_data_frame_CANTON_count <- table(final_data_frame$CANTON_1)
+bfs_prepared_CANTON_count <- t(aggregate(BFSPOP ~ CANTON, bfs_prepared, sum))
+colnames(bfs_prepared_CANTON_count) <- bfs_prepared_CANTON_count[1, ]
+bfs_prepared_CANTON_count <- bfs_prepared_CANTON_count[-1, ]
+
+# Combine canton counts into a data frame
+canton_counts <- data.frame(
+  Dataset = c(rep("Final Data Frame", length(final_data_frame_CANTON_count)), 
+              rep("BFS Prepared", length(bfs_prepared_CANTON_count))),
+  Canton = c(names(final_data_frame_CANTON_count), names(bfs_prepared_CANTON_count)),
+  Count = c(final_data_frame_CANTON_count, bfs_prepared_CANTON_count)
+)
+
+# Compute relative values for each dataset
+canton_counts <- canton_counts %>%
+  mutate(Count = as.numeric(Count)) %>%
+  group_by(Dataset) %>%
+  mutate(Relative_Count = Count / sum(Count))
+
+# Plot canton distribution using a bar plot
+ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  theme_minimal() +
+  labs(fill = "Dataset", x = "Canton", y = "Relative Count") +
+  scale_y_continuous(labels = scales::percent) +
+  ggtitle("Canton Distribution Comparison")
+
+
+
 # 3. Auswertung
 # 3.1 Univariablen zu allen Spalten ---- 
 
