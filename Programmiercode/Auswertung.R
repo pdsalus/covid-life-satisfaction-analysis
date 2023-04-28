@@ -278,4 +278,14 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE)) +
   theme(axis.text = element_text(size = 12),
         axis.title = element_text(size = 14))
 
+#### 3.3.3.3 Canton
+# Ich weis nicht was für einen graphen hierbei zu generieren (müssen dies noch mal anschauen)
+ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
+  geom_bar() +
+  labs(x = "Canton", y = "Count", fill = "Satisfaction Change") +
+  scale_fill_manual(values = c("#4B4E6D", "#DAA49A", "#6B9080")) +
+  theme(axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14),
+        legend.position = "bottom",
+        legend.title = element_text(size = 12))
 
