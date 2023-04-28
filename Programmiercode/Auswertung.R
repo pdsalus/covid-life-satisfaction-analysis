@@ -360,6 +360,13 @@ final_data_frame %>%
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "Unemployed", y = "Relative Frequency", fill = "Satisfaction Change")
 
-
+#### 3.3.3.10 HOUSEHOLD_SIZE
+final_data_frame %>%
+  count(HOUSEHOLD_SIZE, SATISFACTION_CHANGE) %>%
+  group_by(HOUSEHOLD_SIZE) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = HOUSEHOLD_SIZE, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "HOUSEHOLD_SIZE", y = "Relative Frequency", fill = "Satisfaction Change")
 
 
