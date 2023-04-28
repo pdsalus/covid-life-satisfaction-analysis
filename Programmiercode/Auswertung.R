@@ -271,5 +271,11 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
         legend.title = element_text(size = 12)) +
   scale_fill_manual(values = c("#4B4E6D", "#DAA49A"))
 
+#### 3.3.3.2 AGE
+ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE)) +
+  geom_boxplot() +
+  labs(x = "Satisfaction Change", y = "Age") +
+  theme(axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14))
 
 
