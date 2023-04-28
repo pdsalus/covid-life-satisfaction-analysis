@@ -189,7 +189,7 @@ ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
 
 
 
-# 3.3 Variable analyse
+# 3.3 Variableanalyse
 # 3.3.1 Univariablen zu allen Spalten ---- 
 
 ## SATISFACTION_CHANGE ----
@@ -232,21 +232,21 @@ kanton_bar <- function(){
 kanton_bar()
 
 ## RELATIONSHIP_STATUS ----
-# etwas passt hier nicht, ja und nein müssen verteuscht werden (kontrolle mit table(final_data_frame$RELATIONSHIP_STATUS))
 
 beziehung_pie <- function(){
   counts <- final_data_frame %>% count(RELATIONSHIP_STATUS, name = "count")
-  percentages <- counts$count/sum(counts$count) * 100
-  labels <- paste0(round(percentages, 1), "%")
+  percentages <- round(counts$count/sum(counts$count) * 100)
+  labels <- paste0(round(percentages, 2), "%")
+  
+  counts$RELATIONSHIP_STATUS <- factor(counts$RELATIONSHIP_STATUS, levels = c("yes", "no", NA ))
   
   ggplot(counts, aes(x="", y=count, fill=RELATIONSHIP_STATUS)) +
     geom_bar(width = 1, color="white", stat="identity") +
     coord_polar(theta = "y") +
-    scale_fill_manual(values = c("#E69FAC", "#56B4E9", "#C0C0C0"), 
+    scale_fill_manual(values = c("#56B4E9", "#E69FAC", "#C0C0C0"), 
                       labels=c("Ja", "Nein", "Fehlende Werte"),
                       name = "Beziehungsstatus") +
-    labs(caption = "Abb. 7. Kreisdiagramm des Beziehungsstatus basierend auf Daten des 
-         Swiss Household Panels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.",
+    labs(caption = "Abb. 7. Kreisdiagramm des Beziehungsstatus basierend auf Daten des Swiss Household Panels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.",
          fill = "Beziehungsstatus:\n") +
     theme_void() +
     theme(legend.position = "right") +
@@ -256,7 +256,6 @@ beziehung_pie <- function(){
 }
 
 beziehung_pie()
-
 
 #######
 
