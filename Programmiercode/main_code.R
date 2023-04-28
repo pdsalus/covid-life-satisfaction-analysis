@@ -9,33 +9,32 @@ if (!require("haven")) {
   library("haven")
 }
 
-if (!require("here")) {
-  install.packages("here")
-  library("here")
+if (!require("rstudioapi")) {
+  install.packages("rstudioapi")
+  library("rstudioapi")
 }
 
 # Path change to file directory of the data files----
-here()
-getwd()
+setwd(dirname(getActiveDocumentContext()$path))
 # Kristina
-setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten")
+#setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Programmiercode")
 
 # Data import and select the needed columns----
-SHP_Covid_USER <- read_spss("SHP_Covid_USER.sav") %>% 
+SHP_Covid_USER <- read_spss("../Lagerung der Rohdaten/SHP_Covid_USER.sav") %>% 
   select(IDPERS,C20PC44,C20SEX,C20D29,C20W01,C20W02a,C20W02b,C20W03a,C20W03b,C20W03c,C20C01,C20HHSIZE,C20W03d,C20W02c)
-SHP19_P_USER <- read_spss("SHP19_P_USER.sav") %>% 
+SHP19_P_USER <- read_spss("../Lagerung der Rohdaten/SHP19_P_USER.sav") %>% 
   select(IDPERS,IDHOUS19,P19C44,AGE19,I19UNEY,EDUGR19)
-SHP19_H_USER <- read_spss("SHP19_H_USER.sav") %>% 
+SHP19_H_USER <- read_spss("../Lagerung der Rohdaten/SHP19_H_USER.sav") %>% 
   select(IDHOUS19,CANTON19,I19HTYN,NBPERS19)
-SHP18_P_USER <- read_spss("SHP18_P_USER.sav") %>% 
+SHP18_P_USER <- read_spss("../Lagerung der Rohdaten/SHP18_P_USER.sav") %>% 
   select(IDPERS,I18UNEY)
-SHP17_P_USER <- read_spss("SHP17_P_USER.sav") %>% 
+SHP17_P_USER <- read_spss("../Lagerung der Rohdaten/SHP17_P_USER.sav") %>% 
   select(IDPERS,I17UNEY)
-SHP16_P_USER <- read_spss("SHP16_P_USER.sav") %>% 
+SHP16_P_USER <- read_spss("../Lagerung der Rohdaten/SHP16_P_USER.sav") %>% 
   select(IDPERS,I16UNEY)
-SHP15_P_USER <- read_spss("SHP15_P_USER.sav") %>% 
+SHP15_P_USER <- read_spss("../Lagerung der Rohdaten/SHP15_P_USER.sav") %>% 
   select(IDPERS,I15UNEY)
-SHP_SO <- read_spss("SHP_SO.sav") %>% 
+SHP_SO <- read_spss("../Lagerung der Rohdaten/SHP_SO.sav") %>% 
   select(IDPERS, "P$$O58")
 
 # Data Frame Transformation----
@@ -105,5 +104,5 @@ final_data_frame <- SHP_Covid_USER %>%
   filter(AGE >= 18)
 
 # Save the final data frame----
-write_sav(final_data_frame, path = "End_data_frame.sav")
+write_sav(final_data_frame, path = "../Lagerung der Rohdaten/End_data_frame.sav")
 
