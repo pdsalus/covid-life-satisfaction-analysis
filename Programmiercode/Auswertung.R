@@ -308,4 +308,12 @@ ggplot(counts_df, aes(x = variable, y = value, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "Relationship Status", y = "Count", fill = "Satisfaction Change")
 
-
+#### 3.3.3.5 WORKINGCONDITION_CHANGE
+final_data_frame %>%
+  count(WORKINGCONDITION_CHANGE, SATISFACTION_CHANGE) %>%
+  group_by(WORKINGCONDITION_CHANGE) %>%
+  mutate(perc = n/sum(n) * 100) %>%
+  ggplot(aes(x = WORKINGCONDITION_CHANGE, y = n, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
+  labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change")
