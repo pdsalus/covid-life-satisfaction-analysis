@@ -317,3 +317,18 @@ final_data_frame %>%
   geom_bar(stat = "identity", position = "dodge") +
   geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
   labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change")
+
+#### 3.3.3.6 CORONA_INFECTION
+# Fieleicht passen wir noch die CORONA_INFECTION an, so das nur YES und NO steht
+final_data_frame %>%
+  count(CORONA_INFECTION, SATISFACTION_CHANGE) %>%
+  group_by(CORONA_INFECTION) %>%
+  mutate(perc = n/sum(n) * 100) %>%
+  ggplot(aes(x = CORONA_INFECTION, y = n, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
+  labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+
+
