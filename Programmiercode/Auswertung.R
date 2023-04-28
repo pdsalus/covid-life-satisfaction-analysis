@@ -189,8 +189,8 @@ ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
 
 
 
-# 3. Auswertung
-# 3.1 Univariablen zu allen Spalten ---- 
+# 3.3 Variable analyse
+# 3.3.1 Univariablen zu allen Spalten ---- 
 
 ## SATISFACTION_CHANGE ----
 
@@ -232,6 +232,7 @@ kanton_bar <- function(){
 kanton_bar()
 
 ## RELATIONSHIP_STATUS ----
+# etwas passt hier nicht, ja und nein müssen verteuscht werden (kontrolle mit table(final_data_frame$RELATIONSHIP_STATUS))
 
 beziehung_pie <- function(){
   counts <- final_data_frame %>% count(RELATIONSHIP_STATUS, name = "count")
@@ -255,6 +256,85 @@ beziehung_pie <- function(){
 }
 
 beziehung_pie()
+
+
+#######
+
+
+## 3.3.3 Bivariabbel
+#### 3.3.3.1 SEX
+ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
+  geom_bar(position = "dodge", alpha = 0.8) +
+  labs(x = "Satisfaction Change", y = "Count", fill = "Sex") +
+  theme(axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14),
+        legend.position = c(0.8, 0.2),
+        legend.title = element_text(size = 12)) +
+  scale_fill_manual(values = c("#4B4E6D", "#DAA49A"))
+
+#### 3.3.3.2 AGE
+ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE)) +
+  geom_boxplot() +
+  labs(x = "Satisfaction Change", y = "Age") +
+  theme(axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14))
+
+#### 3.3.3.3 Canton
+# Ich weis nicht was für einen graphen hierbei zu generieren (müssen dies noch mal anschauen)
+ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
+  geom_bar() +
+  labs(x = "Canton", y = "Count", fill = "Satisfaction Change") +
+  scale_fill_manual(values = c("#4B4E6D", "#DAA49A", "#6B9080")) +
+  theme(axis.text = element_text(size = 12),
+        axis.title = element_text(size = 14),
+        legend.position = "bottom",
+        legend.title = element_text(size = 12))
+
+#### 3.3.3.4 RELATIONSHIP_STATUS
+# create a table with counts of each combination of the two variables
+counts_df <- table(final_data_frame$SATISFACTION_CHANGE, final_data_frame$RELATIONSHIP_STATUS)
+
+# convert the table to a data frame
+counts_df <- as.data.frame.matrix(counts_df)
+
+# add a column for the SATISFACTION_CHANGE categories
+counts_df$SATISFACTION_CHANGE <- rownames(counts_df)
+
+# convert the data frame to a long format
+counts_df <- reshape2::melt(counts_df, id.vars = "SATISFACTION_CHANGE")
+
+# plot the stacked bar plot
+ggplot(counts_df, aes(x = variable, y = value, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "Relationship Status", y = "Count", fill = "Satisfaction Change")
+
+#### 3.3.3.5 WORKINGCONDITION_CHANGE
+final_data_frame %>%
+  count(WORKINGCONDITION_CHANGE, SATISFACTION_CHANGE) %>%
+  group_by(WORKINGCONDITION_CHANGE) %>%
+  mutate(perc = n/sum(n) * 100) %>%
+  ggplot(aes(x = WORKINGCONDITION_CHANGE, y = n, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
+  labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change")
+
+#### 3.3.3.6 CORONA_INFECTION
+# Fieleicht passen wir noch die CORONA_INFECTION an, so das nur YES und NO steht
+final_data_frame %>%
+  count(CORONA_INFECTION, SATISFACTION_CHANGE) %>%
+  group_by(CORONA_INFECTION) %>%
+  mutate(perc = n/sum(n) * 100) %>%
+  ggplot(aes(x = CORONA_INFECTION, y = n, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
+  labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#### 3.3.3.7 Y_INCOME_MEMBER
+ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = Y_INCOME_MEMBER)) +
+  geom_boxplot(fill = "skyblue") +
+  labs(x = "Satisfaction Change", y = "Yearly Income of Member") +
+  scale_y_log10()
 
 
 
