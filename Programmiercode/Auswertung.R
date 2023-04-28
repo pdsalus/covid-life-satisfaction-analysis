@@ -351,3 +351,15 @@ ggplot(counts_df, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = SATISFACTION_CH
   theme(legend.position = "bottom") +
   geom_text(aes(label = paste0(round(prop), "%")), position = position_stack(vjust = 0.5))
 
+#### 3.3.3.9 UNEMPLOYED
+final_data_frame %>%
+  count(UNEMPLOYED, SATISFACTION_CHANGE) %>%
+  group_by(UNEMPLOYED) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = UNEMPLOYED, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "Unemployed", y = "Relative Frequency", fill = "Satisfaction Change")
+
+
+
+
