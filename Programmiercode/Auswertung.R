@@ -300,6 +300,20 @@ ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop, fill = CORONA_INFECTION)) 
   labs(title = "Relative Frequency of Working Condition Change", x = "CORONA_INFECTION", y = "Proportion") +
   theme_classic()
 
+#### 3.3.2.8 Y_INCOME_MEMBER
+data_for_graph <- final_data_frame %>%
+  filter(!is.na(Y_INCOME_MEMBER)) %>%
+  select(Y_INCOME_MEMBER)
+
+ggplot(data_for_graph, aes(x = Y_INCOME_MEMBER)) +
+  geom_histogram(binwidth = 10000, fill = "#00BFC4", color = "black") +
+  labs(title = "Distribution of Yearly Income Per Family Member", x = "Yearly Income Per Family Member", y = "Count") +
+  theme_classic() +
+  theme(panel.grid.major = element_line(color = "gray", linetype = "dotted"),
+        panel.grid.minor = element_blank(),
+        panel.background = element_blank(),
+        axis.line = element_line(color = "black"))
+
 #######
 
 # filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
