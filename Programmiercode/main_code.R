@@ -1,21 +1,24 @@
-# Packages to install ----
-# install.packages("tidyverse")
-# install.packages("haven")
-# install.packages("DiagrammeR")
-# install.packages("ggforce")
-# install.packages("ggplot2")
-# install.packages("DiagrammeRsvg")
-# install.packeges("here")
+# Install and load packeges ----
+if (!require("tidyverse")) {
+  install.packages("tidyverse")
+  library("tidyverse")
+}
+
+if (!require("haven")) {
+  install.packages("haven")
+  library("haven")
+}
+
+if (!require("here")) {
+  install.packages("here")
+  library("here")
+}
 
 # Path change to file directory of the data files----
-# Piotr
-setwd("/Users/piotr/Documents/GitHub/PM2/Lagerung der Rohdaten")
+here()
+getwd()
 # Kristina
 setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten")
-
-# Import packages----
-library(tidyverse)
-library(haven)
 
 # Data import and select the needed columns----
 SHP_Covid_USER <- read_spss("SHP_Covid_USER.sav") %>% 
