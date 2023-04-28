@@ -258,6 +258,25 @@ beziehung_pie <- function(){
 beziehung_pie()
 
 #######
+#### 3.3.2.4 SEX
+# wir brauchen warscheinlich dies nicht, da wir SEX ja schon analysiert haben davor. Aber im Text solten wir erwähnen, das wir es nicht nocheinmal grafisch presentieren.
+ggplot(final_data_frame, aes(x = SEX, fill = SEX)) +
+  geom_bar() +
+  labs(title = "Distribution of Sex", x = "Sex", y = "Count") +
+  scale_fill_manual(values = c("#00BFC4", "#F8766D")) +
+  theme_classic()
+
+#### 3.3.2.5 AGE
+# wir brauchen warscheinlich dies nicht, da wir ALter ja schon analysiert haben davor. Aber im Text solten wir erwähnen, das wir es nicht nocheinmal grafisch presentieren.
+
+
+# Plot the distribution of the AGE variable
+ggplot(final_data_frame, aes(x = AGE)) +
+  geom_histogram(binwidth = 5, fill = "#00BFC4", color = "#FFFFFF") +
+  labs(title = "Distribution of Age", x = "Age", y = "Count")
+
+
+#######
 
 # filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
 
