@@ -336,5 +336,18 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = Y_INCOME_MEMBER)) +
   labs(x = "Satisfaction Change", y = "Yearly Income of Member") +
   scale_y_log10()
 
+#### 3.3.3.8 FINANCIAL_PROBLEMS_Y
+counts_df <- final_data_frame %>%
+  group_by(FINANCIAL_PROBLEMS_Y, SATISFACTION_CHANGE) %>%
+  summarize(count = n()) %>%
+  mutate(prop = count / sum(count) * 100)
 
+# Create stacked bar chart
+ggplot(counts_df, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity") +
+  scale_fill_manual(values = c("#0072B2", "#E69F00", "#009E73"), name = "Satisfaction Change") +
+  ylab("Percentage") +
+  theme_classic() +
+  theme(legend.position = "bottom") +
+  geom_text(aes(label = paste0(round(prop), "%")), position = position_stack(vjust = 0.5))
 
