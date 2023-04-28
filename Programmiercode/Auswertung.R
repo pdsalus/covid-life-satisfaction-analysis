@@ -232,6 +232,7 @@ kanton_bar <- function(){
 kanton_bar()
 
 ## RELATIONSHIP_STATUS ----
+# etwas passt hier nicht, ja und nein müssen verteuscht werden (kontrolle mit table(final_data_frame$RELATIONSHIP_STATUS))
 
 beziehung_pie <- function(){
   counts <- final_data_frame %>% count(RELATIONSHIP_STATUS, name = "count")
