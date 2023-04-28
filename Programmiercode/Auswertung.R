@@ -379,3 +379,14 @@ final_data_frame %>%
   ggplot(aes(x = WORKS_FROM_HOME, y = freq, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "WORKS_FROM_HOME", y = "Relative Frequency", fill = "Satisfaction Change")
+
+#### 3.3.3.12 HIGHEST_EDUCATION_REACHED
+final_data_frame %>%
+  filter(!is.na(HIGHEST_EDUCATION_REACHED)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
+  count(HIGHEST_EDUCATION_REACHED, SATISFACTION_CHANGE) %>%
+  group_by(HIGHEST_EDUCATION_REACHED) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = HIGHEST_EDUCATION_REACHED, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "HIGHEST_EDUCATION_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
