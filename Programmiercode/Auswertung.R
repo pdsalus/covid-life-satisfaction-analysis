@@ -314,6 +314,18 @@ ggplot(data_for_graph, aes(x = Y_INCOME_MEMBER)) +
         panel.background = element_blank(),
         axis.line = element_line(color = "black"))
 
+#### 3.3.2.9 FINANCIAL_PROBLEMS_Y
+final_data_frame %>%
+  count(FINANCIAL_PROBLEMS_Y) %>%
+  mutate(prop = n / sum(n)) -> prop_data
+
+# Plot the relative frequencies of the FINANCIAL_PROBLEMS_Y variable with percentages on the bars
+ggplot(prop_data, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = FINANCIAL_PROBLEMS_Y)) +
+  geom_col() +
+  geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
+  labs(title = "Relative Frequency of Working Condition Change", x = "FINANCIAL_PROBLEMS_Y", y = "Proportion") +
+  theme_classic()
+
 #######
 
 # filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
