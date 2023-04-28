@@ -259,6 +259,7 @@ beziehung_pie()
 
 #######
 
+# filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
 
 ## 3.3.3 Bivariabbel
 #### 3.3.3.1 SEX
@@ -335,5 +336,56 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = Y_INCOME_MEMBER)) +
   labs(x = "Satisfaction Change", y = "Yearly Income of Member") +
   scale_y_log10()
 
+#### 3.3.3.8 FINANCIAL_PROBLEMS_Y
+counts_df <- final_data_frame %>%
+  group_by(FINANCIAL_PROBLEMS_Y, SATISFACTION_CHANGE) %>%
+  summarize(count = n()) %>%
+  mutate(prop = count / sum(count) * 100)
 
+# Create stacked bar chart
+ggplot(counts_df, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity") +
+  scale_fill_manual(values = c("#0072B2", "#E69F00", "#009E73"), name = "Satisfaction Change") +
+  ylab("Percentage") +
+  theme_classic() +
+  theme(legend.position = "bottom") +
+  geom_text(aes(label = paste0(round(prop), "%")), position = position_stack(vjust = 0.5))
 
+#### 3.3.3.9 UNEMPLOYED
+final_data_frame %>%
+  count(UNEMPLOYED, SATISFACTION_CHANGE) %>%
+  group_by(UNEMPLOYED) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = UNEMPLOYED, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "Unemployed", y = "Relative Frequency", fill = "Satisfaction Change")
+
+#### 3.3.3.10 HOUSEHOLD_SIZE
+final_data_frame %>%
+  count(HOUSEHOLD_SIZE, SATISFACTION_CHANGE) %>%
+  group_by(HOUSEHOLD_SIZE) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = HOUSEHOLD_SIZE, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "HOUSEHOLD_SIZE", y = "Relative Frequency", fill = "Satisfaction Change")
+
+#### 3.3.3.11 WORKS_FROM_HOME
+final_data_frame %>%
+  filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
+  count(WORKS_FROM_HOME, SATISFACTION_CHANGE) %>%
+  group_by(WORKS_FROM_HOME) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = WORKS_FROM_HOME, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "WORKS_FROM_HOME", y = "Relative Frequency", fill = "Satisfaction Change")
+
+#### 3.3.3.12 HIGHEST_EDUCATION_REACHED
+final_data_frame %>%
+  filter(!is.na(HIGHEST_EDUCATION_REACHED)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
+  count(HIGHEST_EDUCATION_REACHED, SATISFACTION_CHANGE) %>%
+  group_by(HIGHEST_EDUCATION_REACHED) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = HIGHEST_EDUCATION_REACHED, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "HIGHEST_EDUCATION_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
