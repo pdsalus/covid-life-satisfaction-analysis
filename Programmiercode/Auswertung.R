@@ -275,6 +275,19 @@ ggplot(final_data_frame, aes(x = AGE)) +
   geom_histogram(binwidth = 5, fill = "#00BFC4", color = "#FFFFFF") +
   labs(title = "Distribution of Age", x = "Age", y = "Count")
 
+#### 3.3.2.6 WORKINGCONDITION_CHANGE
+# Calculate relative frequencies of the WORKINGCONDITION_CHANGE variable
+final_data_frame %>%
+  count(WORKINGCONDITION_CHANGE) %>%
+  mutate(prop = n / sum(n)) -> prop_data
+
+# Plot the relative frequencies of the WORKINGCONDITION_CHANGE variable
+ggplot(prop_data, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDITION_CHANGE)) +
+  geom_col() +
+  labs(title = "Relative Frequency of Working Condition Change", x = "Working Condition Change", y = "Proportion") +
+  scale_fill_manual(values = c("#00BFC4", "#F8766D", "#A3A500")) +
+  theme_classic()
+
 
 #######
 
