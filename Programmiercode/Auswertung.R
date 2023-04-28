@@ -290,3 +290,22 @@ ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
         legend.position = "bottom",
         legend.title = element_text(size = 12))
 
+#### 3.3.3.4 RELATIONSHIP_STATUS
+# create a table with counts of each combination of the two variables
+counts_df <- table(final_data_frame$SATISFACTION_CHANGE, final_data_frame$RELATIONSHIP_STATUS)
+
+# convert the table to a data frame
+counts_df <- as.data.frame.matrix(counts_df)
+
+# add a column for the SATISFACTION_CHANGE categories
+counts_df$SATISFACTION_CHANGE <- rownames(counts_df)
+
+# convert the data frame to a long format
+counts_df <- reshape2::melt(counts_df, id.vars = "SATISFACTION_CHANGE")
+
+# plot the stacked bar plot
+ggplot(counts_df, aes(x = variable, y = value, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "Relationship Status", y = "Count", fill = "Satisfaction Change")
+
+
