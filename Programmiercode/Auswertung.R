@@ -326,6 +326,18 @@ ggplot(prop_data, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = FINANCIAL_PROBL
   labs(title = "Relative Frequency of Working Condition Change", x = "FINANCIAL_PROBLEMS_Y", y = "Proportion") +
   theme_classic()
 
+#### 3.3.2.10 UNEMPLOYED
+final_data_frame %>%
+  count(UNEMPLOYED) %>%
+  mutate(prop = n / sum(n)) -> prop_data
+
+# Plot the relative frequencies of the UNEMPLOYED variable with percentages on the bars
+ggplot(prop_data, aes(x = UNEMPLOYED, y = prop, fill = UNEMPLOYED)) +
+  geom_col() +
+  geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
+  labs(title = "Relative Frequency of Working Condition Change", x = "UNEMPLOYED", y = "Proportion") +
+  theme_classic()
+
 #######
 
 # filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
