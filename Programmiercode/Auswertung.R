@@ -260,6 +260,7 @@ beziehung_pie()
 
 #######
 
+# filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
 
 ## 3.3.3 Bivariabbel
 #### 3.3.3.1 SEX
@@ -369,4 +370,12 @@ final_data_frame %>%
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "HOUSEHOLD_SIZE", y = "Relative Frequency", fill = "Satisfaction Change")
 
-
+#### 3.3.3.11 WORKS_FROM_HOME
+final_data_frame %>%
+  filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
+  count(WORKS_FROM_HOME, SATISFACTION_CHANGE) %>%
+  group_by(WORKS_FROM_HOME) %>%
+  mutate(freq = n/sum(n)) %>%
+  ggplot(aes(x = WORKS_FROM_HOME, y = freq, fill = SATISFACTION_CHANGE)) +
+  geom_bar(stat = "identity", position = "stack") +
+  labs(x = "WORKS_FROM_HOME", y = "Relative Frequency", fill = "Satisfaction Change")
