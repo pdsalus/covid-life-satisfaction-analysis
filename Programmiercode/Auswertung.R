@@ -288,6 +288,17 @@ ggplot(prop_data, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDI
   scale_fill_manual(values = c("#00BFC4", "#F8766D", "#A3A500")) +
   theme_classic()
 
+#### 3.3.2.7 CORONA_INFECTION
+# Calculate relative frequencies of the CORONA_INFECTION variable
+final_data_frame %>%
+  count(CORONA_INFECTION) %>%
+  mutate(prop = n / sum(n)) -> prop_data
+
+# Plot the relative frequencies of the CORONA_INFECTION variable
+ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop, fill = CORONA_INFECTION)) +
+  geom_col() +
+  labs(title = "Relative Frequency of Working Condition Change", x = "CORONA_INFECTION", y = "Proportion") +
+  theme_classic()
 
 #######
 
