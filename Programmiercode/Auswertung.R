@@ -330,5 +330,11 @@ final_data_frame %>%
   labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
+#### 3.3.3.7 Y_INCOME_MEMBER
+ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = Y_INCOME_MEMBER)) +
+  geom_boxplot(fill = "skyblue") +
+  labs(x = "Satisfaction Change", y = "Yearly Income of Member") +
+  scale_y_log10()
+
 
 
