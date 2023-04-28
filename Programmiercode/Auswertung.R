@@ -350,6 +350,29 @@ ggplot(prop_data, aes(x = HOUSEHOLD_SIZE, y = prop, fill = HOUSEHOLD_SIZE)) +
   labs(title = "Relative Frequency of Working Condition Change", x = "HOUSEHOLD_SIZE", y = "Proportion") +
   theme_classic()
 
+#### 3.3.2.12 WORKS_FROM_HOME
+final_data_frame %>%
+  count(WORKS_FROM_HOME) %>%
+  mutate(prop = n / sum(n)) -> prop_data
+
+# Plot the relative frequencies of the WORKS_FROM_HOME variable with percentages on the bars
+ggplot(prop_data, aes(x = WORKS_FROM_HOME, y = prop, fill = WORKS_FROM_HOME)) +
+  geom_col() +
+  geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
+  labs(title = "Relative Frequency of Working Condition Change", x = "WORKS_FROM_HOME", y = "Proportion") +
+  theme_classic()
+
+#### 3.3.2.13 HIGHEST_EDUCATION_REACHED
+final_data_frame %>%
+  count(HIGHEST_EDUCATION_REACHED) %>%
+  mutate(prop = n / sum(n)) -> prop_data
+
+# Plot the relative frequencies of the HIGHEST_EDUCATION_REACHED variable with percentages on the bars
+ggplot(prop_data, aes(x = HIGHEST_EDUCATION_REACHED, y = prop, fill = HIGHEST_EDUCATION_REACHED)) +
+  geom_col() +
+  geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
+  labs(title = "Relative Frequency of Working Condition Change", x = "HIGHEST_EDUCATION_REACHED", y = "Proportion") +
+  theme_classic()
 #######
 
 # filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
