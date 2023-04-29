@@ -11,6 +11,10 @@ if (!require("rstudioapi")) {
   install.packages("rstudioapi")
   library("rstudioapi")
 }
+if (!require("gridExtra")) {
+  install.packages("gridExtra")
+  library("gridExtra")
+}
 #library(haven)
 
 # Pfadänderung zum Dateiverzeichnis des Projektes----
@@ -92,25 +96,19 @@ fehlanzeige <- function(){
 fehlanzeige()
 
 # 2. Plausibilität der Daten ----
-## 2.1 Geschlechtsverteilung ---- 
+## 2.1 Geschlechtsverteilung ---- Wie funkioniert das???
 # Compute gender distribution for both datasets
 final_data_frame_SEX_count <- table(final_data_frame$SEX)
 bfs_prepared_SEX_count <- t(aggregate(BFSPOP ~ SEX, bfs_prepared, sum))
 colnames(bfs_prepared_SEX_count) <- bfs_prepared_SEX_count[1, ]
-# Remove the first row
 bfs_prepared_SEX_count <- bfs_prepared_SEX_count[-1, ]
 
-
-# Combine gender counts into a data frame
 gender_counts <- data.frame(
   Dataset = c(rep("Final Data Frame", length(final_data_frame_SEX_count)), 
               rep("BFS Prepared", length(bfs_prepared_SEX_count))),
   Gender = c(names(final_data_frame_SEX_count), names(bfs_prepared_SEX_count)),
   Count = c(final_data_frame_SEX_count, bfs_prepared_SEX_count)
-)
-
-# Compute relative values for each dataset
-gender_counts <- gender_counts %>%
+) %>%
   mutate(Count = as.numeric(Count)) %>%
   group_by(Dataset) %>%
   mutate(Relative_Count = Count / sum(Count))
@@ -138,9 +136,6 @@ geschlechterverteilung_plot()
 
 
 ## 2.2 Altersgruppe ----
-# install.packages("gridExtra")
-library(gridExtra)
-# Create histogram for each dataset
 final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
   geom_histogram(binwidth = 1, color = "black", fill = "lightblue") +
   labs(x = "Age", y = "Count", title = "Final Data Frame") +
@@ -151,11 +146,9 @@ bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
   labs(x = "Age", y = "Count", title = "BFS Prepared") +
   theme_minimal()
 
-# Combine histograms into a grid
 grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
 
-
-# 2.3 Kanton
+# 2.3 Kanton ----
 # Extract first two characters from CANTON column of final_data_frame
 final_data_frame$CANTON_1 <- substr(final_data_frame$CANTON, 1, 2)
 
