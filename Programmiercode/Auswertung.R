@@ -8,10 +8,10 @@ setwd("/Users/piotr/Documents/GitHub/PM2/Lagerung der Rohdaten")
 setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten")
 
 # Einlesen der Biblotheken ----
-library(tidyverse)
-library(haven)
-library(ggplot2)
-library(foreign)
+library(tidyverse) #
+library(haven) #
+# library(ggplot2)
+# library(foreign)
 
 # Datenimport in numerischer Form ----
 final_data_frame <- read_spss("End_data_frame.sav")
@@ -64,8 +64,6 @@ final_data_frame %>%
 fehlermeldungsgrafik()
 
 ### Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
-library(dplyr)
-library(ggplot2)
 
 fehlanzeige <- function(){
   final_data_frame %>% 
