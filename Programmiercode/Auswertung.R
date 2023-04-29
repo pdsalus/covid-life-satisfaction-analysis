@@ -15,7 +15,6 @@ if (!require("gridExtra")) {
   install.packages("gridExtra")
   library("gridExtra")
 }
-#library(haven)
 
 # Pfadänderung zum Dateiverzeichnis des Projektes----
 setwd(dirname(getActiveDocumentContext()$path))
@@ -29,7 +28,7 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 
 # 1.Datenqualität ----
 ## 1.1 Unvollständigkeitsprüfung -----
-# Kontrolle für uns (informativ), verwendet um zu schauen wo fehlermeldungen vorzufinden sind
+# Dieser Teil diente für eine Kontrolle (informativ), verwendet um zu schauen wo fehlermeldungen vorzufinden sind
 #attributes(final_data_frame$SATISFACTION_CHANGE)$labels
 #attributes(final_data_frame$SEX)$labels
 #attributes(final_data_frame$AGE)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
@@ -47,10 +46,10 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 #table(final_data_frame$HIGHEST_EDUCATION_REACHED)
 
 # Anzahl der negativen ("error") Werte pro Spalte des Datenrahmens
-neg_counts <- colSums(final_data_frame_num < 0, na.rm = TRUE)
-neg_counts
+# neg_counts <- colSums(final_data_frame_num < 0, na.rm = TRUE)
+# neg_counts
 
-### Grafik zu "Erkennen von Faktoren mit negativen Zahlen im Datensatz"  ----
+### 1.1.1 Grafik zu "Erkennen von Faktoren mit negativen Zahlen im Datensatz"  ----
 fehlermeldungsgrafik <- function(){
  final_data_frame_num %>% 
   mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
@@ -73,7 +72,7 @@ fehlermeldungsgrafik <- function(){
 
 fehlermeldungsgrafik()
 
-### Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
+### 1.1.2 Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
 
 fehlanzeige <- function(){
   final_data_frame_num %>% 
@@ -174,7 +173,7 @@ ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
   ggtitle("Canton Distribution Comparison")
 
 # 3.3 Variableanalyse
-# 3.1 Univariablen zu allen Spalten ---- 
+# 3.1 Univariablen ---- 
 ## 3.1.1 SATISFACTION_CHANGE ----
 zufriedenheit_hist <- function(){
   ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = factor(SATISFACTION_CHANGE))) + 
@@ -356,7 +355,7 @@ ggplot(prop_data, aes(x = HIGHEST_EDUCATION_REACHED, y = prop, fill = HIGHEST_ED
 
 # filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
 
-# 3.2 Bivariabbel ----
+# 3.2 Bivariabel ----
 ## 3.2.1 SEX ----
 ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
   geom_bar(position = "dodge", alpha = 0.8) +
