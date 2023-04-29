@@ -1,20 +1,27 @@
-# Pfadwechsel zum Dateiverzeichnis der Datendateien ----
-# ACHTUNG: Beachten Sie, dass die Variable dataPath so angepasst werden sollte,
-# dass sie dem Speicherort auf dem Computer des Benutzers entspricht!
+# Pakete installieren und laden ----
+if (!require("tidyverse")) {
+  install.packages("tidyverse")
+  library("tidyverse")
+}
+if (!require("foreign")) {
+  install.packages("foreign")
+  library("foreign")
+}
+if (!require("rstudioapi")) {
+  install.packages("rstudioapi")
+  library("rstudioapi")
+}
+#library(haven)
 
-# Piotr
-setwd("/Users/piotr/Documents/GitHub/PM2/Lagerung der Rohdaten")
+# Pfadänderung zum Dateiverzeichnis des Projektes----
+setwd(dirname(getActiveDocumentContext()$path))
 # Kristina
-setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Lagerung der Rohdaten")
-
-# Einlesen der Biblotheken ----
-library(tidyverse) #
-library(haven) #
-# library(ggplot2)
-# library(foreign)
+#setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Programmiercode")
 
 # Datenimport in numerischer Form ----
-final_data_frame <- read_spss("End_data_frame.sav")
+final_data_frame <- read.spss("../Lagerung der Rohdaten/End_data_frame.sav", to.data.frame = TRUE)
+final_data_frame_num <- final_data_frame %>% mutate_all(as.numeric)
+bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 
 # 1.Datenqualität ----
 ## 1.1 Unvollständigkeitsprüfung -----
@@ -37,12 +44,12 @@ final_data_frame <- read_spss("End_data_frame.sav")
 #table(final_data_frame$HIGHEST_EDUCATION_REACHED)
 
 # Anzahl der negativen Werte pro Spalte des Datenrahmens
-neg_counts <- colSums(final_data_frame < 0, na.rm = TRUE)
+neg_counts <- colSums(final_data_frame_num < 0, na.rm = TRUE)
 neg_counts
 
 ### Grafik zu "Erkennen von Faktoren mit negativen Zahlen im Datensatz"  ----
 fehlermeldungsgrafik <- function(){
-final_data_frame %>% 
+ final_data_frame_num %>% 
   mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
   gather(key = "variable", value = "value") %>% 
   filter(value != "NA") %>%
@@ -66,7 +73,7 @@ fehlermeldungsgrafik()
 ### Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
 
 fehlanzeige <- function(){
-  final_data_frame %>% 
+  final_data_frame_num %>% 
     mutate_all(~ ifelse(is.na(.), "Fehlende Werte", "Vorhandene Werte")) %>% 
     gather(key = "variable", value = "value") %>% 
     group_by(variable, value) %>% 
@@ -86,10 +93,6 @@ fehlanzeige <- function(){
 fehlanzeige()
 
 # 2. Plausibilität der Daten ----
-
-final_data_frame <- read.spss("End_data_frame.sav", to.data.frame = TRUE)
-bfs_prepared <- read.csv("bfs_prepared.csv")
-
 ## 2.1 Geschlechtsverteilung ---- 
 # Compute gender distribution for both datasets
 final_data_frame_SEX_count <- table(final_data_frame$SEX)
