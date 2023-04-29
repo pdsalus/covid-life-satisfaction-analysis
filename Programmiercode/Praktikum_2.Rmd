@@ -1,12 +1,14 @@
 ---
-title: "Praktikum 2"
+title: "Swiss Household Data Projektsbericht"
+subtitle: "Data Processing with R"
 author: "Piotr Salustowicz, Kristina Tomic"
 date: "2023-04-11"
 output: pdf_document
 ---
-
+\newpage
 ## 1. Zusammenfassung
 
+\newpage
 ## 2. Einleitung
 
 ### 2.1. Swiss Household Data Projekt
@@ -18,7 +20,7 @@ Eine sorgfältige Datenaufbereitung und präzise Analyse sind entscheidend, um w
 
 Die vorliegende Projektdokumentation bietet eine umfassende Darstellung der einzelnen Projektphasen, angefangen bei der Konzeption und Planung, über die Datenakquisition, -aufbereitung, -analyse und -qualität bis hin zu den abschliessenden Ergebnissen und Ausblick. Mit dieser Dokumentation soll ein transparenter Einblick in den gesamten Projektablauf gewährt werden, sodass alle Beteiligten und Interessierten die Möglichkeit haben, die Vorgehensweise und Erkenntnisse nachzuvollziehen. Ziel ist es, wichtige Erkenntnisse über die Einflussfaktoren auf die Lebenszufriedenheit während der Covid-19-Pandemie zu gewinnen und so einen Beitrag zur Bewältigung der Krise zu leisten.
 
-
+\newpage
 ## 3. Planung / Organisation
 
 ### 3.1. Planung
@@ -42,6 +44,7 @@ Während der Planungsphase dieses Projekts wurden die anfallenden Aufgaben und A
 8. *Abschluss*: In der Projektdokumentation werden abschliessend der Ausblick sowie die Zusammenfassung finalisiert. **[Sprint 3]**
 
 Um den Projektfortschritt zu gewährleisten und die Zusammenarbeit optimal zu koordinieren, findet in regelmässigen Abständen (alle 2-3 Tage) ein Teammeeting statt. Dabei wird der aktuelle Arbeitsstand ausführlich besprochen und mögliche Hindernisse oder Schwierigkeiten werden frühzeitig identifiziert, um sie effektiv zu bewältigen.
+\newpage
 
 ### 3.2. Organisation 
 
@@ -63,22 +66,35 @@ Um Zugriff auf die Rohdaten zu erhalten, haben wir beschlossen, dass alle Teammi
 
 ## 5. Datenaufbereitung 
 
-### Entschluss am Ende zu Filtern aufgrund der Altersfilterung und einen Algemeine èberblickung, findung der drei 3 Variabeln und wenige Daten werden vom Filter rausgefilter (ermittlung über code und vertrautmachung des datensatzes) 
+Die Vorgehensweise zur Datenaufbereitung wird in den folgenden Unterkapiteln detailliert beschrieben.
 
-## hier beschreibung der variablen
+### 5.1. Einlesen und Vorbereitung
 
-## Age-Filter : Angabe alle Personen, die in diesem Covid sollen volljährig sein - hierbei nach Absprache mit Stakeholder entschlossen, einen simplen Filter zu bauen um die Angabe zu verfolgen auf basis des AGE nummeric ohne weiter unterzusuchen, ohne ermittlung des genauen geburtsdatum zur Volläjährigkeit
+Zu Beginn des Projekts wurden die Daten des Swiss Household Panel eingelesen und untersucht, wie sie in R zusammengeführt werden können, um die gewünschten Variablen aus der Aufgabenstellung (Auflistung und Beschreibung der Variablen im Abschnitt "9.2. Inhaltliche Variablen des Datensatzes") in einem neuen Datensatz zu kombinieren.
 
+Um die Vorgehensweise zur Kombination der vorhandenen Datensätze zu veranschaulichen, dient Abbildung 1 "Verknüpfungsvisualisierung", welche zeigt, wie die Datensätze miteinander verknüpft wurden.
 
-Die Aufbereitung der Daten bestand aus 4 Hauptschritten. 
+#GRAFIK "Verkünpfungsvisualisierung"
 
-- 1. Der erste Schritt bestand darin, die Daten einzulesen und sich vertraut zu machen, wie man die Daten in R zusammenführen kann.
+Durch die beschriebene Zusammenführung entstand der neue Datensatz "final_data_frame", der für die weiteren Analysen und Visualisierungen verwendet wurde.
 
-- 2. Schritt Zwei bestand aus dem Erstellen des angegebenen 10-Variablen-Data-Frames. Hierbei gab es einige zusätzliche Erkenntnisse/Entscheidungen, die wir in den folgenden Absätzen besprechen werden.
+### 5.2. Selektieren
 
-- 3. Der nächste Schritt bestand darin, den Data Frame um unsere hypothetischen Variablen zu erweitern, deren Validität wir in den nächsten Abschnitten ansprechen werden (Die Hypothese, weshalb wir diese ausgewählt haben, sehen Sie im vorherigen Abschnitt). Bei der Erstellung der neuen Variablen haben wir folgende Erkenntnisse gewonnen:
+Um den gewünschten Datensatz zu erstellen, wurden im zweiten Schritt die benötigten Variablen aus Kapitel "9.2. Inhaltliche Variablen des Datensatzes" aus den entsprechenden Datenquellen selektiert und in einem neuen Data Frame namens "final_data_frame" zusammengeführt.
 
-- 4. Zum Abschluss haben wir den neu erstellten Data Frame als CSV-Datei gespeichert, um ihn für zukünftige Analysen leichter einlesen zu können, ohne jedes Mal den gesamten Code neu zu laden. Wir haben dabei zwei Codes erstellt: "Aufbereitung.r" für die Datenaufbereitung und "Analyse.r" für die eigentliche Analyse.
+### 5.3. Erweiterung
+
+Im nächsten Schritt haben wir den Data Frame um drei hypothetische Variablen erweitert, deren Validität im Abschnitt "9.3. Erweiterung des Datensatzes mit drei Zusatzvariablen" beschrieben und deren Datenquelle genannt wird.
+
+### 5.4. Filterung
+
+Eine wichtige Überlegung bei der Filterung war die Altersbeschränkung. Da unser Fokus auf dem Covid-19-Ausbruch und seinen Auswirkungen auf die Bevölkerung lag, haben wir uns entschieden, nur volljährige Personen in unsere Analyse einzubeziehen. Dies wurde durch einen einfachen Filter nach Absprache mit dem Stakeholder auf Basis des numerischen Alters erreicht, ohne weitere Untersuchungen oder Bestimmungen des genauen Geburtsdatums.
+
+Es ist wichtig zu beachten, dass dieser Filter erst am Ende des Datenaufbereitungsprozesses angewendet wurde. Dies ermöglichte es uns, eine umfassende Exploration des Datensatzes durchzuführen und sicherzustellen, dass wir einen umfassenden Überblick haben bei der Wahl der zusätzlichen Variabeln, um die Analyse durchzuführen.
+
+### 5.5. Datenablage
+
+Als letzten Schritt haben wir den neu erstellten Data Frame als SAV-Datei gespeichert, um ihn für zukünftige Analysen einfach wiederverwenden zu können, ohne den gesamten Code erneut ausführen zu müssen. Dazu haben wir den R-Code in einer separaten Datei namens "main_Code.R" gespeichert und im Ordner "Programmiercode" abgelegt. Für die eigentliche Analyse haben wir dann das R-File "Auswertung.R" erstellt und im selben Ordner abgespeichert, wobei wir den erstellten Data Frame unter dem Namen "End_data_frame.sav" im Ordner "Lagerung der Rohdaten" verwendet haben. So konnten wir sicherstellen, dass die Daten sicher und leicht zugänglich gespeichert sind und für künftige Analysen jederzeit verwendet werden können. Im README.md in unserem GitHub-Repository finden Sie einen Überblick über die verschiedenen Ordner und deren Inhalte.
 
 
 ## 6. Datenquilität / Plausibilisierung
@@ -95,13 +111,47 @@ In diesem Abschnitt geht es darum, die Qualität des vorliegenden Datensatzes zu
 
 Der oben gezeigte Code wurde auf alle Spalten des Datenrahmens angewendet, um festzustellen, dass alle fehlerhaften Einträge als Faktor-Wert in Form einer negativen Zahl vorliegen. Dadurch können wir den Faktor-Datenrahmen in eine numerische Form umwandeln und überprüfen, ob es Fehler bei der Datenerfassung oder -transformation durch den Provider gab.
 
-Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt. 
+Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt.
 
+# ABBILDUNG 2 - fehlermeldungsgrafik 
+
+### 6.2. Vorhandene und fehlende Werte in jeder Faktorvariable
+
+Die Abbildung 3 zeigt, ob in unserem Datensatz fehlende Werte vorhanden sind. Wir haben festgestellt, dass es keine fehlenden Werte bei den Faktoren Alter (AGE), Kanton (CANTON), Geschlecht (SEX) und Arbeitslosigkeit zwischen 2015 und 2019 (UNEMPLOYED) gibt. Daher können wir mit Sicherheit sagen, dass diese Faktoren für unsere weitere Analyse verwendet werden können.
+
+Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGHEST_EDUCATION_REACHED), Haushaltsgröße (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKINGCONDITION_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
+
+Der Faktor Heimarbeit (WORKS_FROM_HOME) weist mit einem Anteil von 44,28 % an fehlenden Werten ein erhebliches Problem auf. Eine Analyse dieses Faktors würde aufgrund des hohen Anteils fehlender Daten zu ungenauen Ergebnissen führen. Deshalb ist es ratsam, diesen Faktor nur unter strenger Berücksichtigung und möglicherweise mit speziellen Methoden zu analysieren, um Verzerrungen zu minimieren.
+
+# ABBILDUNG 3 - fehlanzeige()
+
+### 6.3. Plausibilität der Daten
+
+In diesem Abschnitt geht es darum, die Geschlechts-, Alters- und Kantonsverteilungen der vorliegenden Daten zu überprüfen und zu vergleichen, ob ein bestimmtes Geschlecht, eine Altersgruppe oder ein Kanton unter- oder überrepräsentiert ist. Hierzu werden grafische Darstellungen verwendet und mit den Daten des Bundesamts für Statistik verglichen. Zudem wird untersucht, ob sich die Verteilungen verändern, wenn die Befragten mit fehlenden Werten entfernt werden.
+
+### 6.3.1. Geschlechtsverteilung
+
+Bei einem Vergleich unserer Daten mit den Geschlechterdaten des Bundesamtes für Statistik fällt auf, dass bei uns ein höherer Frauenanteil von 55% vorliegt, während beim BfS das Verhältnis von Männern und Frauen relativ ausgeglichen ist (50:50). Dies wird durch Abbildung 4 veranschaulicht. 
+
+# ABBILDUNG 4 - geschlechterverteilung_plot()
+
+### 6.3.2. Altersgruppe
+
+# ABBILDUNG 5 -  ALTERSGRUPPEN
+
+In Abbildung 5 ist deutlich erkennbar, dass der Datensatz des Bundesamts für Statistik (BfS) wesentlich umfangreicher ist als unserer. Beide Datensätze haben ihren Schwerpunkt in der Altersgruppe zwischen 50 und 60 Jahren. Auffällig ist, dass in beiden Datensätzen keine Personen über 100 Jahren zu finden sind, was möglicherweise auf eine maximale Altersgrenze bei der Datenerhebung hinweist. Im Vergleich zu unseren Daten weist der Datensatz des BfS eine breitere Spanne im Alter von 0 bis 25 Jahren auf, da unsere Daten erst ab einem numerischen Wert von 18 beginnen. Unsere Daten zeigen eine rechtsschiefe Verteilung, während der Datensatz des BfS eher eine linksschiefe Verteilung aufweist.
+
+### 6.3.3. Kanton
+
+Beim genauen Betrachten der Daten fällt schnell auf, dass die einwohnerreichsten Kantone wie Zürich, Bern, Waadt und Aargau in in unserem Datensatz überrepräsentiert sind. Hingegen sind Kantone mit einer geringeren Einwohnerzahl deutlich unterrepräsentiert. Dieser Sachverhalt wird auch in Abbildung 6 deutlich, die die Verteilung der Kantone in unserem Datensatz mit derjenigen des Bundesamts für Statistik vergleicht. Es ist ersichtlich, dass die Kantone Glarus, Obwalden, Jura, Nidwalten, Uri und Appenzell-Innerrhoden in beiden Datensatz kaum vertreten sind, während die Kantone Zürich und Bern einen relativ hohen Anteil aufweisen. Dies könnte darauf hindeuten, dass bei der Erhebung der Daten eine Stichprobenauswahl getroffen wurde, die sich an der Einwohnerzahl der Kantone orientiert hat.
+
+# ABBILDUNG 6 _ KANTON
 
 ## 7. Auswertung / Diskussion
 
 ## 8. Ausblick 
 
+\newpage
 ## 9. Anhang
 
 ### 9.1. Beschreibung der Variablen im Datensatz
@@ -123,7 +173,7 @@ Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Var
 | 9 | FINANCIAL_PROBLEMS_Y | Finanzielle Probleme in der Jugend | SHP_SO/P..O58 |
 | 10 | UNEMPLOYED | War Person mindestens einmal Arbeitslos zwischen 2015 und 2019? | SHP19_P_USER/I19UNEY, SHP18_P_USER/I18UNEY, SHP17_P_USER/I17UNEY, SHP16_P_USER/I16UNEY & SHP15_P_USER/I15UNEY |
 
-
+\newpage
 ### 9.3. Erweiterung des Datensatzes mit drei Zusatzvariablen
 
 Der Datensatz wurde um drei zusätzliche Faktoren erweitert, welche im Folgenden näher erläutert werden. Der Datensatz wurde um drei zusätzliche Faktoren erweitert, welche im Folgenden näher erläutert werden. Die Wahl dieser Einflussfaktoren basiert auf ihrer Relevanz und Bedeutung für die Untersuchung.
