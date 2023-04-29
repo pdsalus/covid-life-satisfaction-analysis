@@ -25,8 +25,7 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 
 # 1.Datenqualität ----
 ## 1.1 Unvollständigkeitsprüfung -----
-
-# Kontrolle für uns (informativ)
+# Kontrolle für uns (informativ), verwendet um zu schauen wo fehlermeldungen vorzufinden sind
 #attributes(final_data_frame$SATISFACTION_CHANGE)$labels
 #attributes(final_data_frame$SEX)$labels
 #attributes(final_data_frame$AGE)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
@@ -43,7 +42,7 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 #attributes(final_data_frame$HIGHEST_EDUCATION_REACHED)$labels # Die Fehlermeldung bezog sich auf die Labels 1 und 2, die jedoch nicht in unserem Datenrahmen vorhanden sind (siehe: table(final_data_frame$HIGHEST_EDUCATION_REACHED))
 #table(final_data_frame$HIGHEST_EDUCATION_REACHED)
 
-# Anzahl der negativen Werte pro Spalte des Datenrahmens
+# Anzahl der negativen ("error") Werte pro Spalte des Datenrahmens
 neg_counts <- colSums(final_data_frame_num < 0, na.rm = TRUE)
 neg_counts
 
