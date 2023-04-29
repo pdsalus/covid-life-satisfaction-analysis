@@ -44,6 +44,22 @@ install.packages("here")
 '''
 
 
+## Grundstruktur
+
+Im Ordner "Programmiercode" finden Sie:
+
+- main_code.R: Dieses Skript enthält den Code zur Datenaufbereitung.
+- Auswertung.R: Mit diesem Skript können Sie Grafiken für die Datenauswertung generieren.
+- Praktikum_2.Rmd: Dieses R Markdown-Dokument enthält die Arbeitsdokumentation und erzeugt das PDF-Dokument.
+
+Im Ordner "Lagerung der Rohdaten" befinden sich die verwendeten Datensätze des Swiss Household Panels (SHP) für das Projekt sowie der Datensatz "End_data_frame.sav". Letzterer wird durch main_code.R generiert und enthält den bereinigten Datensatz zur Analyse, sodass der Aufbereitungscode nicht jedes Mal ausgeführt werden muss.
+
+Der Ordner "Dokumentation" enthält:
+
+- Eine Zusammenfassung des SHP-Guides (um sich mit der Datenerhebung vertraut zu machen).
+- Eine Visualisierung der Verknüpfungen (Verknüpfungsvisualisierung.png), die zeigt, wie die Datensätze zusammengeführt wurden.
+
+
 ## Anweisungen zum Starten
 
 Die Dokumentation "" sowie das "" Rmd-File und daraus generierte PDF-File "" befinden sich im Ordner "docs".
