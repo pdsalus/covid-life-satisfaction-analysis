@@ -203,6 +203,9 @@ Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politisc
 
 ### 7.2. Zweidimensionale Visualisierungen
 
+```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
+alter_zufriedenheit_box()
+```
 
 ## 8. Ausblick 
 

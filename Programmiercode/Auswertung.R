@@ -410,12 +410,22 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
   scale_fill_manual(values = c("#4B4E6D", "#DAA49A"))
 
 ## 3.2.2 AGE ----
-ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE)) +
-  geom_boxplot() +
-  labs(x = "Satisfaction Change", y = "Age") +
-  theme(axis.text = element_text(size = 12),
-        axis.title = element_text(size = 14))
 
+alter_zufriedenheit_box <- function(){
+  ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE, fill = SATISFACTION_CHANGE)) +
+    geom_boxplot(alpha = 0.5) +
+    scale_fill_manual(values = c("#00BFC4", "#F8766D", "#A3A500", "grey")) +
+    scale_x_discrete(labels=c("besser", "gleich", "schlechter", "fehlende Werte")) +
+    labs(x = "Zufriedenheitsveränderung", y = "Alter", caption = "Abb. 10. Zusammenhang zwischen Lebenszufriedenheitsveränderung und Alter: 
+         Boxplot-Darstellung der Daten aus dem Swiss Household Panel (2019-2020), gruppiert nach Zufriedenheitsveränderungskategorien.") +
+    theme(axis.text = element_text(size = 12),
+          axis.title = element_text(size = 14),
+          legend.position = "none")
+}
+
+alter_zufriedenheit_box()
+
+  
 ## 3.2.3 Canton ----
 ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
   geom_bar() +
