@@ -128,7 +128,7 @@ fehlermeldungsgrafik()
 
 Die Abbildung 3 zeigt, ob in unserem Datensatz fehlende Werte vorhanden sind. Wir haben festgestellt, dass es keine fehlenden Werte bei den Faktoren Alter (AGE), Kanton (CANTON), Geschlecht (SEX) und Arbeitslosigkeit zwischen 2015 und 2019 (UNEMPLOYED) gibt. Daher können wir mit Sicherheit sagen, dass diese Faktoren für unsere weitere Analyse verwendet werden können.
 
-Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGHEST_EDUCATION_REACHED), Haushaltsgröße (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKINGCONDITION_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
+Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGHEST_EDUCATION_REACHED), Haushaltsgrösse (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKINGCONDITION_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
 
 Der Faktor Heimarbeit (WORKS_FROM_HOME) weist mit einem Anteil von 44,28 % an fehlenden Werten ein erhebliches Problem auf. Eine Analyse dieses Faktors würde aufgrund des hohen Anteils fehlender Daten zu ungenauen Ergebnissen führen. Deshalb ist es ratsam, diesen Faktor nur unter strenger Berücksichtigung und möglicherweise mit speziellen Methoden zu analysieren, um Verzerrungen zu minimieren.
 
@@ -176,6 +176,8 @@ Die Ergebnisse der Datenanalyse liefern wertvolle Erkenntnisse darüber, welche 
 
 ### 7.1. Eindimensionale Visualisierungen
 
+### 7.1.1. Die Lebenszufriedenheit nach der Pandemie
+
 Zuallererst möchten wir untersuchen, ob sich die Lebenszufriedenheit der erwachsenen Teilnehmerinnen und Teilnehmer im Verlauf der Corona-Pandemie verändert hat. Hierfür dient uns Abbildung 7 als grafische Darstellung zur Analyse. Es zeigt sich, dass die Mehrheit der Befragten keine signifikante Veränderung in ihrer Lebenszufriedenheit erlebt hat. Allerdings gaben knapp 1'750 Teilnehmerinnen und Teilnehmer an, dass sich ihre Lebenszufriedenheit verschlechtert hat. Interessanterweise konnten jedoch mehr als 1'500 Befragte eine Verbesserung ihrer Lebenszufriedenheit feststellen, trotz der aussergewöhnlichen Krise.
 
 Im Rahmen der bivariaten Analyse werden wir diese Angaben mit weiteren Faktoren verknüpfen, um mögliche Ursachen und Zusammenhänge aufzudecken und um ein umfassendes Bild der Faktoren zu erhalten, die die Lebenszufriedenheit beeinflussen.
@@ -184,13 +186,17 @@ Im Rahmen der bivariaten Analyse werden wir diese Angaben mit weiteren Faktoren 
 zufriedenheit_hist()
 ```
 
-Im nächsten Schritt werden die Auswirkungen der Corona-Pandemie auf die Befragten untersucht. Wie aus Abbildung 8 hervorgeht, waren die meisten Teilnehmer weder selbst betroffen noch kannten sie jemanden in ihrem Umfeld, der sich mit dem Virus infiziert hatte. Weniger als 10% der Befragten hatten eine eigene Infektion durchgemacht und nur ein geringer Prozentsatz hatte einen positiv getesteten Haushaltsmitglied.
+### 7.1.2. Die COVID-19 Infektion 
+
+Im diesem Schritt wird die Ansteckung auf COVID-19 der Befragten untersucht. Wie aus Abbildung 8 hervorgeht, waren die meisten Teilnehmer weder selbst betroffen noch kannten sie jemanden in ihrem Umfeld, der sich mit dem Virus infiziert hatte. Weniger als 10% der Befragten hatten eine eigene Infektion durchgemacht und nur ein geringer Prozentsatz hatte einen positiv getesteten Haushaltsmitglied.
 
 Wir können diskutieren, welche Faktoren dazu beigetragen haben, dass einige Befragte stärker betroffen waren als andere und wie zukünftige Krisen besser bewältigt werden können, um die Auswirkungen auf die Bevölkerung zu minimieren.
 
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
 corona_bar()
 ```
+
+### 7.1.3. Die Arbeitssituation
 
 Durch die Corona-Pandemie entstand nicht nur eine gesundheitliche, sondern auch eine wirtschaftliche Krise. Wir haben in Abbildung 9 untersucht, wie viele der Befragten ihren Arbeitsplatz aufgrund der Krise verloren haben und wie sich ihre Arbeitssituation geändert hat. Dabei haben 5% der erwachsenen Befragten angegeben, ihren Arbeitsplatz verloren zu haben, während sich die Arbeitssituation bei ca. 17% verändert hat.
 
@@ -202,6 +208,8 @@ Die wirtschaftlichen Auswirkungen der Pandemie, insbesondere der Verlust von Arb
 Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politische Massnahmen notwendig sind, um die wirtschaftlichen Folgen der Pandemie abzumildern und Arbeitsplätze zu schützen.
 
 ### 7.2. Zweidimensionale Visualisierungen
+
+### 7.2.1. Zusammenhang zwischen Lebenszufriedenheitsveränderung und Alter
 
 Die Boxplots zeigen die Verteilung der Veränderung der allgemeinen Lebenszufriedenheit vor und nach der COVID-19-Pandemie in Bezug auf verschiedene Altersgruppen.
 
@@ -215,7 +223,31 @@ Es sollte jedoch beachtet werden, dass diese Implikationen auf Annahmen basieren
 alter_zufriedenheit_box()
 ```
 
+### 7.2.2. Untersuchung der Auswirkungen von Arbeitslosigkeit auf die Lebenszufriedenheit
 
+```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
+arbeitslosigkeit_zufriedenheit()
+```
+
+In Abbildung 11 wird die relative Anzahl der Veränderungen in der Lebenszufriedenheit in Abhängigkeit von der Arbeitslosigkeit dargestellt. Deutlich wird, dass bei den Befragten, die ihre Arbeitsstelle verloren haben, die Verschlechterung der Lebenszufriedenheit einen grösseren Anteil ausmacht. Interessanterweise scheinen sie jedoch trotzdem eine höhere Lebenszufriedenheit zu haben als diejenigen, die ihre Arbeitsstelle nicht verloren haben. Bei Personen, bei denen sich die Arbeitsanstellung nicht verändert hat, blieb die Lebenszufriedenheit hingegen grösstenteils unverändert.
+
+Die Ergebnisse der Analyse lassen vermuten, dass die Arbeitslosigkeit während der COVID-19-Pandemie einen erheblichen Einfluss auf die Lebenszufriedenheit hat. Insbesondere für Menschen, die ihre Arbeitsstelle verloren haben, ist die Verschlechterung der Lebenszufriedenheit ein ernstzunehmendes Problem. Allerdings sollte beachtet werden, dass die höhere Lebenszufriedenheit bei arbeitslosen Personen möglicherweise darauf zurückzuführen ist, dass sie befreit sind von den Belastungen und Anforderungen ihrer vorherigen Arbeit, was als "Arbeitslosigkeits-Paradoxon" bekannt ist. Dennoch sollten Massnahmen ergriffen werden, um die psychische Gesundheit und das Wohlbefinden von arbeitslosen Personen zu verbessern und ihre Chancen auf eine neue Anstellung zu erhöhen. Es ist auch wichtig zu beachten, dass Menschen, bei denen sich die Arbeitsanstellung nicht verändert hat, im Vergleich zu arbeitslosen Personen und Personen, die ihre Arbeit verloren haben, tendenziell eine stabilere Lebenszufriedenheit aufweisen. Dies könnte darauf hindeuten, dass ein stabiler Arbeitsplatz und Einkommen ein wichtiger Faktor für das allgemeine Wohlbefinden sind.
+
+### 7.2.3 
+
+Wir haben einen Zusammenhang zwischen der Haushaltsgrösse und der Lebenszufriedenheit nach der Corona-Pandemie untersucht. Wie in Abbildung 12 zu sehen ist, hat sich die Lebenszufriedenheit bei Haushalten mit drei oder mehr Personen kaum verbessert, wobei ein grösserer Anteil der Befragten angibt, dass ihre Situation nach der Pandemie schlecht ist. Im Gegensatz dazu herrscht bei Ein-Personen-Haushalten eine ähnliche Lebenszufriedenheit und es ist ziemlich ausgeglichen zwischen Verbesserungen und Verschlechterungen. Bei Haushalten mit zwei Personen ist der grösste Anteil der Befragten mit gleichbleibender Lebenszufriedenheit zufrieden, während der Anteil derjenigen, die eine Verschlechterung erlebt haben, am geringsten ist.
+
+Die Ergebnisse zeigen, dass es einen Zusammenhang zwischen der Haushaltsgrösse und der Lebenszufriedenheit nach der Corona-Pandemie gibt. Insbesondere fällt auf, dass Personen, die mit drei oder mehr Personen im Haushalt leben, tendenziell schlechter abschneiden als solche, die alleine oder zu zweit leben.
+
+Es gibt verschiedene Gründe, warum dies so sein könnte. Zum einen kann es sein, dass grössere Haushalte insgesamt schwieriger zu managen sind und es daher mehr Reibungspunkte und Konflikte gibt, insbesondere in Zeiten, in denen alle viel Zeit zu Hause verbringen müssen. Zum anderen kann es sein, dass grössere Haushalte mehr Belastungen erfahren, wie zum Beispiel finanzielle Belastungen oder eine höhere Ansteckungsgefahr mit dem Virus.
+
+Auf der anderen Seite scheinen Personen, die alleine leben, tendenziell besser abzuschneiden. Dies kann damit erklärt werden, dass sie in der Lage sind, ihr Umfeld besser zu kontrollieren und so weniger von den Belastungen der Pandemie betroffen sind. Allerdings kann es auch sein, dass sie sich aufgrund von Einsamkeit und sozialer Isolation schlechter fühlen.
+
+Es ist wichtig zu beachten, dass die Ergebnisse dieses Projektberichtes nur vorläufig sind und weitere Untersuchungen notwendig sind, um die Zusammenhänge zwischen Haushaltsgrösse und Lebenszufriedenheit besser zu verstehen. Dennoch zeigen sie, dass es wichtig ist, auf die Bedürfnisse von Menschen in grösseren Haushalten zu achten und ihnen Unterstützung anzubieten, um die negativen Auswirkungen der Pandemie zu minimieren.
+
+```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
+#haushaltsgrösse_zufriedenheit()
+```
 
 ## 8. Ausblick 
 
