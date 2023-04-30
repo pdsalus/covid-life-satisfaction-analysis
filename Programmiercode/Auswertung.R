@@ -455,7 +455,11 @@ final_data_frame %>%
   ggplot(aes(x = WORKINGCONDITION_CHANGE, y = n, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "dodge") +
   geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
-  labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change")
+  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  scale_x_discrete(labels = c("Nein", "Ja", "Fehlende Werte")) +
+  labs(x = "Veränderung der Arbeitsbedingungen", y = "Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
+  des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
 ## 3.2.6 CORONA_INFECTION ----
 final_data_frame %>%
