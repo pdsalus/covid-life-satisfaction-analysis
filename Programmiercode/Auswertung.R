@@ -502,8 +502,8 @@ arbeitslosigkeit_zufriedenheit <- function() {
                       labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
     scale_x_discrete(labels = c("Nein", "Ja")) +
     theme_bw() +
-    labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
-  des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
+    labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. 11. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend 
+    auf Daten des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 }
 
 arbeitslosigkeit_zufriedenheit()
@@ -522,8 +522,8 @@ haushaltsgroesse_zufriedenheit <- function(){
                       labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
     scale_x_discrete(labels = c("1 Person", "2 Personene", "3 Personen oder mehr")) +
     theme_bw() +
-    labs(x = "Haushalts grösse", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. 12. Barplot der Zufriedenheitsveränderung in Abhängigkeit der Haushaltsgrösse basierend auf Daten 
-  des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
+    labs(x = "Haushalts grösse", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. 12. Barplot der Zufriedenheitsveränderung in Abhängigkeit der Haushaltsgrösse basierend auf 
+    Daten des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 }
 
 haushaltsgroesse_zufriedenheit()
