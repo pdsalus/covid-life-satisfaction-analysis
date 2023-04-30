@@ -76,7 +76,7 @@ final_data_frame <- SHP_Covid_USER %>%
          RELATIONSHIP_STATUS = C20D29, 
          CORONA_INFECTION = C20C01,
          HOUSEHOLD_SIZE = C20HHSIZE,
-         HIGHEST_EDUCATION_REACHED = EDUGR19) %>% 
+         HIGH_EDU_REACHED = EDUGR19) %>% 
   # Mutieren einiger Spalten durch Umbenennung der Ausgaben und Umstellung auf faktorielle Werte
   mutate(AGE = as.numeric(AGE)) %>%
   mutate(SEX = factor(if_else(SEX == 1, "man", "woman"))) %>%
@@ -98,9 +98,9 @@ final_data_frame <- SHP_Covid_USER %>%
   mutate(WORKS_FROM_HOME = factor(if_else(C20W03d == 0 & C20W02c == 0, NA, 
                                           if_else(xor(C20W03d == 1, C20W02c == 1) & xor(C20W03d == 0, C20W02c == 0), "yes", "no")))) %>%
   # Höchster erreichter Bildungsgrad
-  mutate(HIGHEST_EDUCATION_REACHED = as_factor(HIGHEST_EDUCATION_REACHED)) %>%
+  mutate(HIGH_EDU_REACHED = as_factor(HIGH_EDU_REACHED)) %>%
   # Selection der letzten Spalten
-  select(SATISFACTION_CHANGE, SEX, AGE, CANTON, RELATIONSHIP_STATUS, WORKCON_CHANGE, CORONA_INFECTION, Y_INCOME_MEMBER, FINANCIAL_PROBLEMS_Y, UNEMPLOYED, HOUSEHOLD_SIZE, WORKS_FROM_HOME, HIGHEST_EDUCATION_REACHED) %>%
+  select(SATISFACTION_CHANGE, SEX, AGE, CANTON, RELATIONSHIP_STATUS, WORKCON_CHANGE, CORONA_INFECTION, Y_INCOME_MEMBER, FINANCIAL_PROBLEMS_Y, UNEMPLOYED, HOUSEHOLD_SIZE, WORKS_FROM_HOME, HIGH_EDU_REACHED) %>%
   # Filter nach Alter -> so dass nur Personen mit Alter >= 18 erscheinen. Ohne den Filter gibt es 5843 Zeilen, mit Filter 5630 Zeilen. 213 Zeilen wurden herausgefiltert, weil im Jahr 2019 Personen mit Alter <18 an der Umfrage teilgenommen haben.
   filter(AGE >= 18)
 
