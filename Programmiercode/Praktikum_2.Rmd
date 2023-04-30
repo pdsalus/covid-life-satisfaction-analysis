@@ -118,7 +118,7 @@ In diesem Abschnitt geht es darum, die Qualität des vorliegenden Datensatzes zu
 
 Der oben gezeigte Code wurde auf alle Spalten des Datenrahmens angewendet, um festzustellen, dass alle fehlerhaften Einträge als Faktor-Wert in Form einer negativen Zahl vorliegen. Dadurch können wir den Faktor-Datenrahmen in eine numerische Form umwandeln und überprüfen, ob es Fehler bei der Datenerfassung oder -transformation durch den Provider gab.
 
-Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt.
+Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGH_EDU_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt.
 
 ```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 fehlermeldungsgrafik()
@@ -128,7 +128,7 @@ fehlermeldungsgrafik()
 
 Die Abbildung 3 zeigt, ob in unserem Datensatz fehlende Werte vorhanden sind. Wir haben festgestellt, dass es keine fehlenden Werte bei den Faktoren Alter (AGE), Kanton (CANTON), Geschlecht (SEX) und Arbeitslosigkeit zwischen 2015 und 2019 (UNEMPLOYED) gibt. Daher können wir mit Sicherheit sagen, dass diese Faktoren für unsere weitere Analyse verwendet werden können.
 
-Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGHEST_EDUCATION_REACHED), Haushaltsgrösse (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKCON_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
+Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGH_EDU_REACHED), Haushaltsgrösse (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKCON_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
 
 Der Faktor Heimarbeit (WORKS_FROM_HOME) weist mit einem Anteil von 44,28 % an fehlenden Werten ein erhebliches Problem auf. Eine Analyse dieses Faktors würde aufgrund des hohen Anteils fehlender Daten zu ungenauen Ergebnissen führen. Deshalb ist es ratsam, diesen Faktor nur unter strenger Berücksichtigung und möglicherweise mit speziellen Methoden zu analysieren, um Verzerrungen zu minimieren.
 
@@ -296,11 +296,11 @@ Der Datensatz wurde um drei zusätzliche Faktoren erweitert, welche im Folgenden
 |-- | -----------| ----------- | ---------- |
 | 11 | HOUSEHOLD_SIZE | Die Grösse des Haushaltes in dem der/die Befragte lebt | SHP_Covid_USER/C20HHSIZE |
 | 12 | WORKS_FROM_HOME | Arbeitet die Person von Zuhause aus ? | SHP_Covid_USER/C20W02c & -/C20W03d |
-| 13 | HIGHEST_EDUCATION_REACHED | Höchster Bildungsabschluss des/der Befragten | SHP19_P_USER/EDUGR19 |
+| 13 | HIGH_EDU_REACHED | Höchster Bildungsabschluss des/der Befragten | SHP19_P_USER/EDUGR19 |
 
 **HOUSEHOLD_SIZE**: Die Auswirkungen der Haushaltsgrösse auf die Lebenszufriedenheit nach Corona sind komplex und können sowohl positiv als auch negativ sein. Eine grössere Haushaltsgrösse kann zu mehr sozialer Unterstützung führen, aber auch zu höherem Stress und Sorgen um die Gesundheit. Weitere Faktoren können auch eine Rolle spielen, wie z.B. der verfügbare Platz und die Privatsphäre. Es ist wichtig zu beachten, dass die Auswirkungen dieser Variablen auf die Lebenszufriedenheit komplex sein können und von vielen individuellen und gesellschaftlichen Faktoren abhängen. 
 
 **WORKS_FROM_HOME**: Während der COVID-19-Pandemie hat das Arbeiten von zu Hause aus zugenommen und beeinflusst die Lebenszufriedenheit sowohl positiv als auch negativ. Es kann zu besserer Work-Life-Balance und Flexibilität führen, aber auch zu Isolation und Schwierigkeiten bei der Trennung von Arbeit und Privatleben. Die Auswirkungen hängen von verschiedenen Faktoren ab.
 
-**HIGHEST_EDUCATION_REACHED**: Ein höherer Ausbildungsgrad kann zu besseren Jobs und höherem Einkommen führen, was die Lebenszufriedenheit steigern kann. Menschen mit höherem Bildungsgrad haben möglicherweise auch bessere Gesundheitskompetenz und können besser mit den Herausforderungen der Pandemie umgehen. Allerdings können sie auch unter höherem Stress leiden und Isolation erfahren. Der genaue Einfluss des Ausbildungsgrads auf die Lebenszufriedenheit nach der Pandemie ist schwer vorherzusagen, da viele Faktoren eine Rolle spielen werden.
+**HIGH_EDU_REACHED**: Ein höherer Ausbildungsgrad kann zu besseren Jobs und höherem Einkommen führen, was die Lebenszufriedenheit steigern kann. Menschen mit höherem Bildungsgrad haben möglicherweise auch bessere Gesundheitskompetenz und können besser mit den Herausforderungen der Pandemie umgehen. Allerdings können sie auch unter höherem Stress leiden und Isolation erfahren. Der genaue Einfluss des Ausbildungsgrads auf die Lebenszufriedenheit nach der Pandemie ist schwer vorherzusagen, da viele Faktoren eine Rolle spielen werden.
 
