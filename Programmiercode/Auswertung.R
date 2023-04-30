@@ -452,6 +452,7 @@ final_data_frame %>%
 
 ## 3.2.10 HOUSEHOLD_SIZE ----
 final_data_frame %>%
+  filter(!is.na(HOUSEHOLD_SIZE)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
   count(HOUSEHOLD_SIZE, SATISFACTION_CHANGE) %>%
   group_by(HOUSEHOLD_SIZE) %>%
   mutate(freq = n/sum(n)) %>%
@@ -479,3 +480,4 @@ final_data_frame %>%
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "HIGHEST_EDUCATION_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
