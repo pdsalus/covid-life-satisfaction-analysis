@@ -203,9 +203,19 @@ Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politisc
 
 ### 7.2. Zweidimensionale Visualisierungen
 
+Die Boxplots zeigen die Verteilung der Veränderung der allgemeinen Lebenszufriedenheit vor und nach der COVID-19-Pandemie in Bezug auf verschiedene Altersgruppen.
+
+Zunächst lässt sich feststellen, dass die Verteilung der Zufriedenheitsveränderung im Allgemeinen symmetrisch um den Median verläuft, was bedeutet, dass es sowohl positive als auch negative Veränderungen gab, jedoch in ähnlicher Häufigkeit.Die meisten Altersgruppen zeigen eine Verschiebung in Richtung negativer Veränderungen der Lebenszufriedenheit nach der Pandemie im Vergleich zur Zeit davor, mit Ausnahme der Altersgruppe der 60-Jährigen und älteren, die keine signifikanten Veränderungen aufweist. Die jüngere Altersgruppe im Alter von 18 bis 29 Jahren scheint am stärksten von der negativen Veränderung betroffen zu sein, gefolgt von der Altersgruppe von 30 bis 44 Jahren. Die ältere Altersgruppe von 45 bis 59 Jahren weist ebenfalls eine negative Veränderung auf, jedoch weniger stark ausgeprägt als die beiden jüngeren Altersgruppen.
+
+Die Ergebnisse zeigen, dass die COVID-19-Pandemie eine erhebliche Auswirkung auf die allgemeine Lebenszufriedenheit der Bevölkerung hatte, insbesondere auf jüngere Altersgruppen. Diese Befunde sind mit früheren Studien konsistent, die gezeigt haben, dass junge Menschen während der Pandemie einem höheren Stressniveau und einer höheren psychischen Belastung ausgesetzt sind. Die Tatsache, dass ältere Menschen keine signifikanten Veränderungen in ihrer Lebenszufriedenheit erfahren haben, kann möglicherweise darauf zurückgeführt werden, dass ältere Menschen im Allgemeinen besser in der Lage sind, mit Stress umzugehen und sich an veränderte Lebensbedingungen anzupassen.
+
+Es sollte jedoch beachtet werden, dass diese Implikationen auf Annahmen basieren und weitere Forschung erforderlich ist, um ihre Wirksamkeit zu überprüfen.
+
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
 alter_zufriedenheit_box()
 ```
+
+
 
 ## 8. Ausblick 
 
