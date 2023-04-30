@@ -288,13 +288,12 @@ ggplot(prop_data_2, aes(x = UNEMPLOYED, y = prop, fill = UNEMPLOYED)) +
 arbeitssituation_grafiken()
 
 ## 3.1.7 CORONA_INFECTION ----
-
 corona_bar <- function(){ 
   final_data_frame %>%
     count(CORONA_INFECTION) %>%
     mutate(prop = n / sum(n)) -> prop_data
   
-  ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop, fill = CORONA_INFECTION)) +
+  ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop)) +
     geom_col() +
     labs(x = "Corona-Infektion", y = "Anteil", caption = "Abb. 8. Anteil der Befragten, die im Jahr 2019 & 2020 selbst eine Corona-Infektion hatten 
     oder jemanden in ihrem Umfeld kannten, der positiv getestet wurde. 
