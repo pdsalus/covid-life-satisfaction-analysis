@@ -81,7 +81,7 @@ Zu Beginn des Projekts wurden die Daten des Swiss Household Panel eingelesen und
 
 Um die Vorgehensweise zur Kombination der vorhandenen Datensätze zu veranschaulichen, dient "Abbildung 1 Verknüpfungsvisualisierung", welche zeigt, wie die Datensätze miteinander verknüpft wurden.
 
-```{r graph_import, echo=FALSE}
+```{r, echo = FALSE, out.width = "100%", out.height = "100%"}
 knitr::include_graphics("../Dokumentation/Verknüpfungsvisualisierung.png")
 ```
 
