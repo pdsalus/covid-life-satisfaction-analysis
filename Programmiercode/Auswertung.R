@@ -262,15 +262,30 @@ ggplot(final_data_frame, aes(x = AGE)) +
   labs(title = "Distribution of Age", x = "Age", y = "Count")
 
 ## 3.1.6 WORKINGCONDITION_CHANGE ----
-final_data_frame %>%
+arbeitssituation_grafiken <- function(){
+  final_data_frame %>%
   count(WORKINGCONDITION_CHANGE) %>%
-  mutate(prop = n / sum(n)) -> prop_data
-
-ggplot(prop_data, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDITION_CHANGE)) +
+  mutate(prop = n / sum(n)) -> prop_data_1
+  
+ggplot(prop_data_1, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDITION_CHANGE)) +
   geom_col() +
   labs(title = "Relative Frequency of Working Condition Change", x = "Working Condition Change", y = "Proportion") +
   scale_fill_manual(values = c("#00BFC4", "#F8766D", "#A3A500")) +
   theme_classic()
+
+final_data_frame %>%
+  count(UNEMPLOYED) %>%
+  mutate(prop = n / sum(n)) -> prop_data_2
+
+ggplot(prop_data_2, aes(x = UNEMPLOYED, y = prop, fill = UNEMPLOYED)) +
+  geom_col() +
+  geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
+  labs(title = "Relative Frequency of Working Condition Change", x = "UNEMPLOYED", y = "Proportion") +
+  theme_classic()
+
+}
+
+arbeitssituation_grafiken()
 
 ## 3.1.7 CORONA_INFECTION ----
 
