@@ -341,7 +341,8 @@ arbeitssituation_grafiken <- function(){
           ") +
     scale_x_discrete(labels = c("Nein", "Ja", "Fehlende Werte")) +
     scale_fill_manual(values = c("#56B4E9", "#F8766D", "#A3A500")) +
-    theme_classic() +
+    scale_y_continuous(labels = scales::percent) +
+    theme_bw() +
     guides(fill=FALSE)
   
   final_data_frame %>%
@@ -355,6 +356,7 @@ arbeitssituation_grafiken <- function(){
                Daten stammen aus dem Swiss Household Panel (SHP)") +
     scale_x_discrete(labels = c("Nein", "Ja")) +
     scale_fill_manual(values = c("#56B4E9", "#F8766D")) +
+    scale_y_continuous(labels = scales::percent) +
     theme_bw() +
     guides(fill=FALSE)
   
