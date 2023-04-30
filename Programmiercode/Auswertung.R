@@ -144,7 +144,6 @@ Altesrsgruppe_vergleich <- function(){
     geom_bar(stat = "identity", color = "lightblue", fill = "blue") +
     labs(x = "Alter", y = "Anzahl", title = "BfS", caption = "Abb. 5. Vergleich der Altersverteilung im Enddatensatz aus Swiss Household Panels (SHP) 
     und in den Bevölkerungsdaten des Bundesamtes für Statistik (BfS), dargestellt in Histogrammen.") +
-    scale_x_continuous(limits = c(18, NA)) +
     theme_bw()
   
   grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
