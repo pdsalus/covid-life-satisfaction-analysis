@@ -171,12 +171,24 @@ Die Ergebnisse der Datenanalyse liefern wertvolle Erkenntnisse darüber, welche 
 
 Zuallererst möchten wir untersuchen, ob sich die Lebenszufriedenheit der erwachsenen Teilnehmerinnen und Teilnehmer im Verlauf der Corona-Pandemie verändert hat. Hierfür dient uns Abbildung 7 als grafische Darstellung zur Analyse. Es zeigt sich, dass die Mehrheit der Befragten keine signifikante Veränderung in ihrer Lebenszufriedenheit erlebt hat. Allerdings gaben knapp 1'750 Teilnehmerinnen und Teilnehmer an, dass sich ihre Lebenszufriedenheit verschlechtert hat. Interessanterweise konnten jedoch mehr als 1'500 Befragte eine Verbesserung ihrer Lebenszufriedenheit feststellen, trotz der aussergewöhnlichen Krise.
 
+Im Rahmen der bivariaten Analyse werden wir diese Angaben mit weiteren Faktoren verknüpfen, um mögliche Ursachen und Zusammenhänge aufzudecken und um ein umfassendes Bild der Faktoren zu erhalten, die die Lebenszufriedenheit beeinflussen.
+
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
 zufriedenheit_hist()
 ```
 
-Im Rahmen der multivariaten Analyse werden wir diese Angaben mit weiteren Faktoren verknüpfen, um mögliche Ursachen und Zusammenhänge aufzudecken und um ein umfassendes Bild der Faktoren zu erhalten, die die Lebenszufriedenheit beeinflussen.
+Im nächsten Schritt werden die Auswirkungen der Corona-Pandemie auf die Befragten untersucht. Wie aus Abbildung 8 hervorgeht, waren die meisten Teilnehmer weder selbst betroffen noch kannten sie jemanden in ihrem Umfeld, der sich mit dem Virus infiziert hatte. Weniger als 10% der Befragten hatten eine eigene Infektion durchgemacht und nur ein geringer Prozentsatz hatte einen positiv getesteten Haushaltsmitglied.
 
+Wir können diskutieren, welche Faktoren dazu beigetragen haben, dass einige Befragte stärker betroffen waren als andere und wie zukünftige Krisen besser bewältigt werden können, um die Auswirkungen auf die Bevölkerung zu minimieren.
+
+# Abbilldung 8 - corona infection
+
+Durch die Corona-Pandemie entstand nicht nur eine gesundheitliche, sondern auch eine wirtschaftliche Krise. Wir haben in Abbildung 9 untersucht, wie viele der Befragten ihren Arbeitsplatz aufgrund der Krise verloren haben und wie sich ihre Arbeitssituation geändert hat. Dabei haben 5% der erwachsenen Befragten angegeben, ihren Arbeitsplatz verloren zu haben, während sich die Arbeitssituation bei ca. 17% verändert hat.
+
+#Abbildung 9 - UNEMPLOYMENT + WORKING CONDITION
+
+Die wirtschaftlichen Auswirkungen der Pandemie, insbesondere der Verlust von Arbeitsplätzen und die Veränderung der Arbeitssituation, betreffen einen Teil der Befragten erheblich und sollten bei der Entwicklung von Massnahmen zur Krisenbewältigung berücksichtigt werden.
+Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politische Massnahmen notwendig sind, um die wirtschaftlichen Folgen der Pandemie abzumildern und Arbeitsplätze zu schützen.
 
 
 ## 8. Ausblick 
