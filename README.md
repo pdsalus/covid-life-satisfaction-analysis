@@ -51,6 +51,7 @@ Der Ordner "Dokumentation" enthält:
 Um den Code zu nutzen, begeben Sie sich in den Ordner "Programmiercode" und starten Sie die R-Datei "main_code.R". Diese Datei beinhaltet die vollständige Datenaufbereitung. Anschliessend können Sie die R-Datei "Auswertungen.R" im gleichen Ordner ausführen, um die Datenanalyse durchzuführen und interessante Grafiken zu erstellen. Wenn Sie weitere Informationen benötigen, empfehlen wir Ihnen, den Projektbericht "Praktikum_2.Pdf" im Ordner "Programmiercode" zu lesen oder selbst eine PDF-Datei mit "Praktikum_2.Rmd" zu generieren. Bei Fragen oder Unklarheiten wenden Sie sich bitte an die Entwickler. Die Kontaktinformationen sind unten aufgeführt. 
 
 ## Eine Liste der Hauptfunktionen und Features
+Die Liste der Hauptfunktionen und Features beinhaltet unter anderem die Möglichkeit zur Transformation der Ursprungsdaten. Hierbei werden die Daten durch Filterung, Selektion und Umbenennung in eine neue und vereinfachte Struktur überführt. Zudem ermöglicht die Software eine visuelle Analyse der Datenqualität, um mögliche Fehler und Unstimmigkeiten aufzudecken. Ein weiteres Highlight ist die Visualisierung der einzelnen Datensätze im Enddatensatz durch uni- und bivariate Grafiken. So können Zusammenhänge und Trends schnell und übersichtlich dargestellt werden.
 
 
 ## Lizenzinformationen und Urheberrechtshinweise
