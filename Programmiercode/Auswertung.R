@@ -493,7 +493,9 @@ ggplot(counts_df, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = SATISFACTION_CH
   geom_text(aes(label = paste0(round(prop), "%")), position = position_stack(vjust = 0.5))
 
 ## 3.2.9 UNEMPLOYED ----
-final_data_frame %>%
+
+arbeitslosigkeit_zufriedenheit <- function() {
+  final_data_frame %>%
   count(UNEMPLOYED, SATISFACTION_CHANGE) %>%
   group_by(UNEMPLOYED) %>%
   mutate(freq = n/sum(n)) %>%
@@ -503,8 +505,11 @@ final_data_frame %>%
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
                     labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
   scale_x_discrete(labels = c("Nein", "Ja")) +
-  labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
+  labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. 11. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
+}
+
+arbeitslosigkeit_zufriedenheit()
 
 ## 3.2.10 HOUSEHOLD_SIZE ----
 final_data_frame %>%
