@@ -18,8 +18,6 @@ source("Auswertung.R")
 \newpage
 ## 2. Einleitung
 
-### 2.1. Veränderung der allgemeinen Lebenszufriedenheit seit Beginn von Covid-19 - Projekt
-
 Diese Dokumentation enthält eine ausführliche Beschreibung des Projekts, welches sich mit den Faktoren auseinandersetzt, die mit einer Veränderung der allgemeinen Lebenszufriedenheit seit Beginn der Verbreitung von Covid-19 zusammenhängen. Die Covid-19-Pandemie hat seit ihrem Ausbruch im Jahr 2019 das Menschenleben weltweit beeinflusst, nicht nur durch direkte gesundheitliche Konsequenzen, sondern auch durch Auswirkungen auf soziale, wirtschaftliche und psychologische Aspekte. Aus diesem Grund wird das Projekt zur Analyse der Einflussfaktoren auf die Lebenszufriedenheit während dieser aussergewöhnlichen Pandemie im Modul "Data Processing with R" an der ZHAW School of Engineering durchgeführt, um ein besseres Verständnis dieser Einflussfaktoren zu erlangen. 
 
 Das Ziel dieses Projekts besteht darin, mithilfe von aufbereiteten Daten aus den Jahren 2019 und 2020 die allgemeine Lebenszufriedenheit der Befragten vor und während der Pandemie zu untersuchen und mögliche Einflussfaktoren zu identifizieren. Dazu werden demografische und sozioökonomische Variablen berücksichtigt, um ein umfassendes Verständnis der Determinanten der Lebenszufriedenheit während dieser Zeit zu erlangen. Die Datenaufbereitung beinhaltet die Auswertung aller erwachsenen Befragten, die sowohl an der regulären SHP-Befragung im Jahr 2019 als auch an der COVID-19-Befragung im Jahr 2020 teilgenommen haben.
