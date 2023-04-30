@@ -5,6 +5,14 @@ author: "Piotr Salustowicz, Kristina Tomic"
 date: "2023-04-11"
 output: pdf_document
 ---
+```{r, echo=FALSE, include = FALSE}
+if (!require("rstudioapi")) {
+  install.packages("rstudioapi")
+  library("rstudioapi")
+}
+setwd(dirname(getActiveDocumentContext()$path))
+source("Auswertung.R")
+```
 
 \newpage
 ## 2. Einleitung
@@ -109,13 +117,7 @@ Der oben gezeigte Code wurde auf alle Spalten des Datenrahmens angewendet, um fe
 
 Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt.
 
-```{r, echo=TRUE}
-if (!require("rstudioapi")) {
-  install.packages("rstudioapi")
-  library("rstudioapi")
-}
-setwd(dirname(getActiveDocumentContext()$path))
-source("Auswertung.R")
+```{r, echo=FALSE, message = FALSE}
 fehlermeldungsgrafik()
 ```
 
@@ -127,7 +129,9 @@ Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erk
 
 Der Faktor Heimarbeit (WORKS_FROM_HOME) weist mit einem Anteil von 44,28 % an fehlenden Werten ein erhebliches Problem auf. Eine Analyse dieses Faktors würde aufgrund des hohen Anteils fehlender Daten zu ungenauen Ergebnissen führen. Deshalb ist es ratsam, diesen Faktor nur unter strenger Berücksichtigung und möglicherweise mit speziellen Methoden zu analysieren, um Verzerrungen zu minimieren.
 
-# ABBILDUNG 3 - fehlanzeige()
+```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
+fehlanzeige()
+```
 
 ### 6.3. Plausibilität der Daten
 
@@ -137,7 +141,9 @@ In diesem Abschnitt geht es darum, die Geschlechts-, Alters- und Kantonsverteilu
 
 Bei einem Vergleich unserer Daten mit den Geschlechterdaten des Bundesamtes für Statistik fällt auf, dass bei uns ein höherer Frauenanteil von 55% vorliegt, während beim BfS das Verhältnis von Männern und Frauen relativ ausgeglichen ist (50:50). Dies wird durch Abbildung 4 veranschaulicht. 
 
-# ABBILDUNG 4 - geschlechterverteilung_plot()
+```{r, echo=FALSE, message = FALSE}
+geschlechterverteilung_plot()
+```
 
 ### 6.3.2. Altersgruppe
 

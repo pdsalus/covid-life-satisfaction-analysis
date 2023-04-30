@@ -114,7 +114,6 @@ gender_counts <- data.frame(
 
 
 # Darstellung der Geschlechterverteilung in einem Kreisdiagramm
-# Wie funkioniert das???
 geschlechterverteilung_plot <- function(){
   ggplot(gender_counts, aes(x = "", y = Relative_Count, fill = Gender)) +
     geom_bar(width = 1, stat = "identity") +
@@ -135,6 +134,7 @@ geschlechterverteilung_plot <- function(){
 geschlechterverteilung_plot()
 
 ## 2.2 Altersgruppe ----
+Altesrsgruppe_vergleich <- function(){
 final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
   geom_histogram(binwidth = 1, color = "black", fill = "lightblue") +
   labs(x = "Age", y = "Count", title = "Final Data Frame") +
@@ -146,6 +146,8 @@ bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
   theme_minimal()
 
 grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
+}
+Altesrsgruppe_vergleich()
 
 ## 2.3 Kanton ----
 final_data_frame$CANTON_1 <- substr(final_data_frame$CANTON, 1, 2)
