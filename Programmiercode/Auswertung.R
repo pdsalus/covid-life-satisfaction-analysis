@@ -42,8 +42,8 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 #attributes(final_data_frame$HOUSEHOLD_SIZE)$labels
 #attributes(final_data_frame$WORKS_FROM_HOME)$labels
 #attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
-#attributes(final_data_frame$HIGHEST_EDUCATION_REACHED)$labels # Die Fehlermeldung bezog sich auf die Labels 1 und 2, die jedoch nicht in unserem Datenrahmen vorhanden sind (siehe: table(final_data_frame$HIGHEST_EDUCATION_REACHED))
-#table(final_data_frame$HIGHEST_EDUCATION_REACHED)
+#attributes(final_data_frame$HIGH_EDU_REACHED)$labels # Die Fehlermeldung bezog sich auf die Labels 1 und 2, die jedoch nicht in unserem Datenrahmen vorhanden sind (siehe: table(final_data_frame$HIGH_EDU_REACHED))
+#table(final_data_frame$HIGH_EDU_REACHED)
 
 # Anzahl der negativen ("error") Werte pro Spalte des Datenrahmens
 # neg_counts <- colSums(final_data_frame_num < 0, na.rm = TRUE)
@@ -384,15 +384,15 @@ ggplot(prop_data, aes(x = WORKS_FROM_HOME, y = prop, fill = WORKS_FROM_HOME)) +
   labs(title = "Relative Frequency of Working Condition Change", x = "WORKS_FROM_HOME", y = "Proportion") +
   theme_classic()
 
-## 3.1.13 HIGHEST_EDUCATION_REACHED ----
+## 3.1.13 HIGH_EDU_REACHED ----
 final_data_frame %>%
-  count(HIGHEST_EDUCATION_REACHED) %>%
+  count(HIGH_EDU_REACHED) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-ggplot(prop_data, aes(x = HIGHEST_EDUCATION_REACHED, y = prop, fill = HIGHEST_EDUCATION_REACHED)) +
+ggplot(prop_data, aes(x = HIGH_EDU_REACHED, y = prop, fill = HIGH_EDU_REACHED)) +
   geom_col() +
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
-  labs(title = "Relative Frequency of Working Condition Change", x = "HIGHEST_EDUCATION_REACHED", y = "Proportion") +
+  labs(title = "Relative Frequency of Working Condition Change", x = "HIGH_EDU_REACHED", y = "Proportion") +
   theme_classic()
 
 # 3.2 Bivariabel ----
@@ -544,14 +544,14 @@ final_data_frame %>%
   labs(x = "Arbeit aus dem Home Office", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit vom Arbeitsort basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
-## 3.2.12 HIGHEST_EDUCATION_REACHED ----
+## 3.2.12 HIGH_EDU_REACHED ----
 final_data_frame %>%
-  filter(!is.na(HIGHEST_EDUCATION_REACHED)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
-  count(HIGHEST_EDUCATION_REACHED, SATISFACTION_CHANGE) %>%
-  group_by(HIGHEST_EDUCATION_REACHED) %>%
+  filter(!is.na(HIGH_EDU_REACHED)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
+  count(HIGH_EDU_REACHED, SATISFACTION_CHANGE) %>%
+  group_by(HIGH_EDU_REACHED) %>%
   mutate(freq = n/sum(n)) %>%
-  ggplot(aes(x = HIGHEST_EDUCATION_REACHED, y = freq, fill = SATISFACTION_CHANGE)) +
+  ggplot(aes(x = HIGH_EDU_REACHED, y = freq, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
-  labs(x = "HIGHEST_EDUCATION_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
+  labs(x = "HIGH_EDU_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
