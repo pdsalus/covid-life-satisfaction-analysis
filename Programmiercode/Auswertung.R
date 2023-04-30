@@ -260,9 +260,8 @@ ggplot(final_data_frame, aes(x = AGE)) +
   labs(title = "Distribution of Age", x = "Age", y = "Count")
 
 ## 3.1.6 WORKINGCONDITION_CHANGE ----
-# Fukioniert zurzeit nicht
 arbeitssituation_grafiken_2 <- function(){
-  final_data_frame %>%
+final_data_frame %>%
   count(WORKINGCONDITION_CHANGE) %>%
   mutate(prop = n / sum(n)) -> prop_data_1
   
@@ -556,3 +555,4 @@ final_data_frame %>%
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "HIGHEST_EDUCATION_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
