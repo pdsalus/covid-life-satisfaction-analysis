@@ -5,8 +5,6 @@ author: "Piotr Salustowicz, Kristina Tomic"
 date: "2023-04-11"
 output: pdf_document
 ---
-\newpage
-## 1. Zusammenfassung
 
 \newpage
 ## 2. Einleitung
@@ -148,6 +146,22 @@ Beim genauen Betrachten der Daten fällt schnell auf, dass die einwohnerreichste
 # ABBILDUNG 6 _ KANTON
 
 ## 7. Auswertung / Diskussion
+
+Im folgenden Abschnitt werden die Ergebnisse der Datenanalyse präsentiert, um einen Einblick in die untersuchten Daten zu geben. Die Datenanalyse wurde durchgeführt, um die Faktoren zu untersuchen, die die Lebenszufriedenheit während der Corona-Krise beeinflussen. Dabei werden zunächst univariate Analysen durchgeführt, um die Einflussfaktoren auf die Daten zu identifizieren und zu visualisieren, wie sie die Lebenszufriedenheit nach der Corona-Krise beeinflussen. Auf diese Weise können die Merkmale und Charakteristika der Daten genauer untersucht werden. 
+
+In der multivariaten Analyse wurden die verschiedenen Faktoren miteinander verknüpft, um festzustellen, welche Faktoren einen signifikanten Einfluss auf die Lebenszufriedenheit haben. Hierbei wurden auch mögliche Wechselwirkungen zwischen den Faktoren untersucht.
+
+Die Ergebnisse der Datenanalyse liefern wertvolle Erkenntnisse darüber, welche Faktoren die Lebenszufriedenheit in Zeiten von Krisen beeinflussen können. Diese Erkenntnisse können dazu beitragen, gezielte Massnahmen zu entwickeln, um die Lebenszufriedenheit zu fördern und damit auch das Wohlbefinden und die psychische Gesundheit von Menschen in Krisenzeiten zu verbessern.
+
+### 7.1. Eindimensionale Visualisierungen
+
+Zuallererst möchten wir untersuchen, ob sich die Lebenszufriedenheit der erwachsenen Teilnehmerinnen und Teilnehmer im Verlauf der Corona-Pandemie verändert hat. Hierfür dient uns Abbildung 7 als grafische Darstellung zur Analyse. Es zeigt sich, dass die Mehrheit der Befragten keine signifikante Veränderung in ihrer Lebenszufriedenheit erlebt hat. Allerdings gaben knapp 1'750 Teilnehmerinnen und Teilnehmer an, dass sich ihre Lebenszufriedenheit verschlechtert hat. Interessanterweise konnten jedoch mehr als 1'500 Befragte eine Verbesserung ihrer Lebenszufriedenheit feststellen, trotz der aussergewöhnlichen Krise.
+
+# Abbildung 7 - zufriedenheit_hist()
+
+Im Rahmen der multivariaten Analyse werden wir diese Angaben mit weiteren Faktoren verknüpfen, um mögliche Ursachen und Zusammenhänge aufzudecken und um ein umfassendes Bild der Faktoren zu erhalten, die die Lebenszufriedenheit beeinflussen.
+
+
 
 ## 8. Ausblick 
 
