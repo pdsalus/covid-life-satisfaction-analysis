@@ -495,7 +495,11 @@ final_data_frame %>%
   mutate(freq = n/sum(n)) %>%
   ggplot(aes(x = UNEMPLOYED, y = freq, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
-  labs(x = "Unemployed", y = "Relative Frequency", fill = "Satisfaction Change")
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
+  des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
 ## 3.2.10 HOUSEHOLD_SIZE ----
 final_data_frame %>%
@@ -515,7 +519,11 @@ final_data_frame %>%
   mutate(freq = n/sum(n)) %>%
   ggplot(aes(x = WORKS_FROM_HOME, y = freq, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
-  labs(x = "WORKS_FROM_HOME", y = "Relative Frequency", fill = "Satisfaction Change")
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  labs(x = "Arbeit aus dem Home Office", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit vom Arbeitsort basierend auf Daten 
+  des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
 ## 3.2.12 HIGHEST_EDUCATION_REACHED ----
 final_data_frame %>%
