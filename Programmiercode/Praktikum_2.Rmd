@@ -187,7 +187,7 @@ Im nächsten Schritt werden die Auswirkungen der Corona-Pandemie auf die Befragt
 Wir können diskutieren, welche Faktoren dazu beigetragen haben, dass einige Befragte stärker betroffen waren als andere und wie zukünftige Krisen besser bewältigt werden können, um die Auswirkungen auf die Bevölkerung zu minimieren.
 
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
-zufriedenheit_hist()
+corona_bar()
 ```
 
 Durch die Corona-Pandemie entstand nicht nur eine gesundheitliche, sondern auch eine wirtschaftliche Krise. Wir haben in Abbildung 9 untersucht, wie viele der Befragten ihren Arbeitsplatz aufgrund der Krise verloren haben und wie sich ihre Arbeitssituation geändert hat. Dabei haben 5% der erwachsenen Befragten angegeben, ihren Arbeitsplatz verloren zu haben, während sich die Arbeitssituation bei ca. 17% verändert hat.

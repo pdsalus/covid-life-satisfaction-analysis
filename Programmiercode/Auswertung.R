@@ -175,8 +175,8 @@ kanton_vergleich <- function(){
   ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
     geom_bar(stat = "identity", position = "dodge") +
     theme_minimal() +
-    labs(fill = "Datensatz", x = "Kanton", y = "Relative Anzahl", caption = "Abb. 6. Vergleich der Kantone im Enddatensatz des Swiss Household Panels (SHP) und 
-         im Datensatz des Bundesamts für Statistik (BfS) basierend auf der Anzahl der Personen pro Kanton. 
+    labs(fill = "Datensatz", x = "Kanton", y = "Relative Anzahl", caption = "Abb. 6. Vergleich der Kantone im Enddatensatz des Swiss Household Panels (SHP) und im bereinigten 
+    Datensatz des Bundesamts für Statistik (BfS) basierend auf der Anzahl der Personen pro Kanton. 
          Die relativen Anteile der Kantone werden in einem Säulendiagramm dargestellt.") +
     scale_y_continuous(labels = scales::percent) +
     scale_fill_manual(values = c("Final Data Frame" = "#56B4E9", "BFS Prepared" = "#E69FAC"),
@@ -273,14 +273,22 @@ ggplot(prop_data, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDI
   theme_classic()
 
 ## 3.1.7 CORONA_INFECTION ----
-final_data_frame %>%
-  count(CORONA_INFECTION) %>%
-  mutate(prop = n / sum(n)) -> prop_data
 
-ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop, fill = CORONA_INFECTION)) +
-  geom_col() +
-  labs(title = "Relative Frequency of Working Condition Change", x = "CORONA_INFECTION", y = "Proportion") +
-  theme_classic()
+corona_bar <- function(){ 
+  final_data_frame %>%
+    count(CORONA_INFECTION) %>%
+    mutate(prop = n / sum(n)) -> prop_data
+  
+  ggplot(prop_data, aes(x = reorder(CORONA_INFECTION, prop), y = prop, fill = CORONA_INFECTION)) +
+    geom_col() +
+    labs(x = "Corona-Infektion", y = "Anteil") +
+    scale_x_discrete(labels = c("Nein", "Ja, ein Familienmitglied oder enger Freund", "Ja, Haushaltsmitglied", "Ja, ein Arbeitskollege", "Ja, ich", "Ja, jemand aus meinem Umfeld", "Fehlende Werte")) +
+    scale_fill_discrete(labels = c("Nein", "Ja, ein Familienmitglied oder enger Freund", "Ja, Haushaltsmitglied", "Ja, ein Arbeitskollege", "Ja, ich", "Ja, jemand aus meinem Umfeld", "Fehlende Werte"), name = "Corona-Infektion") +
+    theme_classic() +
+    theme(axis.text.x = element_text(angle = 60, vjust = 1, hjust = 1))
+}
+
+corona_bar()
 
 ## 3.1.8 Y_INCOME_MEMBER ----
 data_for_graph <- final_data_frame %>%
