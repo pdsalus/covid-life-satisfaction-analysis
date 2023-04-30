@@ -336,10 +336,11 @@ arbeitssituation_grafiken <- function(){
   
   plot_1 <- ggplot(prop_data_1, aes(x = WORKCON_CHANGE, y = prop, fill = WORKCON_CHANGE)) +
     geom_col() +
+    geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
     labs( x = "Änderung Arbeitssituation", y = "Häufigkeit", caption = "
           ") +
     scale_x_discrete(labels = c("Nein", "Ja", "Fehlende Werte")) +
-    scale_fill_manual(values = c("#00BFC4", "#F8766D", "#A3A500")) +
+    scale_fill_manual(values = c("#56B4E9", "#F8766D", "#A3A500")) +
     theme_classic() +
     guides(fill=FALSE)
   
@@ -353,7 +354,8 @@ arbeitssituation_grafiken <- function(){
     labs(x = "Arbeitslosigkeit", y = "Häufigkeit", caption = "Abb. 9. Veränderung der Arbeitssituation und Arbeitslosigkeit.
                Daten stammen aus dem Swiss Household Panel (SHP)") +
     scale_x_discrete(labels = c("Nein", "Ja")) +
-    theme_classic() +
+    scale_fill_manual(values = c("#56B4E9", "#F8766D")) +
+    theme_bw() +
     guides(fill=FALSE)
   
   grid.arrange(plot_1, plot_2, ncol = 2)
