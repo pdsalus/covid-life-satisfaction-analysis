@@ -197,7 +197,7 @@ Durch die Corona-Pandemie entstand nicht nur eine gesundheitliche, sondern auch 
 Die wirtschaftlichen Auswirkungen der Pandemie, insbesondere der Verlust von Arbeitsplätzen und die Veränderung der Arbeitssituation, betreffen einen Teil der Befragten erheblich und sollten bei der Entwicklung von Massnahmen zur Krisenbewältigung berücksichtigt werden.
 Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politische Massnahmen notwendig sind, um die wirtschaftlichen Folgen der Pandemie abzumildern und Arbeitsplätze zu schützen.
 
-
+### 7.2. Zweidimensionale Visualisierungen
 ## 8. Ausblick 
 
 \newpage
