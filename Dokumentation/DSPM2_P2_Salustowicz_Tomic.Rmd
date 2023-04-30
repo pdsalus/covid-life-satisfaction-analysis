@@ -12,7 +12,7 @@ if (!require("rstudioapi")) {
   library("rstudioapi")
 }
 setwd(dirname(getActiveDocumentContext()$path))
-source("Auswertung.R")
+source("../Programmiercode/Auswertung.R")
 ```
 
 \newpage

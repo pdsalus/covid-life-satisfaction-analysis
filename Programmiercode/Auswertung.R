@@ -18,7 +18,7 @@ if (!require("gridExtra")) {
 
 # Pfadänderung zum Dateiverzeichnis des Projektes----
 setwd(dirname(getActiveDocumentContext()$path))
-# Kristina
+# Falls die obere Funktion nicht funktioniert, passen Sie Dateipfad wie folgt an
 #setwd("C:/Users/Colly/OneDrive - ZHAW/Documents/GitHub/PM2/Programmiercode")
 
 # Datenimport in numerischer Form ----
