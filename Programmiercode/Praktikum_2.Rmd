@@ -101,17 +101,23 @@ In diesem Abschnitt geht es darum, die Qualität des vorliegenden Datensatzes zu
 
 ### 6.1. Überprüfung der Datenintegrität: Konvertierung von Factor- zu Numerical-Dataframe und Fehleranalyse 
 
-```{r, include=FALSE}
-
-#attributes(final_data_frame$"SPALTENNAME")$labels 
-
+```{r, include=TRUE}
+# attributes(final_data_frame$"SPALTENNAME")$labels 
 ```
 
 Der oben gezeigte Code wurde auf alle Spalten des Datenrahmens angewendet, um festzustellen, dass alle fehlerhaften Einträge als Faktor-Wert in Form einer negativen Zahl vorliegen. Dadurch können wir den Faktor-Datenrahmen in eine numerische Form umwandeln und überprüfen, ob es Fehler bei der Datenerfassung oder -transformation durch den Provider gab.
 
 Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt.
 
-# ABBILDUNG 2 - fehlermeldungsgrafik 
+```{r, echo=TRUE}
+if (!require("rstudioapi")) {
+  install.packages("rstudioapi")
+  library("rstudioapi")
+}
+setwd(dirname(getActiveDocumentContext()$path))
+source("Auswertung.R")
+fehlermeldungsgrafik()
+```
 
 ### 6.2. Vorhandene und fehlende Werte in jeder Faktorvariable
 
