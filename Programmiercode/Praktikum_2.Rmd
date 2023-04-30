@@ -150,7 +150,7 @@ Bei einem Vergleich unserer Daten mit den Geschlechterdaten des Bundesamtes für
 
 ### 6.3.2. Altersgruppe
 
-```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
+```{r, echo=FALSE, message = FALSE, warning = FALSE, fig.width = 8, fig.height = 5}
 Altesrsgruppe_vergleich()
 ```
 
