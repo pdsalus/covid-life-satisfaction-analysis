@@ -284,8 +284,8 @@ corona_bar <- function(){
     labs(x = "Corona-Infektion", y = "Anteil", caption = "Abb. 8. Anteil der Befragten, die im Jahr 2019 & 2020 selbst eine Corona-Infektion hatten 
     oder jemanden in ihrem Umfeld kannten, der positiv getestet wurde. 
     Daten stammen aus dem Swiss Household Panel SHP.") +
-    scale_x_discrete(labels = c("Nein", "Ja, ein Familienmitglied oder enger Freund", "Ja, Haushaltsmitglied", "Ja, ein Arbeitskollege", "Ja, ich", "Ja, jemand aus meinem Umfeld", "Fehlende Werte")) +
-    scale_fill_discrete(labels = c("Nein", "Ja, ein Familienmitglied oder enger Freund", "Ja, Haushaltsmitglied", "Ja, ein Arbeitskollege", "Ja, ich", "Ja, jemand aus meinem Umfeld", "Fehlende Werte"), name = "Corona-Infektion") +
+    scale_x_discrete(labels = c("Nein", "Ja, Familienmitglied oder Freund", "Ja, Haushaltsmitglied", "Ja, Arbeitskollege", "Ja, ich", "Ja, jemand aus meinem Umfeld", "Fehlende Werte")) +
+    scale_fill_discrete(labels = c("Nein", "Ja, Familienmitglied oder Freund", "Ja, Haushaltsmitglied", "Ja, Arbeitskollege", "Ja, ich", "Ja, jemand aus meinem Umfeld", "Fehlende Werte"), name = "Corona-Infektion") +
     theme_classic() +
     theme(axis.text.x = element_text(angle = 60, vjust = 1, hjust = 1))
 }
