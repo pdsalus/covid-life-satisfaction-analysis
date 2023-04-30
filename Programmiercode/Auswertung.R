@@ -356,10 +356,6 @@ ggplot(prop_data, aes(x = HIGHEST_EDUCATION_REACHED, y = prop, fill = HIGHEST_ED
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
   labs(title = "Relative Frequency of Working Condition Change", x = "HIGHEST_EDUCATION_REACHED", y = "Proportion") +
   theme_classic()
-#######
-
-# filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
-
 # 3.2 Bivariabel ----
 ## 3.2.1 SEX ----
 ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
