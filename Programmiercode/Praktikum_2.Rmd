@@ -155,6 +155,7 @@ Altesrsgruppe_vergleich()
 ```
 
 In Abbildung 5 ist deutlich erkennbar, dass der Datensatz des Bundesamts für Statistik (BfS) wesentlich umfangreicher ist als unserer. Beide Datensätze haben ihren Schwerpunkt in der Altersgruppe zwischen 50 und 60 Jahren. Auffällig ist, dass in beiden Datensätzen keine Personen über 100 Jahren zu finden sind, was möglicherweise auf eine maximale Altersgrenze bei der Datenerhebung hinweist. Im Vergleich zu unseren Daten weist der Datensatz des BfS eine breitere Spanne im Alter von 0 bis 25 Jahren auf, da unsere Daten erst ab einem numerischen Wert von 18 beginnen. Unsere Daten zeigen eine rechtsschiefe Verteilung, während der Datensatz des BfS eher eine linksschiefe Verteilung aufweist.
+\newpage
 
 ### 6.3.3. Kanton
 
@@ -163,6 +164,7 @@ Beim genauen Betrachten der Daten fällt schnell auf, dass die einwohnerreichste
 ```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 kanton_vergleich()
 ```
+\newpage
 
 ## 7. Auswertung / Diskussion
 
@@ -192,12 +194,16 @@ corona_bar()
 
 Durch die Corona-Pandemie entstand nicht nur eine gesundheitliche, sondern auch eine wirtschaftliche Krise. Wir haben in Abbildung 9 untersucht, wie viele der Befragten ihren Arbeitsplatz aufgrund der Krise verloren haben und wie sich ihre Arbeitssituation geändert hat. Dabei haben 5% der erwachsenen Befragten angegeben, ihren Arbeitsplatz verloren zu haben, während sich die Arbeitssituation bei ca. 17% verändert hat.
 
-#Abbildung 9 - UNEMPLOYMENT + WORKING CONDITION
+```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
+arbeitssituation_grafiken()
+```
 
 Die wirtschaftlichen Auswirkungen der Pandemie, insbesondere der Verlust von Arbeitsplätzen und die Veränderung der Arbeitssituation, betreffen einen Teil der Befragten erheblich und sollten bei der Entwicklung von Massnahmen zur Krisenbewältigung berücksichtigt werden.
 Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politische Massnahmen notwendig sind, um die wirtschaftlichen Folgen der Pandemie abzumildern und Arbeitsplätze zu schützen.
 
 ### 7.2. Zweidimensionale Visualisierungen
+
+
 ## 8. Ausblick 
 
 \newpage
