@@ -260,7 +260,8 @@ ggplot(final_data_frame, aes(x = AGE)) +
   labs(title = "Distribution of Age", x = "Age", y = "Count")
 
 ## 3.1.6 WORKINGCONDITION_CHANGE ----
-arbeitssituation_grafiken <- function(){
+# Fukioniert zurzeit nicht
+arbeitssituation_grafiken_2 <- function(){
   final_data_frame %>%
   count(WORKINGCONDITION_CHANGE) %>%
   mutate(prop = n / sum(n)) -> prop_data_1
@@ -283,7 +284,7 @@ ggplot(prop_data_2, aes(x = UNEMPLOYED, y = prop, fill = UNEMPLOYED)) +
 
 }
 
-arbeitssituation_grafiken()
+arbeitssituation_grafiken_2()
 
 ## 3.1.7 CORONA_INFECTION ----
 corona_bar <- function(){ 
