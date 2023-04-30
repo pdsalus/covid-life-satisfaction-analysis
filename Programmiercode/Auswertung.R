@@ -51,23 +51,23 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 
 ### 1.1.1 Grafik zu "Erkennen von Faktoren mit negativen Zahlen im Datensatz"  ----
 fehlermeldungsgrafik <- function(){
- final_data_frame_num %>% 
-  mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
-  gather(key = "variable", value = "value") %>% 
-  filter(value != "NA") %>%
-  group_by(variable, value) %>% 
-  summarize(n = n()) %>%
-  mutate(percentage = n / sum(n) * 100) %>% 
-  ggplot(aes(x = variable, y = percentage, fill = value)) + 
-  geom_col(position = "stack") + 
-  scale_fill_manual(values = c("Positive" = "#56B4E9", "Negative" = "#F0E442")) +
-  geom_text(aes(label = paste0(round(percentage), "%"), y = percentage/2), color = "black", size = 3) +
-  labs(x = "", y = "Proportion", fill = "", caption = "Abb. 2. Visualisierung der Proportionen von positiven und negativen Werten im Datensatz, 
+  final_data_frame_num %>% 
+    mutate_all(~ ifelse(is.na(.), "NA", ifelse(. < 0, "Negative", "Positive"))) %>% 
+    gather(key = "variable", value = "value") %>% 
+    filter(value != "NA") %>%
+    group_by(variable, value) %>% 
+    summarize(n = n()) %>%
+    mutate(percentage = n / sum(n) * 100) %>% 
+    ggplot(aes(x = variable, y = percentage, fill = value)) + 
+    geom_col(position = "stack") + 
+    scale_fill_manual(values = c("Positive" = "#56B4E9", "Negative" = "#E69FAC")) +
+    geom_text(aes(label = paste0(round(percentage), "%"), y = percentage/2), color = "black", size = 3) +
+    labs(x = "", y = "Proportion", fill = "", caption = "Abb. 2. Visualisierung der Proportionen von positiven und negativen Werten im Datensatz, 
   wobei alle fehlerhaften Einträge als negative Zahlen vorliegen. Daten vom des Swiss Household Panels (SHP).
        Die Daten wurden im Zeitraum von 2019 bis 2020 erhoben.") +
-  theme_bw() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1),
-        legend.position = "bottom")
+    theme_bw() +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1),
+          legend.position = "bottom")
 }
 
 fehlermeldungsgrafik()
@@ -82,7 +82,7 @@ fehlanzeige <- function(){
     mutate(prop = n / sum(n) * 100) %>% 
     ggplot(aes(x = variable, y = prop, fill = value)) + 
     geom_col(position = "stack") + 
-    scale_fill_manual(values = c("Vorhandene Werte" = "#56B4E9", "Fehlende Werte" = "#F0E442")) +
+    scale_fill_manual(values = c("Vorhandene Werte" = "#56B4E9", "Fehlende Werte" = "#E69FAC")) +
     geom_text(aes(label = paste0(round(prop, 2), "%")), position = position_stack(vjust = 0.5), color = "black", size = 4) +
     labs(x = "", y = "Anteil", fill = "", caption = "Abb. 3. Visualisierung des Anteils vorhandener und fehlender Werte in einem Datensatz, 
          basierend auf Daten des Swiss Household Panels (SHP). Die Daten wurden im Zeitraum von 2019 bis 2020 erhoben.") +
@@ -134,23 +134,23 @@ geschlechterverteilung_plot()
 ## 2.2 Altersgruppe ----
 Altesrsgruppe_vergleich <- function(){
   final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
-    geom_histogram(binwidth = 1, color = "black", fill = "lightblue") +
+    geom_histogram(binwidth = 1, color = "lightblue", fill = "blue") +
     labs(x = "Alter", y = "Anzahl", title = "Enddatensatz aus SHP", caption = "
          
          " ) +
-    theme_minimal()
+    theme_bw()
   
   bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
-    geom_bar(stat = "identity", color = "black", fill = "lightblue") +
+    geom_bar(stat = "identity", color = "lightblue", fill = "blue") +
     labs(x = "Alter", y = "Anzahl", title = "BfS", caption = "Abb. 5. Vergleich der Altersverteilung im Enddatensatz aus Swiss Household Panels (SHP) 
     und in den Bevölkerungsdaten des Bundesamtes für Statistik (BfS), dargestellt in Histogrammen.") +
-    theme_minimal()
+    scale_x_continuous(limits = c(18, NA)) +
+    theme_bw()
   
   grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
 }
 
 Altesrsgruppe_vergleich()
-
 
 ## 2.3 Kanton ----
 # Erstellung eines neuen Splaten, der nur die Abkürzungen der Kantone enthält
@@ -204,8 +204,6 @@ zufriedenheit_hist <- function(){
 zufriedenheit_hist()
 
 ## 3.1.2 CANTON  ----
-##ACHTUNG Kantonnamen haben Fehler im df noch anpassen oder nur kürzel
-
 kanton_bar <- function(){
   ggplot(final_data_frame, aes(x = CANTON)) +
   geom_bar(aes(fill = CANTON), width = 0.5, color = "black", alpha = 0.7) +
@@ -294,7 +292,7 @@ corona_bar <- function(){
     mutate(prop = n / sum(n)) -> prop_data
   
   ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop)) +
-    geom_col() +
+    geom_col(fill = "lightblue") +
     labs(x = "Corona-Infektion", y = "Anteil", caption = "Abb. 8. Anteil der Befragten, die im Jahr 2019 & 2020 selbst eine Corona-Infektion hatten 
     oder jemanden in ihrem Umfeld kannten, der positiv getestet wurde. 
     Daten stammen aus dem Swiss Household Panel SHP.") +
@@ -410,7 +408,6 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
   scale_fill_manual(values = c("#4B4E6D", "#DAA49A"))
 
 ## 3.2.2 AGE ----
-
 alter_zufriedenheit_box <- function(){
   ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE, fill = SATISFACTION_CHANGE)) +
     geom_boxplot(alpha = 0.5) +
@@ -418,6 +415,7 @@ alter_zufriedenheit_box <- function(){
     scale_x_discrete(labels=c("besser", "gleich", "schlechter", "fehlende Werte")) +
     labs(x = "Zufriedenheitsveränderung", y = "Alter", caption = "Abb. 10. Zusammenhang zwischen Lebenszufriedenheitsveränderung und Alter: 
          Boxplot-Darstellung der Daten aus dem Swiss Household Panel (2019-2020), gruppiert nach Zufriedenheitsveränderungskategorien.") +
+    theme_bw() +
     theme(axis.text = element_text(size = 12),
           axis.title = element_text(size = 14),
           legend.position = "none")
@@ -425,7 +423,6 @@ alter_zufriedenheit_box <- function(){
 
 alter_zufriedenheit_box()
 
-  
 ## 3.2.3 Canton ----
 ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
   geom_bar() +
@@ -458,6 +455,7 @@ final_data_frame %>%
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
                     labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
   scale_x_discrete(labels = c("Nein", "Ja", "Fehlende Werte")) +
+  theme_bw() +
   labs(x = "Veränderung der Arbeitsbedingungen", y = "Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
@@ -493,19 +491,19 @@ ggplot(counts_df, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = SATISFACTION_CH
   geom_text(aes(label = paste0(round(prop), "%")), position = position_stack(vjust = 0.5))
 
 ## 3.2.9 UNEMPLOYED ----
-
 arbeitslosigkeit_zufriedenheit <- function() {
   final_data_frame %>%
-  count(UNEMPLOYED, SATISFACTION_CHANGE) %>%
-  group_by(UNEMPLOYED) %>%
-  mutate(freq = n/sum(n)) %>%
-  ggplot(aes(x = UNEMPLOYED, y = freq, fill = SATISFACTION_CHANGE)) +
-  geom_bar(stat = "identity", position = "stack") +
-  scale_y_continuous(labels = scales::percent) +
-  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
-                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
-  scale_x_discrete(labels = c("Nein", "Ja")) +
-  labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. 11. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
+    count(UNEMPLOYED, SATISFACTION_CHANGE) %>%
+    group_by(UNEMPLOYED) %>%
+    mutate(freq = n/sum(n)) %>%
+    ggplot(aes(x = UNEMPLOYED, y = freq, fill = SATISFACTION_CHANGE)) +
+    geom_bar(stat = "identity", position = "stack") +
+    scale_y_continuous(labels = scales::percent) +
+    scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                      labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+    scale_x_discrete(labels = c("Nein", "Ja")) +
+    theme_bw() +
+    labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 }
 
@@ -539,6 +537,7 @@ final_data_frame %>%
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
                     labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
   scale_x_discrete(labels = c("Nein", "Ja")) +
+  theme_bw() +
   labs(x = "Arbeit aus dem Home Office", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit vom Arbeitsort basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
@@ -552,4 +551,3 @@ final_data_frame %>%
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "HIGHEST_EDUCATION_REACHED", y = "Relative Frequency", fill = "Satisfaction Change") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
