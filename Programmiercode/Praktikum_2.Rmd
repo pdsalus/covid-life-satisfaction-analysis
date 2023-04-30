@@ -249,7 +249,7 @@ Es ist wichtig zu beachten, dass die Ergebnisse dieses Projektberichtes nur vorl
 #haushaltsgrösse_zufriedenheit()
 ```
 
-### 7.2.3 
+### 7.2.4. Einfluss von Veränderungen der Arbeitsbedingungen auf die Lebenszufriedenheit
 
 ## 8. Ausblick 
 
