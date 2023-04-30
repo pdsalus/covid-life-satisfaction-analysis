@@ -233,7 +233,7 @@ In Abbildung 11 wird die relative Anzahl der Veränderungen in der Lebenszufried
 
 Die Ergebnisse der Analyse lassen vermuten, dass die Arbeitslosigkeit während der COVID-19-Pandemie einen erheblichen Einfluss auf die Lebenszufriedenheit hat. Insbesondere für Menschen, die ihre Arbeitsstelle verloren haben, ist die Verschlechterung der Lebenszufriedenheit ein ernstzunehmendes Problem. Allerdings sollte beachtet werden, dass die höhere Lebenszufriedenheit bei arbeitslosen Personen möglicherweise darauf zurückzuführen ist, dass sie befreit sind von den Belastungen und Anforderungen ihrer vorherigen Arbeit, was als "Arbeitslosigkeits-Paradoxon" bekannt ist. Dennoch sollten Massnahmen ergriffen werden, um die psychische Gesundheit und das Wohlbefinden von arbeitslosen Personen zu verbessern und ihre Chancen auf eine neue Anstellung zu erhöhen. Es ist auch wichtig zu beachten, dass Menschen, bei denen sich die Arbeitsanstellung nicht verändert hat, im Vergleich zu arbeitslosen Personen und Personen, die ihre Arbeit verloren haben, tendenziell eine stabilere Lebenszufriedenheit aufweisen. Dies könnte darauf hindeuten, dass ein stabiler Arbeitsplatz und Einkommen ein wichtiger Faktor für das allgemeine Wohlbefinden sind.
 
-### 7.2.3 
+### 7.2.3. Einfluss der Haushaltsgrösse auf die Zufriedenheitsänderung
 
 Wir haben einen Zusammenhang zwischen der Haushaltsgrösse und der Lebenszufriedenheit nach der Corona-Pandemie untersucht. Wie in Abbildung 12 zu sehen ist, hat sich die Lebenszufriedenheit bei Haushalten mit drei oder mehr Personen kaum verbessert, wobei ein grösserer Anteil der Befragten angibt, dass ihre Situation nach der Pandemie schlecht ist. Im Gegensatz dazu herrscht bei Ein-Personen-Haushalten eine ähnliche Lebenszufriedenheit und es ist ziemlich ausgeglichen zwischen Verbesserungen und Verschlechterungen. Bei Haushalten mit zwei Personen ist der grösste Anteil der Befragten mit gleichbleibender Lebenszufriedenheit zufrieden, während der Anteil derjenigen, die eine Verschlechterung erlebt haben, am geringsten ist.
 
@@ -248,6 +248,8 @@ Es ist wichtig zu beachten, dass die Ergebnisse dieses Projektberichtes nur vorl
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
 #haushaltsgrösse_zufriedenheit()
 ```
+
+### 7.2.3 
 
 ## 8. Ausblick 
 

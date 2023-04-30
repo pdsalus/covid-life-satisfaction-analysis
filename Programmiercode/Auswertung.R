@@ -511,20 +511,24 @@ arbeitslosigkeit_zufriedenheit <- function() {
 arbeitslosigkeit_zufriedenheit()
 
 ## 3.2.10 HOUSEHOLD_SIZE ----
-final_data_frame %>%
-  filter(!is.na(HOUSEHOLD_SIZE)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
-  count(HOUSEHOLD_SIZE, SATISFACTION_CHANGE) %>%
-  group_by(HOUSEHOLD_SIZE) %>%
-  mutate(freq = n/sum(n)) %>%
-  ggplot(aes(x = HOUSEHOLD_SIZE, y = freq, fill = SATISFACTION_CHANGE)) +
-  geom_bar(stat = "identity", position = "stack") +
-  scale_y_continuous(labels = scales::percent) +
-  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
-                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
-  scale_x_discrete(labels = c("1 Person", "2 Personene", "3 Personen oder mehr")) +
-  theme_bw() +
-  labs(x = "Haushalts grösse", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit der Haushaltsgrösse basierend auf Daten 
+haushaltsgrösse_zufriedenheit <- function() {
+  final_data_frame %>%
+    filter(!is.na(HOUSEHOLD_SIZE)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
+    count(HOUSEHOLD_SIZE, SATISFACTION_CHANGE) %>%
+    group_by(HOUSEHOLD_SIZE) %>%
+    mutate(freq = n/sum(n)) %>%
+    ggplot(aes(x = HOUSEHOLD_SIZE, y = freq, fill = SATISFACTION_CHANGE)) +
+    geom_bar(stat = "identity", position = "stack") +
+    scale_y_continuous(labels = scales::percent) +
+    scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                      labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+    scale_x_discrete(labels = c("1 Person", "2 Personene", "3 Personen oder mehr")) +
+    theme_bw() +
+    labs(x = "Haushalts grösse", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. 12. Barplot der Zufriedenheitsveränderung in Abhängigkeit der Haushaltsgrösse basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
+}
+
+haushaltsgrösse_zufriedenheit()
 
 ## 3.2.11 WORKS_FROM_HOME ----
 final_data_frame %>%
