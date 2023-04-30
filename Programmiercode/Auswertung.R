@@ -133,20 +133,24 @@ geschlechterverteilung_plot()
 
 ## 2.2 Altersgruppe ----
 Altesrsgruppe_vergleich <- function(){
-final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
-  geom_histogram(binwidth = 1, color = "black", fill = "lightblue") +
-  labs(x = "Age", y = "Count", title = "Final Data Frame") +
-  theme_minimal()
-
-bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
-  geom_bar(stat = "identity", color = "black", fill = "lightblue") +
-  labs(x = "Age", y = "Count", title = "BFS Prepared") +
-  theme_minimal()
-
-grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
+  final_data_frame_hist <- ggplot(final_data_frame, aes(x = AGE)) +
+    geom_histogram(binwidth = 1, color = "black", fill = "lightblue") +
+    labs(x = "Alter", y = "Anzahl", title = "Enddatensatz aus SHP", caption = "
+         
+         " ) +
+    theme_minimal()
+  
+  bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
+    geom_bar(stat = "identity", color = "black", fill = "lightblue") +
+    labs(x = "Alter", y = "Anzahl", title = "BfS", caption = "Abb. 5. Vergleich der Altersverteilung im Enddatensatz aus Swiss Household Panels (SHP) 
+    und in den Bevölkerungsdaten des Bundesamtes für Statistik (BfS), dargestellt in Histogrammen.") +
+    theme_minimal()
+  
+  grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
 }
 
 Altesrsgruppe_vergleich()
+
 
 ## 2.3 Kanton ----
 # Erstellung eines neuen Splaten, der nur die Abkürzungen der Kantone enthält
@@ -167,16 +171,19 @@ canton_counts <- data.frame(
   group_by(Dataset) %>%
   mutate(Relative_Count = Count / sum(Count))
 
-canton_vergleich <- function(){
+kanton_vergleich <- function(){
   ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
     geom_bar(stat = "identity", position = "dodge") +
     theme_minimal() +
-    labs(fill = "Dataset", x = "Canton", y = "Relative Count") +
+    labs(fill = "Datensatz", x = "Kanton", y = "Relative Anzahl", caption = "Abb. 6. Vergleich der Kantone im Enddatensatz des Swiss Household Panels (SHP) und 
+         im Datensatz des Bundesamts für Statistik (BfS) basierend auf der Anzahl der Personen pro Kanton. 
+         Die relativen Anteile der Kantone werden in einem Säulendiagramm dargestellt.") +
     scale_y_continuous(labels = scales::percent) +
-    ggtitle("Canton Distribution Comparison")
+    scale_fill_manual(values = c("Final Data Frame" = "#56B4E9", "BFS Prepared" = "#E69FAC"),
+                      labels = c("SHP", "BfS"))
 }
 
-canton_vergleich()
+kanton_vergleich()
 
 # 3.3 Variableanalyse
 # 3.1 Univariablen ---- 
@@ -187,7 +194,7 @@ zufriedenheit_hist <- function(){
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
                     labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
   labs(x = "Zufriedenheitsänderung", y = "Häufigkeit",
-       caption = "Abb. 5. Histogramm der Zufriedenheitsänderung basierend auf Daten 
+       caption = "Abb. 7. Histogramm der Zufriedenheitsänderung basierend auf Daten 
        des Swiss Household Panels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.") +
   theme_bw() +
   scale_x_discrete(labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +

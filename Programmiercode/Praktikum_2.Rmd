@@ -4,6 +4,7 @@ subtitle: "Data Processing with R"
 author: "Piotr Salustowicz, Kristina Tomic"
 date: "2023-04-11"
 output: pdf_document
+encoding: "UTF-8"
 ---
 ```{r, echo=FALSE, include = FALSE}
 if (!require("rstudioapi")) {
@@ -68,7 +69,7 @@ Im Rahmen des Organisationskapitels ist zu erwähnen, dass eine klare Rollenvert
 ## 4. Datenakquisition
 
 Um Zugriff auf die Rohdaten zu erhalten, haben wir beschlossen, dass alle Teammitglieder sich bei "https://www.swissubase.ch/" anmelden. Zur Beschaffung der benötigten Rohdaten zur Beantwortung der Fragestellung und für die erste Datenkontrolle, ob die Daten in R eingelesen werden können, haben wir uns an den Anweisungen des Scrum Masters orientiert und mit SPSS gearbeitet. Um sicherzustellen, dass die Rohdaten einheitlich bei sämtlichen Teammitgliedern vorliegen, haben wir sie in den Ordner "Lagerung Rohdaten" auf GitHub hochgeladen. 
-
+\newpage
 
 ## 5. Datenaufbereitung 
 
@@ -78,7 +79,7 @@ Die Vorgehensweise zur Datenaufbereitung wird in den folgenden Unterkapiteln det
 
 Zu Beginn des Projekts wurden die Daten des Swiss Household Panel eingelesen und untersucht, wie sie in R zusammengeführt werden können, um die gewünschten Variablen aus der Aufgabenstellung (Auflistung und Beschreibung der Variablen im Abschnitt "9.2. Inhaltliche Variablen des Datensatzes") in einem neuen Datensatz zu kombinieren.
 
-Um die Vorgehensweise zur Kombination der vorhandenen Datensätze zu veranschaulichen, dient Abbildung 1 "Verknüpfungsvisualisierung", welche zeigt, wie die Datensätze miteinander verknüpft wurden.
+Um die Vorgehensweise zur Kombination der vorhandenen Datensätze zu veranschaulichen, dient "Abbildung 1 Verknüpfungsvisualisierung", welche zeigt, wie die Datensätze miteinander verknüpft wurden.
 
 ```{r graph_import, echo=FALSE}
 knitr::include_graphics("../Dokumentation/Verknüpfungsvisualisierung.png")
@@ -103,6 +104,7 @@ Es ist wichtig zu beachten, dass dieser Filter erst am Ende des Datenaufbereitun
 ### 5.5. Datenablage
 
 Als letzten Schritt haben wir den neu erstellten Data Frame als SAV-Datei gespeichert, um ihn für zukünftige Analysen einfach wiederverwenden zu können, ohne den gesamten Code erneut ausführen zu müssen. Dazu haben wir den R-Code in einer separaten Datei namens "main_Code.R" gespeichert und im Ordner "Programmiercode" abgelegt. Für die eigentliche Analyse haben wir dann das R-File "Auswertung.R" erstellt und im selben Ordner abgespeichert, wobei wir den erstellten Data Frame unter dem Namen "End_data_frame.sav" im Ordner "Lagerung der Rohdaten" verwendet haben. So konnten wir sicherstellen, dass die Daten sicher und leicht zugänglich gespeichert sind und für künftige Analysen jederzeit verwendet werden können. Im README.md in unserem GitHub-Repository finden Sie einen Überblick über die verschiedenen Ordner und deren Inhalte.
+\newpage
 
 ## 6. Datenquilität / Plausibilisierung
 
@@ -140,13 +142,14 @@ In diesem Abschnitt geht es darum, die Geschlechts-, Alters- und Kantonsverteilu
 
 ### 6.3.1. Geschlechtsverteilung
 
-Bei einem Vergleich unserer Daten mit den Geschlechterdaten des Bundesamtes für Statistik fällt auf, dass bei uns ein höherer Frauenanteil von 55% vorliegt, während beim BfS das Verhältnis von Männern und Frauen relativ ausgeglichen ist (50:50). Dies wird durch Abbildung 4 veranschaulicht. 
-
 ```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 geschlechterverteilung_plot()
 ```
 
+Bei einem Vergleich unserer Daten mit den Geschlechterdaten des Bundesamtes für Statistik fällt auf, dass bei uns ein höherer Frauenanteil von 55% vorliegt, während beim BfS das Verhältnis von Männern und Frauen relativ ausgeglichen ist (50:50). Dies wird durch Abbildung 4 veranschaulicht. 
+
 ### 6.3.2. Altersgruppe
+
 ```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 Altesrsgruppe_vergleich()
 ```
@@ -158,7 +161,7 @@ In Abbildung 5 ist deutlich erkennbar, dass der Datensatz des Bundesamts für St
 Beim genauen Betrachten der Daten fällt schnell auf, dass die einwohnerreichsten Kantone wie Zürich, Bern, Waadt und Aargau in in unserem Datensatz überrepräsentiert sind. Hingegen sind Kantone mit einer geringeren Einwohnerzahl deutlich unterrepräsentiert. Dieser Sachverhalt wird auch in Abbildung 6 deutlich, die die Verteilung der Kantone in unserem Datensatz mit derjenigen des Bundesamts für Statistik vergleicht. Es ist ersichtlich, dass die Kantone Glarus, Obwalden, Jura, Nidwalten, Uri und Appenzell-Innerrhoden in beiden Datensatz kaum vertreten sind, während die Kantone Zürich und Bern einen relativ hohen Anteil aufweisen. Dies könnte darauf hindeuten, dass bei der Erhebung der Daten eine Stichprobenauswahl getroffen wurde, die sich an der Einwohnerzahl der Kantone orientiert hat.
 
 ```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
-canton_vergleich()
+kanton_vergleich()
 ```
 
 ## 7. Auswertung / Diskussion
@@ -183,7 +186,9 @@ Im nächsten Schritt werden die Auswirkungen der Corona-Pandemie auf die Befragt
 
 Wir können diskutieren, welche Faktoren dazu beigetragen haben, dass einige Befragte stärker betroffen waren als andere und wie zukünftige Krisen besser bewältigt werden können, um die Auswirkungen auf die Bevölkerung zu minimieren.
 
-# Abbilldung 8 - corona infection
+```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
+zufriedenheit_hist()
+```
 
 Durch die Corona-Pandemie entstand nicht nur eine gesundheitliche, sondern auch eine wirtschaftliche Krise. Wir haben in Abbildung 9 untersucht, wie viele der Befragten ihren Arbeitsplatz aufgrund der Krise verloren haben und wie sich ihre Arbeitssituation geändert hat. Dabei haben 5% der erwachsenen Befragten angegeben, ihren Arbeitsplatz verloren zu haben, während sich die Arbeitssituation bei ca. 17% verändert hat.
 
