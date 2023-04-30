@@ -498,6 +498,7 @@ final_data_frame %>%
   scale_y_continuous(labels = scales::percent) +
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
                     labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  scale_x_discrete(labels = c("Nein", "Ja")) +
   labs(x = "Arbeitslosigkeit", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit von der Arbeitslosigkeit basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
@@ -522,6 +523,7 @@ final_data_frame %>%
   scale_y_continuous(labels = scales::percent) +
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
                     labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  scale_x_discrete(labels = c("Nein", "Ja")) +
   labs(x = "Arbeit aus dem Home Office", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit vom Arbeitsort basierend auf Daten 
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
