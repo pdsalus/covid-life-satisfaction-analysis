@@ -21,27 +21,13 @@ Das Swiss Household Data Projekt untersucht die Faktoren, die mit einer Verände
 
 ## Konfigurationseinstellungen:
 
-Für eine reibungslose Ausführung des R-Projekts sind bestimmte Konfigurationseinstellungen erforderlich. Zunächst benötigen Sie die R Studio-Umgebung, um das Projekt auszuführen. Darüber hinaus müssen Sie sicherstellen, dass die benötigten Pakete installiert sind, bevor Sie das Skript ausführen. In diesem Beispiel müssen die folgenden Pakete vorinstalliert sein:
+Für eine reibungslose Ausführung des R-Projekts sind bestimmte Konfigurationseinstellungen erforderlich. Zunächst benötigen Sie die R Studio-Umgebung, um das Projekt auszuführen. Darüber hinaus müssen Sie sicherstellen, dass die benötigten Pakete installiert sind, oder möglich sind zu installieren. Hier finden Sie eine Liste der R-Pakete, die beim Ausführen der Skripte automaitsch installiert werden:
 
 - "tidyverse"
 - "haven"
-- "DiagrammeR"
-- "ggforce"
-- "ggplot2"
-- "DiagrammeRsvg"
-- "here"
-
-Sie können diese Pakete mit der install.packages()-Funktion in R Studio installieren, wie im Codebeispiel dargestellt:
-
-'''
-install.packages("tidyverse")
-install.packages("haven")
-install.packages("DiagrammeR")
-install.packages("ggforce")
-install.packages("ggplot2")
-install.packages("DiagrammeRsvg")
-install.packages("here")
-'''
+- "foreign"
+- "rstudioapi"
+- "gridExtra"
 
 
 ## Grundstruktur
