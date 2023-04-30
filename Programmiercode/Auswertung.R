@@ -519,7 +519,13 @@ final_data_frame %>%
   mutate(freq = n/sum(n)) %>%
   ggplot(aes(x = HOUSEHOLD_SIZE, y = freq, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
-  labs(x = "HOUSEHOLD_SIZE", y = "Relative Frequency", fill = "Satisfaction Change")
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
+                    labels = c("Besser", "Gleich", "Schlechter", "Fehlende Werte")) +
+  scale_x_discrete(labels = c("1 Person", "2 Personene", "3 Personen oder mehr")) +
+  theme_bw() +
+  labs(x = "Haushalts grösse", y = "Relative Anzahl", fill = "Zufriedenheitsänderung", caption = "Abb. ??. Barplot der Zufriedenheitsveränderung in Abhängigkeit der Haushaltsgrösse basierend auf Daten 
+  des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 
 ## 3.2.11 WORKS_FROM_HOME ----
 final_data_frame %>%
