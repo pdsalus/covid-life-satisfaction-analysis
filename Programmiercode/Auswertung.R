@@ -167,13 +167,16 @@ canton_counts <- data.frame(
   group_by(Dataset) %>%
   mutate(Relative_Count = Count / sum(Count))
 
-ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
-  geom_bar(stat = "identity", position = "dodge") +
-  theme_minimal() +
-  labs(fill = "Dataset", x = "Canton", y = "Relative Count") +
-  scale_y_continuous(labels = scales::percent) +
-  ggtitle("Canton Distribution Comparison")
+canton_vergleich <- function(){
+  ggplot(canton_counts, aes(x = Canton, y = Relative_Count, fill = Dataset)) +
+    geom_bar(stat = "identity", position = "dodge") +
+    theme_minimal() +
+    labs(fill = "Dataset", x = "Canton", y = "Relative Count") +
+    scale_y_continuous(labels = scales::percent) +
+    ggtitle("Canton Distribution Comparison")
+}
 
+canton_vergleich()
 # 3.3 Variableanalyse
 # 3.1 Univariablen ---- 
 ## 3.1.1 SATISFACTION_CHANGE ----

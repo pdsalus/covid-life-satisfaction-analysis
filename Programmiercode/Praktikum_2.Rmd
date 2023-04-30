@@ -102,7 +102,6 @@ Es ist wichtig zu beachten, dass dieser Filter erst am Ende des Datenaufbereitun
 
 Als letzten Schritt haben wir den neu erstellten Data Frame als SAV-Datei gespeichert, um ihn für zukünftige Analysen einfach wiederverwenden zu können, ohne den gesamten Code erneut ausführen zu müssen. Dazu haben wir den R-Code in einer separaten Datei namens "main_Code.R" gespeichert und im Ordner "Programmiercode" abgelegt. Für die eigentliche Analyse haben wir dann das R-File "Auswertung.R" erstellt und im selben Ordner abgespeichert, wobei wir den erstellten Data Frame unter dem Namen "End_data_frame.sav" im Ordner "Lagerung der Rohdaten" verwendet haben. So konnten wir sicherstellen, dass die Daten sicher und leicht zugänglich gespeichert sind und für künftige Analysen jederzeit verwendet werden können. Im README.md in unserem GitHub-Repository finden Sie einen Überblick über die verschiedenen Ordner und deren Inhalte.
 
-
 ## 6. Datenquilität / Plausibilisierung
 
 In diesem Abschnitt geht es darum, die Qualität des vorliegenden Datensatzes zu analysieren und zu bewerten. Dazu werden zunächst die unvollständigen Datensätze untersucht und dokumentiert. Dabei werden alle Missing Value Codes wie 'other error', 'filter error' usw. als unvollständig betrachtet. Ziel ist es, die Anzahl unvollständiger Datensätze für jede Variable zu berechnen und zu dokumentieren. Auf Basis dieser Analyse werden Empfehlungen ausgesprochen, welche Variablen aufgrund vieler Missing Values möglicherweise nicht berücksichtigt werden sollten und inwiefern die Datenqualität für die geplante Auswertung ausreichend ist.
@@ -117,7 +116,7 @@ Der oben gezeigte Code wurde auf alle Spalten des Datenrahmens angewendet, um fe
 
 Bei der Überprüfung stellte sich heraus, dass in den Spalten "AGE" und "HIGHEST_EDUCATION_REACHED" tatsächlich negative Werte als Faktoren vom Provider erfasst wurden. Diese wurden jedoch aus unserem Datensatz herausgefiltert und sollte keine Fehler beinhaltet, wenn wir davon ausgehen, dass die befragten Personen die Daten wahrheitsgemäss angegeben haben. Dies ist in Abbildung 2 dargestellt.
 
-```{r, echo=FALSE, message = FALSE}
+```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 fehlermeldungsgrafik()
 ```
 
@@ -141,13 +140,14 @@ In diesem Abschnitt geht es darum, die Geschlechts-, Alters- und Kantonsverteilu
 
 Bei einem Vergleich unserer Daten mit den Geschlechterdaten des Bundesamtes für Statistik fällt auf, dass bei uns ein höherer Frauenanteil von 55% vorliegt, während beim BfS das Verhältnis von Männern und Frauen relativ ausgeglichen ist (50:50). Dies wird durch Abbildung 4 veranschaulicht. 
 
-```{r, echo=FALSE, message = FALSE}
+```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 geschlechterverteilung_plot()
 ```
 
 ### 6.3.2. Altersgruppe
-
-# ABBILDUNG 5 -  ALTERSGRUPPEN
+```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
+Altesrsgruppe_vergleich()
+```
 
 In Abbildung 5 ist deutlich erkennbar, dass der Datensatz des Bundesamts für Statistik (BfS) wesentlich umfangreicher ist als unserer. Beide Datensätze haben ihren Schwerpunkt in der Altersgruppe zwischen 50 und 60 Jahren. Auffällig ist, dass in beiden Datensätzen keine Personen über 100 Jahren zu finden sind, was möglicherweise auf eine maximale Altersgrenze bei der Datenerhebung hinweist. Im Vergleich zu unseren Daten weist der Datensatz des BfS eine breitere Spanne im Alter von 0 bis 25 Jahren auf, da unsere Daten erst ab einem numerischen Wert von 18 beginnen. Unsere Daten zeigen eine rechtsschiefe Verteilung, während der Datensatz des BfS eher eine linksschiefe Verteilung aufweist.
 
@@ -155,7 +155,9 @@ In Abbildung 5 ist deutlich erkennbar, dass der Datensatz des Bundesamts für St
 
 Beim genauen Betrachten der Daten fällt schnell auf, dass die einwohnerreichsten Kantone wie Zürich, Bern, Waadt und Aargau in in unserem Datensatz überrepräsentiert sind. Hingegen sind Kantone mit einer geringeren Einwohnerzahl deutlich unterrepräsentiert. Dieser Sachverhalt wird auch in Abbildung 6 deutlich, die die Verteilung der Kantone in unserem Datensatz mit derjenigen des Bundesamts für Statistik vergleicht. Es ist ersichtlich, dass die Kantone Glarus, Obwalden, Jura, Nidwalten, Uri und Appenzell-Innerrhoden in beiden Datensatz kaum vertreten sind, während die Kantone Zürich und Bern einen relativ hohen Anteil aufweisen. Dies könnte darauf hindeuten, dass bei der Erhebung der Daten eine Stichprobenauswahl getroffen wurde, die sich an der Einwohnerzahl der Kantone orientiert hat.
 
-# ABBILDUNG 6 _ KANTON
+```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
+canton_vergleich()
+```
 
 ## 7. Auswertung / Diskussion
 
@@ -169,7 +171,9 @@ Die Ergebnisse der Datenanalyse liefern wertvolle Erkenntnisse darüber, welche 
 
 Zuallererst möchten wir untersuchen, ob sich die Lebenszufriedenheit der erwachsenen Teilnehmerinnen und Teilnehmer im Verlauf der Corona-Pandemie verändert hat. Hierfür dient uns Abbildung 7 als grafische Darstellung zur Analyse. Es zeigt sich, dass die Mehrheit der Befragten keine signifikante Veränderung in ihrer Lebenszufriedenheit erlebt hat. Allerdings gaben knapp 1'750 Teilnehmerinnen und Teilnehmer an, dass sich ihre Lebenszufriedenheit verschlechtert hat. Interessanterweise konnten jedoch mehr als 1'500 Befragte eine Verbesserung ihrer Lebenszufriedenheit feststellen, trotz der aussergewöhnlichen Krise.
 
-# Abbildung 7 - zufriedenheit_hist()
+```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
+zufriedenheit_hist()
+```
 
 Im Rahmen der multivariaten Analyse werden wir diese Angaben mit weiteren Faktoren verknüpfen, um mögliche Ursachen und Zusammenhänge aufzudecken und um ein umfassendes Bild der Faktoren zu erhalten, die die Lebenszufriedenheit beeinflussen.
 
