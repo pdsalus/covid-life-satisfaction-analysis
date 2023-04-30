@@ -510,7 +510,7 @@ arbeitslosigkeit_zufriedenheit <- function() {
 arbeitslosigkeit_zufriedenheit()
 
 ## 3.2.10 HOUSEHOLD_SIZE ----
-haushaltsgrösse_zufriedenheit <- function() {
+haushaltsgroesse_zufriedenheit <- function(){
   final_data_frame %>%
     filter(!is.na(HOUSEHOLD_SIZE)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
     count(HOUSEHOLD_SIZE, SATISFACTION_CHANGE) %>%
@@ -527,7 +527,7 @@ haushaltsgrösse_zufriedenheit <- function() {
   des Schweizer Haushaltspanels (SHP) aller erwachsenen Befragten aus den Jahren 2019 und 2020.")
 }
 
-haushaltsgrösse_zufriedenheit()
+haushaltsgroesse_zufriedenheit()
 
 ## 3.2.11 WORKS_FROM_HOME ----
 final_data_frame %>%

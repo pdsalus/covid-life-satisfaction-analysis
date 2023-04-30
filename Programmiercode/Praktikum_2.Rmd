@@ -1,5 +1,5 @@
 ---
-title: "Swiss Household Data Projektsbericht"
+title: "Projektsbericht zum Praktikum 2"
 subtitle: "Data Processing with R"
 author: "Piotr Salustowicz, Kristina Tomic"
 date: "2023-04-11"
@@ -18,7 +18,7 @@ source("Auswertung.R")
 \newpage
 ## 2. Einleitung
 
-### 2.1. Swiss Household Data Projekt
+### 2.1. Veränderung der allgemeinen Lebenszufriedenheit seit Beginn von Covid-19 - Projekt
 
 Diese Dokumentation enthält eine ausführliche Beschreibung des Projekts, welches sich mit den Faktoren auseinandersetzt, die mit einer Veränderung der allgemeinen Lebenszufriedenheit seit Beginn der Verbreitung von Covid-19 zusammenhängen. Die Covid-19-Pandemie hat seit ihrem Ausbruch im Jahr 2019 das Menschenleben weltweit beeinflusst, nicht nur durch direkte gesundheitliche Konsequenzen, sondern auch durch Auswirkungen auf soziale, wirtschaftliche und psychologische Aspekte. Aus diesem Grund wird das Projekt zur Analyse der Einflussfaktoren auf die Lebenszufriedenheit während dieser aussergewöhnlichen Pandemie im Modul "Data Processing with R" an der ZHAW School of Engineering durchgeführt, um ein besseres Verständnis dieser Einflussfaktoren zu erlangen. 
 
@@ -164,7 +164,6 @@ Beim genauen Betrachten der Daten fällt schnell auf, dass die einwohnerreichste
 ```{r, echo=FALSE, message = FALSE, fig.width = 8, fig.height = 5}
 kanton_vergleich()
 ```
-\newpage
 
 ## 7. Auswertung / Diskussion
 
@@ -172,6 +171,7 @@ Im folgenden Abschnitt werden die Ergebnisse der Datenanalyse präsentiert, um e
 
 In der multivariaten Analyse wurden die verschiedenen Faktoren miteinander verknüpft, um festzustellen, welche Faktoren einen signifikanten Einfluss auf die Lebenszufriedenheit haben. Hierbei wurden auch mögliche Wechselwirkungen zwischen den Faktoren untersucht.
 
+\newpage
 Die Ergebnisse der Datenanalyse liefern wertvolle Erkenntnisse darüber, welche Faktoren die Lebenszufriedenheit in Zeiten von Krisen beeinflussen können. Diese Erkenntnisse können dazu beitragen, gezielte Massnahmen zu entwickeln, um die Lebenszufriedenheit zu fördern und damit auch das Wohlbefinden und die psychische Gesundheit von Menschen in Krisenzeiten zu verbessern.
 
 ### 7.1. Eindimensionale Visualisierungen
@@ -185,6 +185,7 @@ Im Rahmen der bivariaten Analyse werden wir diese Angaben mit weiteren Faktoren 
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
 zufriedenheit_hist()
 ```
+\newpage
 
 ### 7.1.2. Die COVID-19 Infektion 
 
@@ -195,6 +196,7 @@ Wir können diskutieren, welche Faktoren dazu beigetragen haben, dass einige Bef
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
 corona_bar()
 ```
+\newpage
 
 ### 7.1.3. Die Arbeitssituation
 
@@ -206,6 +208,8 @@ arbeitssituation_grafiken()
 
 Die wirtschaftlichen Auswirkungen der Pandemie, insbesondere der Verlust von Arbeitsplätzen und die Veränderung der Arbeitssituation, betreffen einen Teil der Befragten erheblich und sollten bei der Entwicklung von Massnahmen zur Krisenbewältigung berücksichtigt werden.
 Die Ergebnisse, die Pandemie auf den Arbeitsmarkt hat, legen nahe, dass politische Massnahmen notwendig sind, um die wirtschaftlichen Folgen der Pandemie abzumildern und Arbeitsplätze zu schützen.
+
+\newpage
 
 ### 7.2. Zweidimensionale Visualisierungen
 
@@ -246,8 +250,10 @@ Auf der anderen Seite scheinen Personen, die alleine leben, tendenziell besser a
 Es ist wichtig zu beachten, dass die Ergebnisse dieses Projektberichtes nur vorläufig sind und weitere Untersuchungen notwendig sind, um die Zusammenhänge zwischen Haushaltsgrösse und Lebenszufriedenheit besser zu verstehen. Dennoch zeigen sie, dass es wichtig ist, auf die Bedürfnisse von Menschen in grösseren Haushalten zu achten und ihnen Unterstützung anzubieten, um die negativen Auswirkungen der Pandemie zu minimieren.
 
 ```{r, echo=FALSE, message = FALSE, warning=FALSE, fig.width = 8, fig.height = 5}
-#haushaltsgrösse_zufriedenheit()
+haushaltsgroesse_zufriedenheit()
 ```
+
+\newpage
 
 ## 8. Ausblick 
 
