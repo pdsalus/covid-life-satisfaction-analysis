@@ -34,7 +34,7 @@ bfs_prepared <- read.csv("../Lagerung der Rohdaten/bfs_prepared.csv")
 #attributes(final_data_frame$AGE)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
 #attributes(final_data_frame$CANTON)$labels
 #attributes(final_data_frame$RELATIONSHIP_STATUS)$labels
-#attributes(final_data_frame$WORKINGCONDITION_CHANGE)$labels
+#attributes(final_data_frame$WORKCON_CHANGE)$labels
 #attributes(final_data_frame$CORONA_INFECTION)$labels
 #attributes(final_data_frame$Y_INCOME_MEMBER)$labels # Kontrolliert bevor es in numerisch umformatiert wurde
 #attributes(final_data_frame$FINANCIAL_PROBLEMS_Y)$labels
@@ -259,13 +259,13 @@ ggplot(final_data_frame, aes(x = AGE)) +
   geom_histogram(binwidth = 5, fill = "#00BFC4", color = "#FFFFFF") +
   labs(title = "Distribution of Age", x = "Age", y = "Count")
 
-## 3.1.6 WORKINGCONDITION_CHANGE ----
+## 3.1.6 WORKCON_CHANGE ----
 arbeitssituation_grafiken_2 <- function(){
 final_data_frame %>%
-  count(WORKINGCONDITION_CHANGE) %>%
+  count(WORKCON_CHANGE) %>%
   mutate(prop = n / sum(n)) -> prop_data_1
   
-ggplot(prop_data_1, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDITION_CHANGE)) +
+ggplot(prop_data_1, aes(x = WORKCON_CHANGE, y = prop, fill = WORKCON_CHANGE)) +
   geom_col() +
   labs(title = "Relative Frequency of Working Condition Change", x = "Working Condition Change", y = "Proportion") +
   scale_fill_manual(values = c("#00BFC4", "#F8766D", "#A3A500")) +
@@ -332,10 +332,10 @@ ggplot(prop_data, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = FINANCIAL_PROBL
 ## 3.1.10 UNEMPLOYED ----
 arbeitssituation_grafiken <- function(){
   final_data_frame %>%
-    count(WORKINGCONDITION_CHANGE) %>%
+    count(WORKCON_CHANGE) %>%
     mutate(prop = n / sum(n)) -> prop_data_1
   
-  plot_1 <- ggplot(prop_data_1, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDITION_CHANGE)) +
+  plot_1 <- ggplot(prop_data_1, aes(x = WORKCON_CHANGE, y = prop, fill = WORKCON_CHANGE)) +
     geom_col() +
     labs( x = "Änderung Arbeitssituation", y = "Häufigkeit", caption = "
           ") +
@@ -444,12 +444,12 @@ ggplot(counts_df, aes(x = variable, y = value, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "Relationship Status", y = "Count", fill = "Satisfaction Change")
 
-## 3.2.5 WORKINGCONDITION_CHANGE ----
+## 3.2.5 WORKCON_CHANGE ----
 final_data_frame %>%
-  count(WORKINGCONDITION_CHANGE, SATISFACTION_CHANGE) %>%
-  group_by(WORKINGCONDITION_CHANGE) %>%
+  count(WORKCON_CHANGE, SATISFACTION_CHANGE) %>%
+  group_by(WORKCON_CHANGE) %>%
   mutate(perc = n/sum(n) * 100) %>%
-  ggplot(aes(x = WORKINGCONDITION_CHANGE, y = n, fill = SATISFACTION_CHANGE)) +
+  ggplot(aes(x = WORKCON_CHANGE, y = n, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "dodge") +
   geom_text(aes(label = paste0(round(perc), "%"), y = n + 2), position = position_dodge(0.9), size = 3) +
   scale_fill_manual(values = c("#69b3a2", "#56B4E9", "#E69FAC", "grey"), 
