@@ -73,7 +73,6 @@ fehlermeldungsgrafik <- function(){
 fehlermeldungsgrafik()
 
 ### 1.1.2 Grafik zu "Prozentsatz der fehlenden und vorhanden Werte"----
-
 fehlanzeige <- function(){
   final_data_frame_num %>% 
     mutate_all(~ ifelse(is.na(.), "Fehlende Werte", "Vorhandene Werte")) %>% 
@@ -96,7 +95,7 @@ fehlanzeige()
 
 # 2. Plausibilität der Daten ----
 ## 2.1 Geschlechtsverteilung ---- 
-# Compute gender distribution for both datasets
+# Berechnung der relativen Verteilungen der Geschlechter
 final_data_frame_SEX_count <- table(final_data_frame$SEX)
 bfs_prepared_SEX_count <- t(aggregate(BFSPOP ~ SEX, bfs_prepared, sum))
 colnames(bfs_prepared_SEX_count) <- bfs_prepared_SEX_count[1, ]
@@ -111,7 +110,6 @@ gender_counts <- data.frame(
   mutate(Count = as.numeric(Count)) %>%
   group_by(Dataset) %>%
   mutate(Relative_Count = Count / sum(Count))
-
 
 # Darstellung der Geschlechterverteilung in einem Kreisdiagramm
 geschlechterverteilung_plot <- function(){
@@ -147,9 +145,11 @@ bfs_prepared_hist <- ggplot(bfs_prepared, aes(x = AGE, y = BFSPOP)) +
 
 grid.arrange(final_data_frame_hist, bfs_prepared_hist, ncol = 2)
 }
+
 Altesrsgruppe_vergleich()
 
 ## 2.3 Kanton ----
+# Erstellung eines neuen Splaten, der nur die Abkürzungen der Kantone enthält
 final_data_frame$CANTON_1 <- substr(final_data_frame$CANTON, 1, 2)
 
 final_data_frame_CANTON_count <- table(final_data_frame$CANTON_1)
@@ -177,6 +177,7 @@ canton_vergleich <- function(){
 }
 
 canton_vergleich()
+
 # 3.3 Variableanalyse
 # 3.1 Univariablen ---- 
 ## 3.1.1 SATISFACTION_CHANGE ----
@@ -217,7 +218,6 @@ kanton_bar <- function(){
 kanton_bar()
 
 ## 3.1.3 RELATIONSHIP_STATUS ----
-
 beziehung_pie <- function(){
   counts <- final_data_frame %>% count(RELATIONSHIP_STATUS, name = "count")
   percentages <- round(counts$count/sum(counts$count) * 100)
@@ -243,7 +243,6 @@ beziehung_pie <- function(){
 beziehung_pie()
 
 ## 3.1.4 SEX ----
-# wir brauchen warscheinlich dies nicht, da wir SEX ja schon analysiert haben davor. Aber im Text solten wir erwähnen, das wir es nicht nocheinmal grafisch presentieren.
 ggplot(final_data_frame, aes(x = SEX, fill = SEX)) +
   geom_bar() +
   labs(title = "Distribution of Sex", x = "Sex", y = "Count") +
@@ -251,20 +250,15 @@ ggplot(final_data_frame, aes(x = SEX, fill = SEX)) +
   theme_classic()
 
 ## 3.1.5 AGE ----
-# wir brauchen warscheinlich dies nicht, da wir ALter ja schon analysiert haben davor. Aber im Text solten wir erwähnen, das wir es nicht nocheinmal grafisch presentieren.
-
-# Plot the distribution of the AGE variable
 ggplot(final_data_frame, aes(x = AGE)) +
   geom_histogram(binwidth = 5, fill = "#00BFC4", color = "#FFFFFF") +
   labs(title = "Distribution of Age", x = "Age", y = "Count")
 
 ## 3.1.6 WORKINGCONDITION_CHANGE ----
-# Calculate relative frequencies of the WORKINGCONDITION_CHANGE variable
 final_data_frame %>%
   count(WORKINGCONDITION_CHANGE) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the WORKINGCONDITION_CHANGE variable
 ggplot(prop_data, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDITION_CHANGE)) +
   geom_col() +
   labs(title = "Relative Frequency of Working Condition Change", x = "Working Condition Change", y = "Proportion") +
@@ -272,12 +266,10 @@ ggplot(prop_data, aes(x = WORKINGCONDITION_CHANGE, y = prop, fill = WORKINGCONDI
   theme_classic()
 
 ## 3.1.7 CORONA_INFECTION ----
-# Calculate relative frequencies of the CORONA_INFECTION variable
 final_data_frame %>%
   count(CORONA_INFECTION) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the CORONA_INFECTION variable
 ggplot(prop_data, aes(x = CORONA_INFECTION, y = prop, fill = CORONA_INFECTION)) +
   geom_col() +
   labs(title = "Relative Frequency of Working Condition Change", x = "CORONA_INFECTION", y = "Proportion") +
@@ -302,7 +294,6 @@ final_data_frame %>%
   count(FINANCIAL_PROBLEMS_Y) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the FINANCIAL_PROBLEMS_Y variable with percentages on the bars
 ggplot(prop_data, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = FINANCIAL_PROBLEMS_Y)) +
   geom_col() +
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
@@ -314,7 +305,6 @@ final_data_frame %>%
   count(UNEMPLOYED) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the UNEMPLOYED variable with percentages on the bars
 ggplot(prop_data, aes(x = UNEMPLOYED, y = prop, fill = UNEMPLOYED)) +
   geom_col() +
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
@@ -326,7 +316,6 @@ final_data_frame %>%
   count(HOUSEHOLD_SIZE) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the HOUSEHOLD_SIZE variable with percentages on the bars
 ggplot(prop_data, aes(x = HOUSEHOLD_SIZE, y = prop, fill = HOUSEHOLD_SIZE)) +
   geom_col() +
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
@@ -338,7 +327,6 @@ final_data_frame %>%
   count(WORKS_FROM_HOME) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the WORKS_FROM_HOME variable with percentages on the bars
 ggplot(prop_data, aes(x = WORKS_FROM_HOME, y = prop, fill = WORKS_FROM_HOME)) +
   geom_col() +
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
@@ -350,12 +338,12 @@ final_data_frame %>%
   count(HIGHEST_EDUCATION_REACHED) %>%
   mutate(prop = n / sum(n)) -> prop_data
 
-# Plot the relative frequencies of the HIGHEST_EDUCATION_REACHED variable with percentages on the bars
 ggplot(prop_data, aes(x = HIGHEST_EDUCATION_REACHED, y = prop, fill = HIGHEST_EDUCATION_REACHED)) +
   geom_col() +
   geom_text(aes(label = paste0(round(prop*100), "%")), position = position_stack(vjust = 0.5)) +
   labs(title = "Relative Frequency of Working Condition Change", x = "HIGHEST_EDUCATION_REACHED", y = "Proportion") +
   theme_classic()
+
 # 3.2 Bivariabel ----
 ## 3.2.1 SEX ----
 ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, fill = SEX)) +
@@ -375,7 +363,6 @@ ggplot(final_data_frame, aes(x = SATISFACTION_CHANGE, y = AGE)) +
         axis.title = element_text(size = 14))
 
 ## 3.2.3 Canton ----
-# Ich weis nicht was für einen graphen hierbei zu generieren (müssen dies noch mal anschauen)
 ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
   geom_bar() +
   labs(x = "Canton", y = "Count", fill = "Satisfaction Change") +
@@ -386,19 +373,12 @@ ggplot(final_data_frame, aes(x = CANTON, fill = SATISFACTION_CHANGE)) +
         legend.title = element_text(size = 12))
 
 ## 3.2.4 RELATIONSHIP_STATUS ----
-# create a table with counts of each combination of the two variables
 counts_df <- table(final_data_frame$SATISFACTION_CHANGE, final_data_frame$RELATIONSHIP_STATUS)
-
-# convert the table to a data frame
 counts_df <- as.data.frame.matrix(counts_df)
 
-# add a column for the SATISFACTION_CHANGE categories
 counts_df$SATISFACTION_CHANGE <- rownames(counts_df)
-
-# convert the data frame to a long format
 counts_df <- reshape2::melt(counts_df, id.vars = "SATISFACTION_CHANGE")
 
-# plot the stacked bar plot
 ggplot(counts_df, aes(x = variable, y = value, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity", position = "stack") +
   labs(x = "Relationship Status", y = "Count", fill = "Satisfaction Change")
@@ -414,7 +394,6 @@ final_data_frame %>%
   labs(x = "Working Condition Change", y = "Count", fill = "Satisfaction Change")
 
 ## 3.2.6 CORONA_INFECTION ----
-# Fieleicht passen wir noch die CORONA_INFECTION an, so das nur YES und NO steht
 final_data_frame %>%
   count(CORONA_INFECTION, SATISFACTION_CHANGE) %>%
   group_by(CORONA_INFECTION) %>%
@@ -437,7 +416,6 @@ counts_df <- final_data_frame %>%
   summarize(count = n()) %>%
   mutate(prop = count / sum(count) * 100)
 
-# Create stacked bar chart
 ggplot(counts_df, aes(x = FINANCIAL_PROBLEMS_Y, y = prop, fill = SATISFACTION_CHANGE)) +
   geom_bar(stat = "identity") +
   scale_fill_manual(values = c("#0072B2", "#E69F00", "#009E73"), name = "Satisfaction Change") +
@@ -466,7 +444,7 @@ final_data_frame %>%
 
 ## 3.2.11 WORKS_FROM_HOME ----
 final_data_frame %>%
-  filter(!is.na(WORKS_FROM_HOME)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
+  filter(!is.na(WORKS_FROM_HOME)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
   count(WORKS_FROM_HOME, SATISFACTION_CHANGE) %>%
   group_by(WORKS_FROM_HOME) %>%
   mutate(freq = n/sum(n)) %>%
@@ -476,7 +454,7 @@ final_data_frame %>%
 
 ## 3.2.12 HIGHEST_EDUCATION_REACHED ----
 final_data_frame %>%
-  filter(!is.na(HIGHEST_EDUCATION_REACHED)) %>% #fieleicht bei allen anderen einbauen, da NA nicht wirklich aussage kreftig (kleine menge von NA)
+  filter(!is.na(HIGHEST_EDUCATION_REACHED)) %>% # Eingebaut, um den Plot zu verbessern (kleine menge von NA)
   count(HIGHEST_EDUCATION_REACHED, SATISFACTION_CHANGE) %>%
   group_by(HIGHEST_EDUCATION_REACHED) %>%
   mutate(freq = n/sum(n)) %>%
