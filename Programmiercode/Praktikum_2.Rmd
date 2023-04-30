@@ -128,7 +128,7 @@ fehlermeldungsgrafik()
 
 Die Abbildung 3 zeigt, ob in unserem Datensatz fehlende Werte vorhanden sind. Wir haben festgestellt, dass es keine fehlenden Werte bei den Faktoren Alter (AGE), Kanton (CANTON), Geschlecht (SEX) und Arbeitslosigkeit zwischen 2015 und 2019 (UNEMPLOYED) gibt. Daher können wir mit Sicherheit sagen, dass diese Faktoren für unsere weitere Analyse verwendet werden können.
 
-Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGHEST_EDUCATION_REACHED), Haushaltsgrösse (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKINGCONDITION_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
+Die Datenüberprüfung, welche in der Abbildung 3 visualisiert wird, gibt zu erkennen, dass die Faktoren Coronainfektionen (CORONA_INFECTION), höchster Bildungsgrad (HIGHEST_EDUCATION_REACHED), Haushaltsgrösse (HOUSEHOLD_SIZE), Beziehungsstatus (RELATIONSHIP_STATUS) und Änderung der Arbeitssituation (WORKCON_CHANGE) nur wenige fehlende Werte aufweisen. Hingegen zeigen die finanziellen Problematiken (FINANCIAL_PROBELMS_Y) und das jährliche Netto-Haushaltseinkommen pro Haushaltsmitglied (Y-INCOME_MEMBER) einen etwas höheren Anteil von etwas mehr als 5% an fehlenden Werten auf. Allerdings ist dieser relative Anteil geringfügig und die Variablen können dennoch für die Analyse verwendet werden.
 
 Der Faktor Heimarbeit (WORKS_FROM_HOME) weist mit einem Anteil von 44,28 % an fehlenden Werten ein erhebliches Problem auf. Eine Analyse dieses Faktors würde aufgrund des hohen Anteils fehlender Daten zu ungenauen Ergebnissen führen. Deshalb ist es ratsam, diesen Faktor nur unter strenger Berücksichtigung und möglicherweise mit speziellen Methoden zu analysieren, um Verzerrungen zu minimieren.
 
@@ -275,7 +275,7 @@ Um unsere Forschungsfrage beantworten zu können, haben wir zehn inhaltliche Var
 | 3 | AGE | Alter des/der Befragten | SHP19_P_USER/AGE19 |
 | 4 | CANTON | Kanton des Wohnortes des/der Befragten |  SHP19_H_USER/CANTON19 |
 | 5 | RELATIONSHIP_STATUS | Beziehungsstatus des/der Befragten (in eienr Beziehung, nicht in einer Beziehung) | SHP_Covid_USER/C20D29 |
-| 6 | WORKINGCONDITION_CHANGE | Kurzfristige Änderung der Arbeitssituation des/der Befragten nach Pandemiebeginn (ja = wurde Arbeitslos, Kurzarbeit, arbeitet weniger z.B. wegen Kinderbetreuung, eigenes Geschäft ist direkt von Pandemie betroffen, sonst nein)| SHP_Covid_USER/C20W01, -/C20W02a, -/C20W02b, -/C20W03a, -/C20W03b & -/C20W03c |
+| 6 | WORKCON_CHANGE | Kurzfristige Änderung der Arbeitssituation des/der Befragten nach Pandemiebeginn (ja = wurde Arbeitslos, Kurzarbeit, arbeitet weniger z.B. wegen Kinderbetreuung, eigenes Geschäft ist direkt von Pandemie betroffen, sonst nein)| SHP_Covid_USER/C20W01, -/C20W02a, -/C20W02b, -/C20W03a, -/C20W03b & -/C20W03c |
 | 7 | CORONA_INFECTION | Corona Infektion selbst oder in der Umgebung (nein, ja) | SHP_Covid_USER/C20C01 |
 | 8 | Y_INCOME_MEMBER |Jährliches Netto-Haushaltseinkommen pro Haushaltsmitglied | SHP19_H_USER/I19HTYN & -/NBPERS19 |
 | 9 | FINANCIAL_PROBLEMS_Y | Finanzielle Probleme in der Jugend | SHP_SO/P..O58 |
